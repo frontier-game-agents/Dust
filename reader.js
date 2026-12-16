@@ -279,18 +279,18 @@ for (const diagram of $$(".tech-demo")) {
 }
 
 // Each series gets its labels and measurements from the visible results table.
-// Keep different opponents and formats separate. Only ordered stages get a line.
+// Retain source order for the timeline, comparisons and each model's details.
 const chartTypes = {
   players: {first: 4, metrics: [
     {column: 1, scale: 40, places: 0},
     {column: 2, scale: 4, places: 0, score: true}
   ]},
-  matches: {first: 1, metrics: [
+  matches: {first: 1, ranked: true, metrics: [
     {column: 3, scale: 100, places: 1, percentage: true},
     {column: 4, scale: 100, places: 1, percentage: true},
     {column: 5, scale: 1.6, places: 2, ratio: true}
   ]},
-  trials: {first: 0, bars: true, metrics: [
+  trials: {first: 0, ranked: true, bars: true, metrics: [
     {column: 2, scale: 100, places: 0, percentage: true},
     {column: 3, scale: 4, places: 2, ratio: true}
   ]}
@@ -321,7 +321,9 @@ function enableArrows(container) {
   };
 }
 function setupStudy(panel) {
-  const {metrics, first, bars} = chartTypes[panel.id];
+  const {metrics, first, bars, ranked} = chartTypes[panel.id];
+  const fullMatches = panel.id === "matches";
+  let byScore = ranked;
   const table = panel.querySelector("table");
   const rows = [...table.tBodies[0].rows];
   const observations = [...panel.querySelectorAll(".observation")];
@@ -332,14 +334,15 @@ function setupStudy(panel) {
   const focus = node("div","comparison");
   focus.setAttribute("aria-live","polite");
   const comparison = node("select","compare-with");
-  if (!bars) comparison.append(new Option("", "start"), new Option("", "previous"));
+  if (fullMatches) rows.forEach((_,i) => comparison.add(new Option("", String(i))));
+  else if (!bars) comparison.append(new Option("", "start"), new Option("", "previous"));
   const definition = node("div","definition");
   notes.append(focus);
   if (!bars) notes.append(comparison);
   curve.prepend(notes);
   curve.append(definition);
   curve.hidden = false;
-  panel.querySelector("h3").hidden = true;
+  panel.querySelector("h3, .study-title").hidden = true;
   panel.querySelector(".scores").open = false;
   const cell = (i, col) => rows[i].cells[col].textContent;
   const stage = i => cell(i,0);
@@ -361,10 +364,11 @@ function setupStudy(panel) {
   });
   function select(index) {
     selected = index;
-    const compare = !bars && index > 0;
-    const from = comparison.value === "previous" ? index-1 : 0;
-    const caption = compare ? stage(from) + " → " + stage(index) : stage(index);
-    const count = panel.id === "matches" ? cell(index,1).split("/").reduce((sum,n)=>sum + Number(n),0) : 0;
+    const from = fullMatches ? Number(comparison.value) :
+      comparison.value === "previous" ? Math.max(0,index-1) : 0;
+    const compare = !bars && index !== from;
+    const caption = compare && !fullMatches ? stage(from) + " → " + stage(index) : stage(index);
+    const count = fullMatches ? cell(index,1).split("/").reduce((sum,n)=>sum + Number(n),0) : 0;
     const sample = count ? tr(count+" 场",count+" matches") : "";
     focus.textContent = [caption, sample].filter(Boolean).join(" · ");
     metrics.forEach((m,j) => {
@@ -381,7 +385,7 @@ function setupStudy(panel) {
         delta.dataset.direction = diff > 0 ? "up" : diff < 0 ? "down" : "";
       } else {
         const [wins,losses] = cell(index,1).split("–");
-        delta.textContent = bars ? (m.percentage ? tr(wins+" 胜 "+losses+" 负",cell(index,1)+" W–L") : tr("每次阵亡","per death")) : tr("起点","Baseline");
+        delta.textContent = bars ? (m.percentage ? tr(wins+" 胜 "+losses+" 负",cell(index,1)+" W–L") : tr("每次阵亡","per death")) : tr("基准","Baseline");
         delta.dataset.direction = "";
       }
     });
@@ -411,8 +415,11 @@ function setupStudy(panel) {
       rule.setAttribute("aria-hidden","true");
       plot.append(rule);
     }
-    // HTML buttons carry the numbers. Only the connecting line is stretched.
-    const coords = rows.map((_,i) => [(i+.5)*100/n,100-value(i,metric)*100/metric.scale]);
+    // Sort row indices only. A point always keeps its own sample, model and clips.
+    const order = rows.map((_,i) => i);
+    if (byScore) order.sort((a,b) => value(a,metric) - value(b,metric));
+    table.tBodies[0].append(...order.map(i => rows[i]));
+    const coords = order.map((i,x) => [(x+.5)*100/n,100-value(i,metric)*100/metric.scale]);
     if (!bars) {
       const ns = "http://www.w3.org/2000/svg";
       const svg = document.createElementNS(ns,"svg");
@@ -427,7 +434,8 @@ function setupStudy(panel) {
       svg.append(area,line);
       plot.append(svg);
     }
-    coords.forEach(([,y],i) => {
+    coords.forEach(([,y],x) => {
+      const i = order[x];
       const point = chartButton("point","",() => select(i));
       point.style.setProperty("--height", (100-y)+"%");
       const label = stage(i);
@@ -440,8 +448,21 @@ function setupStudy(panel) {
       }
       point.append(node("span","mark"),node("span","amount",amount),name);
       plot.append(point);
-      points.push(point);
+      points[i] = point;
     });
+  }
+  const sortSwitch = panel.querySelector(".order-switch");
+  if (sortSwitch) {
+    const buttons = [...sortSwitch.querySelectorAll("button")];
+    for (const button of buttons) {
+      button.onclick = () => {
+        byScore = button.dataset.order === "score";
+        buttons.forEach(b => b.setAttribute("aria-pressed",String(b === button)));
+        draw();
+        select(selected);
+      };
+    }
+    enableArrows(sortSwitch);
   }
   enableArrows(measures);
   enableArrows(plot);
@@ -451,29 +472,37 @@ function setupStudy(panel) {
     }));
     if (!bars) {
       comparison.setAttribute("aria-label",tr("选择比较基准","Compare with"));
-      comparison.options[0].textContent = tr("与起点比","vs. first stage");
-      comparison.options[1].textContent = tr("与上一步比","vs. previous");
+      if (fullMatches) {
+        rows.forEach((_,i) => {
+          comparison.options[i].textContent = tr("与"+stage(i)+"比","vs. "+stage(i));
+        });
+      } else {
+        comparison.options[0].textContent = tr("与起点比","vs. first stage");
+        comparison.options[1].textContent = tr("与上一步比","vs. previous");
+      }
     }
     draw();
     select(selected);
   };
 }
-const studies = $$(".study");
-const refreshCharts = studies.map(setupStudy);
-const studySwitch = $(".study-switch");
-const studyButtons = $$(".study-switch button");
-studyButtons.forEach((button,i) => {
-  button.onclick = () => {
-    studies.forEach((panel,j) => {
-      panel.hidden = j !== i;
-      studyButtons[j].setAttribute("aria-pressed",String(j===i));
+const refreshCharts = $$(".study").map(setupStudy);
+function setupSwitch(group) {
+  const buttons = [...group.querySelectorAll("button")];
+  function activate(selected) {
+    buttons.forEach(button => {
+      document.getElementById(button.getAttribute("aria-controls")).hidden = button !== selected;
+      button.setAttribute("aria-pressed",String(button === selected));
     });
     updateReading();
-  };
-});
-enableArrows(studySwitch);
-studyButtons[0].click();
-studySwitch.hidden = false;
+  }
+  buttons.forEach(button => button.onclick = () => activate(button));
+  enableArrows(group);
+  activate(buttons[0]);
+  group.hidden = false;
+}
+$("#experts > h3").hidden = true;
+setupSwitch($(".study-switch"));
+setupSwitch($(".format-switch"));
 refreshCharts.forEach(render=>render());
 
 // Match the same reading block after reflow.
@@ -483,7 +512,7 @@ function rememberReadingPosition() {
     return () => scrollTo({top: root.scrollHeight, behavior: "instant"});
   const blocks = ".hero,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
     ".byline,article h2,article h3,article p,.overview,.tech-demo,.study-switch,.measures,.plot," +
-    ".observations,.scores,.side-tests,footer";
+    ".observations,.scores,.match-notes,footer";
   const before = $$(blocks);
   const edge = $(".mast").offsetHeight + 32;
   const i = before.findIndex(el => el.getBoundingClientRect().bottom > edge);

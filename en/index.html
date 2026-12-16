@@ -477,14 +477,13 @@
 </section>
 <section aria-labelledby="results-title" id="results">
 <h2 data-zh="模型改动与比赛成绩" id="results-title">Model changes and match results</h2>
-<div aria-label="Choose a test" class="study-switch" data-zh-label="选择测试" hidden="" role="group">
-<button aria-controls="players" aria-pressed="true" data-zh="线上真人" type="button">Online players</button>
-<button aria-controls="matches" aria-pressed="false" data-zh="专家电脑人 5v5" type="button">Expert 5v5</button>
-<button aria-controls="trials" aria-pressed="false" data-zh="十回合短测" type="button">10-round tests</button>
+<div aria-label="Choose an opponent" class="study-switch" data-zh-label="选择对手" hidden="" role="group">
+<button aria-controls="players" aria-pressed="true" data-zh="真人" type="button">Human players</button>
+<button aria-controls="experts" aria-pressed="false" data-zh="专家电脑" type="button">Expert bots</button>
 </div>
 <div class="study" id="players">
 <h3 data-zh="线上对阵真人">Online matchmaking</h3>
-<p class="finding" data-zh="在沙城 II 对阵真人时，DUST 的单场最高淘汰数从 12 升到 35。全队最多能拿下 3 个回合，但还没赢过整场比赛。">On Dust II, the team's single-match record rose from 12 to 35 eliminations, a gain of 23. Its best score went from 0–13 to 3–13. DUST did not win a full match in these tests.</p>
+<p class="finding" data-zh="在沙城 II 对阵真人时，全队单场最高淘汰数从 12 升到 35，增加了 23 次。最好比分从 0–13 提高到 3–13，仍未赢下整场。">On Dust II, the team's single-match record rose from 12 to 35 eliminations, a gain of 23. Its best score went from 0–13 to 3–13. DUST did not win a full match in these tests.</p>
 <div class="curve" hidden="">
 <div aria-label="Choose a metric" class="measures" data-zh-label="选择指标" role="group"></div>
 <div aria-label="Choose a point for details" class="plot" data-zh-label="选择数据点查看详情" role="group"></div>
@@ -548,13 +547,23 @@
 </tbody>
 </table>
 </details>
-<p class="scope" data-zh="图中每个点代表一次模型改动后的单场最好成绩。淘汰数和比分分别取最高值，可能来自不同场次。">Each point marks the team record with that setup. The team's highest elimination count and best score can come from different matches.</p>
+<p class="scope" data-zh="各阶段按测试先后排列。淘汰数和比分分别取单场最高值，可能来自不同场次。">The points follow the order of testing. The team's highest elimination count and best score can come from different matches.</p>
+</div>
+<div id="experts">
+<h3 data-zh="专家电脑">Expert bots</h3>
+<div aria-label="Match format" class="format-switch" data-zh-label="比赛形式" hidden="" role="group">
+<button aria-controls="matches" aria-pressed="true" data-zh="完整 5v5" type="button">Full 5v5 matches</button>
+<button aria-controls="trials" aria-pressed="false" data-zh="十回合短测" type="button">10-round tests</button>
 </div>
 <div class="study" id="matches">
-<h3 data-zh="完整 5v5 对阵专家电脑人">Full 5v5 matches against Expert bots</h3>
-<p class="finding" data-zh="把五种走位经验教给同一个模型后，整场胜率从 68.4% 升到 93.5%，提高了 25.1 个百分点。改学真人键鼠操作时，队员常在拐角耗尽时间，39 场只赢了 1 场。">After one model learned from five movement specialists, match wins rose from 68.4% to 93.5%, up 25.1 percentage points. When the team switched to imitating human inputs, it often ran out of time at corners and won only one of 39 matches.</p>
+<h4 class="study-title" data-zh="完整 5v5">Full 5v5 matches</h4>
+<p class="finding" data-zh="三维选路模型在 19 场中赢了 13 场，胜率 68.4%。让同一个模型学习五种走位后，31 场赢了 29 场，胜率 93.5%，高出 25.1 个百分点。">The 3D routing model won 13 of 19 matches (68.4%). A single model trained by five movement specialists won 29 of 31 (93.5%), a difference of 25.1 percentage points.</p>
 <div class="curve" hidden="">
 <div aria-label="Choose a metric" class="measures" data-zh-label="选择指标" role="group"></div>
+<div aria-label="Chart order" class="order-switch" data-zh-label="横轴排序" role="group">
+<button aria-pressed="true" data-order="score" data-zh="成绩从低到高" type="button">Low to high</button>
+<button aria-pressed="false" data-order="time" data-zh="按测试先后" type="button">Test order</button>
+</div>
 <div aria-label="Choose a point for details" class="plot" data-zh-label="选择数据点查看详情" role="group"></div>
 </div>
 <div class="observations">
@@ -604,11 +613,17 @@
 <tr><th data-zh="恢复走位" scope="row">Retrained GRU</th><td>103 / 16 / 24</td><td>1,749–1,162</td><td>72.0%</td><td>60.1%</td><td>0.92</td></tr>
 </tbody>
 </table>
+<dl class="match-notes">
+<div><dt data-zh="转向与绕障">Turns and detours</dt>
+<dd data-zh="复查 5,500 多次原地转圈记录后，改由一个程序控制转向。修复后的五场已计入上方 31 场，回合战绩为 65 胜 31 负。直播前另有两场试跑，沙城 II 13–6，荒漠迷城 12–12，未计入直播的 143 场。">After reviewing over 5,500 cases of spinning in place, we gave one controller sole control of turns. Across five matches after the fix, DUST won 65 rounds and lost 31. Those matches count toward the 31-match total. Two trials before the 143-match live run, 13–6 on Dust II and 12–12 on Mirage, are counted separately.</dd></div>
+<div><dt data-zh="五个模型协作，单测沙城 II">Five models on Dust II only</dt>
+<dd data-zh="识别、画面复核、指挥、行动和走位五个模型共用一套键鼠控制。行动模型使用 32,898 段比赛样本和 7,239 段实测样本训练。对阵专家电脑人 8 胜 2 负，赢下 209 回合中的 122 回合（58.4%），淘汰比为 0.67。">Detection, visual review, team planning, action and movement shared one set of controls. The action model trained on 32,898 match clips and 7,239 live examples. Against Expert bots, DUST won eight of ten matches and 122 of 209 rounds (58.4%), with a K/D of 0.67.</dd></div>
+</dl>
 </details>
-<p class="scope" data-zh="四组都是沙城 II 和荒漠迷城的完整比赛，DUST 打进攻。整场胜率的分母含平局。各组场次和训练数据不同，差值不能单独归因于某项改动。">All four tests were full matches on Dust II and Mirage with DUST on offense. Match totals include draws. Sample sizes and training data varied, so the differences do not isolate the effect of a single change.</p>
+<p class="scope" data-zh="四组测试都在沙城 II 和荒漠迷城进行，DUST 打进攻。整场胜率计入平局。各组的场次和训练数据不同，差值不能单独归因于某项改动。">All four tests were full matches on Dust II and Mirage with DUST on offense. Match totals include draws. Sample sizes and training data varied, so the differences do not isolate the effect of a single change.</p>
 </div>
 <div class="study" id="trials">
-<h3 data-zh="每组十回合对阵专家电脑人">Ten rounds per test against Expert bots</h3>
+<h4 class="study-title" data-zh="十回合短测">10-round tests</h4>
 <p class="finding" data-zh="在荒漠迷城，进攻赢了 9 回合，防守只赢了 5 回合。换到没用来训练的远古遗迹和核子危机，分别赢了 8 回合和 9 回合。">On Mirage, the team won nine rounds on offense and five on defense. On two maps held out of training, it won eight rounds on Ancient and nine on Nuke.</p>
 <div class="curve" hidden="">
 <div aria-label="Choose a metric" class="measures" data-zh-label="选择指标" role="group"></div>
@@ -679,21 +694,9 @@
 </tbody>
 </table>
 </details>
-<p class="scope" data-zh="每根柱子代表一组十回合测试。地图、阵营或模型不同，柱子的顺序不代表训练进度。">Each bar covers ten rounds. The maps, sides or models differ. The order of the bars does not represent training progress.</p>
+<p class="scope" data-zh="每组只打十回合，按所选指标从低到高排列。这些回合不计入完整 5v5 的战绩。">Each bar represents ten rounds, sorted by the selected metric from low to high. These tests are separate from the full 5v5 matches.</p>
 </div>
-<details class="side-tests">
-<summary data-zh="其他测试与训练数据">Other tests and training data</summary>
-<dl>
-<div><dt data-zh="移动按键预测">Predicting movement keys</dt>
-<dd data-zh="攻防各训练一个 GRU，分别用了 131,371 和 115,989 段职业选手走位录像。在留出的验证片段上，按键预测准确率分别为 87.2% 和 83.6%。">Separate GRUs trained on 131,371 offensive and 115,989 defensive clips. They predicted movement keys correctly on 87.2% and 83.6% of held-out examples, respectively.</dd></div>
-<div><dt data-zh="困难级电脑人">Hard bots</dt>
-<dd data-zh="早期 8 亿参数模型的一批训练数据有 70,405 段操作录像。四场全胜，73 回合拿下 52 回合。后来增加窄门和队员拥挤时的五人轨迹，分开训练攻防移动模型，另测十场，8 胜 1 平 1 负。">One early 0.8B model trained on a set of 70,405 clips. It won all four matches and 52 of 73 rounds. In a separate test, side-specific models trained on team movement through crowded passages went 8–1–1 in ten matches.</dd></div>
-<div><dt data-zh="转向与绕障">Turns and detours</dt>
-<dd data-zh="复查 5,500 多次原地转圈记录后，改由一个程序控制转向。修复后的五场已计入上方 31 场，回合战绩为 65 胜 31 负。直播前另有两场试跑，沙城 II 13–6，荒漠迷城 12–12，未计入直播的 143 场。">After reviewing over 5,500 cases of spinning in place, we gave one controller sole control of turns. The five matches included in the 31-match test went 65–31 in rounds. Two trials before the 143-match live run, 13–6 on Dust II and 12–12 on Mirage, are counted separately.</dd></div>
-<div><dt data-zh="五个模型协作，单测沙城 II">Five models on Dust II only</dt>
-<dd data-zh="识别、画面复核、指挥、行动和走位五个模型共用一套键鼠控制。行动模型使用 32,898 段比赛样本和 7,239 段实测样本训练。对阵专家电脑人 8 胜 2 负，赢下 209 回合中的 122 回合（58.4%），淘汰比为 0.67。">Detection, visual review, team planning, action and movement shared one set of controls. The action model trained on 32,898 match clips and 7,239 live examples. Against Expert bots, DUST won eight of ten matches and 122 of 209 rounds (58.4%), with a K/D of 0.67.</dd></div>
-</dl>
-</details>
+</div>
 </section>
 </article>
 </div>
