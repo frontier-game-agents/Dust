@@ -8,6 +8,8 @@
   <meta name="author" content="Longxu Dou">
   <title data-zh="DUST ｜ 第一个纯视觉的5v5 CS2 Agent">DUST | Our First Vision-Only 5v5 CS2 Agent</title>
   <meta name="description" content="Meet DUST, our first five-agent CS2 team trained to play from the screen alone. Watch 5v5 highlights and see how we later added sound, a shared map and team coordination." data-zh-content="我们用纯视觉模型组建了第一支 CS2 五人队 DUST。五个 AI 各看自己的游戏画面，独立操作键鼠。看 5v5 比赛集锦，了解后来加入的听声定位、态势地图和队内分工。">
+  <link rel="alternate" hreflang="en" href="https://frontier-game-agents.github.io/Dust/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://frontier-game-agents.github.io/Dust/zh/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/squad.webp">
   <link rel="stylesheet" href="style.css">
@@ -31,7 +33,7 @@
  <div class="wrap head-inner">
   <a class="brand" href="#top" aria-label="DUST home" data-zh-label="DUST 首页"><img src="assets/mark.svg" width="48" height="42" alt=""><span>DUST</span></a>
   <nav id="links" aria-label="Main navigation" data-zh-label="主导航">
-   <a href="#replay" data-zh="实战集锦">Highlights</a><a href="#start" data-zh="项目概览">Overview</a><a href="#system" data-zh="关键技术">How it works</a><a href="#results" data-zh="版本战绩">Versions</a>
+   <a href="#replay" data-zh="实战集锦">Highlights</a><a href="#start" data-zh="项目概览">Overview</a><a href="#system" data-zh="关键技术">How it works</a><a href="#results" data-zh="战绩变化">Results</a>
   </nav>
   <div class="languages" role="group" aria-label="Language" data-zh-label="语言" hidden>
    <button type="button" lang="zh-CN" aria-pressed="false">中文</button>
@@ -54,8 +56,8 @@
     <a class="action read" href="#article" data-zh="{0}阅读正文"><svg class="ic"><use href="#book"/></svg>Read article</a>
    </div>
    <div class="credits" id="authors" role="group" aria-label="Authors and affiliation" data-zh-label="作者与单位">
-    <strong lang="en">Xianwei Chen, Longxu Dou</strong>
-    <span data-zh="腾讯混元 Frontier 部门">Frontier Department, Tencent Hunyuan</span>
+    <div><strong lang="en">Xianwei Chen</strong><span data-zh="香港理工大学">The Hong Kong Polytechnic University</span></div>
+    <div><strong lang="en">Longxu Dou</strong><span data-zh="腾讯混元 Frontier 部门">Frontier Department, Tencent Hunyuan</span></div>
    </div>
   </div>
  </div>
@@ -104,7 +106,7 @@
      <a class="sub" href="#slam" data-zh="SLAM 定位">SLAM</a>
      <a class="sub" href="#map" data-zh="态势地图">Shared map</a>
      <a class="sub" href="#harness" data-zh="分层 Harness">Team coordination</a>
-     <a href="#results" data-zh="版本战绩">Versions</a>
+     <a href="#results" data-zh="战绩变化">Results</a>
     </nav>
    </div>
   </aside>
@@ -472,259 +474,225 @@
      <figcaption aria-live="polite"><b data-zh="分工示意图">Team roles</b><span data-state="normal" hidden data-zh="全队约好在路口集合。听说队友已经到了，1 号决定继续往前走。">The team plans to meet at the corner. Agent 1 hears that teammates are there and keeps going straight.</span><span data-state="detour" data-zh="队友说前面不通。集合地点没变，1 号自己选了条小巷绕过去。">A teammate reports a blocked road. The meeting point stays the same. Agent 1 takes a side alley.</span><span data-state="late" hidden data-zh="拐进小巷后，1 号才收到先前发出的「走大路」。消息已过时，1 号继续走小巷。">An earlier message to take the main road arrives after Agent 1 has turned. It's out of date, so the agent stays in the alley.</span></figcaption>
     </figure>
    </section>
-   <section id="results">
-    <h2 data-zh="版本迭代与战绩">DUST by version</h2>
-    <p data-zh="同样对阵专家电脑人，V10 打了 31 场，赢了 29 场。到了 V12，队员的动作更像真人了，却常常来不及完成目标，39 场只赢了 1 场。">Against Expert bots, V10 won 29 of 31 matches. V12 moved more naturally but often ran out of time. It won just one of 39 matches.</p>
-    <div class="version-nav">
-     <nav aria-label="Jump to version" data-zh-label="跳到版本"><a href="#v1">V1–6</a><a href="#v7">V7–11</a><a href="#v12">V12–13.3</a></nav>
-     <button type="button" id="show-all" aria-controls="releases" aria-expanded="false" hidden>Expand all</button>
+   <section id="results" aria-labelledby="results-title">
+    <h2 id="results-title" data-zh="模型改动与比赛成绩">Model changes and match results</h2>
+    <div class="study-switch" role="group" aria-label="Choose a test" data-zh-label="选择测试" hidden>
+     <button type="button" aria-controls="players" aria-pressed="true" data-zh="线上真人">Online players</button>
+     <button type="button" aria-controls="matches" aria-pressed="false" data-zh="专家电脑人 5v5">Expert 5v5</button>
+     <button type="button" aria-controls="trials" aria-pressed="false" data-zh="十回合短测">10-round tests</button>
     </div>
-    <div id="releases">
-     <details class="release" id="v1">
-      <summary>
-       <span class="version">V1</span>
-       <span class="change">
-        <strong data-zh="五名队员各看自己的屏幕">Five agents, five first-person views</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="GameScaling 0.8B，画面直接转成键鼠动作">GameScaling 0.8B, from frames to controls</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="一批训练数据含 70,405 段画面和操作记录">70,405 clips with actions in one training set</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="早期测试 · 困难电脑人">Early test · Hard bots</small><b data-zh="4 战全胜">4 wins in 4</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="早期纯视觉测试中，我们把三次训练得到的模型合成一个。对手是困难级电脑人，四场比分为 13–4、13–8、13–2、13–7，共拿下 73 个回合中的 52 个（71.2%）。">We combined the weights from three training runs. In this early vision-only test against Hard bots, DUST won 13–4, 13–8, 13–2 and 13–7, taking 52 of 73 rounds (71.2%).</p>
-       
+    <div class="study" id="players">
+     <h3 data-zh="线上对阵真人">Online matchmaking</h3>
+     <p class="finding" data-zh="在沙城 II 对阵真人时，DUST 的单场最高淘汰数从 12 升到 35。全队最多能拿下 3 个回合，但还没赢过整场比赛。">On Dust II, the team's single-match record rose from 12 to 35 eliminations, a gain of 23. Its best score went from 0–13 to 3–13. DUST did not win a full match in these tests.</p>
+     <div class="curve" hidden>
+      <div class="measures" role="group" aria-label="Choose a metric" data-zh-label="选择指标"></div>
+      <div class="plot" role="group" aria-label="Choose a point for details" data-zh-label="选择数据点查看详情"></div>
+     </div>
+     <div class="observations">
+      <div class="observation">
+       <h4 data-zh="一个模型从画面预测键鼠操作">One model predicts keyboard and mouse input</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="GameScaling 的 8 亿参数模型直接读取 480p 画面。">A 0.8B GameScaling model took 480p frames as input.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="另做了四组对照实验，训练集从 3,251 段录像增至 26,013 段。">A separate study varied training set size from 3,251 to 26,013 clips across four runs.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="首次参加官方匹配，五人单场合计最多淘汰 12 人次，没能拿下一回合。">In its first matchmaking tests, the team recorded up to 12 eliminations in a match without winning a round.</dd></div>
+       </dl>
       </div>
-     </details>
-     <details class="release" id="v2">
-      <summary>
-       <span class="version">V2</span>
-       <span class="change">
-        <strong data-zh="增加训练片段，首次对阵真人">More training clips and a test against people</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="GameScaling 0.8B，另测 2B 模型">GameScaling 0.8B, with a separate 2B trial</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="对照实验从 3,251 段逐步增加到 26,013 段">From 3,251 to 26,013 clips in a separate study</span></span>
-       </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="0–13">0–13</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="在沙城 II 的线上匹配中，队伍没能拿下一分，单场最多淘汰 12 人次。数据量实验单独进行，用同一个 0.8B 模型比较四种训练集规模。">DUST failed to take a round on Dust II, with a team high of 12 eliminations in one match. The separate training study tested four dataset sizes with the same 0.8B model.</p>
-       
+      <div class="observation">
+       <h4 data-zh="识别对手和选择路线分开训练">Separate models for detection and movement</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="YOLOv10 负责识别人，移动模型负责选路。">YOLOv10 detected players. A second model chose where to move.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="加入真人玩家使用的不同角色外观，以及容易被认成人的背景。">Training included a wider range of player outfits and scenery that had fooled the detector.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="第一次在防守时赢下一个回合。">DUST won its first round against people on defense.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="首个防守得分">First round on defense</span> <time>00:00</time></a></div>
       </div>
-     </details>
-     <details class="release" id="v3">
-      <summary>
-       <span class="version">V3</span>
-       <span class="change">
-        <strong data-zh="把画面识别和移动分开">Separate vision and movement</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="YOLOv10 识别人物，移动模型单独选路">YOLOv10 for players and a separate movement model</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="视觉训练加入真人外观和容易认错的背景">Added player skins and misleading backgrounds</span></span>
-       </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="9 胜 1 负">9W 1L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="V3.2 在防守时拿到了对真人的第一分。V3.2 和 V3.4b 在沙城 II 单场最多淘汰 19 人次。另一组测试里，V3.5 在没训练过的核子危机打了十回合，胜率 90.0%，每阵亡一次平均淘汰 1.19 人。">V3.2 won the first round against human players on defense. The peak for V3.2 and V3.4b was 19 eliminations on Dust II. In a separate test, V3.5 won 90.0% of ten rounds on Nuke, a map it had never trained on, with 1.19 eliminations per death.</p>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="首个防守得分">First point on defense</span> <time>00:00</time></a></div>
+      <div class="observation">
+       <h4 data-zh="五名队员共享位置，由一个模型分工">One model assigns roles to all five agents</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，根据共享地图分配任务。">A Qwen3.5-4B model used the shared map to coordinate the team.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出首批 57,120 条指挥样本。">The first training set contained 57,120 team decisions from 763 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="第一次在进攻时得分。单场最高淘汰数增加了 5 次，最好比分仍为 1–13。">DUST won its first round on offense. The team record rose by five eliminations, but the best score stayed at 1–13.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="14"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="首个进攻得分">First round on offense</span> <time>00:14</time></a></div>
       </div>
-     </details>
-     <details class="release" id="v4">
-      <summary>
-       <span class="version">V4</span>
-       <span class="change">
-        <strong data-zh="全队共享位置，统一分工">One map and a plan for all five agents</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="加入 Qwen3.5-4B 指挥模型">Added a Qwen3.5-4B team leader</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="763 场职业比赛，首批指挥训练样本 57,120 条">763 pro matches, 57,120 initial team decisions</span></span>
-       </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span><span class="result round"><small data-zh="专家电脑人 · 十回合">Expert bots · 10 rounds</small><b data-zh="10 胜 0 负">10W 0L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="V4.4 在进攻时拿到了对真人的第一分。V4.4 和 V4.7 在沙城 II 单场最多淘汰 24 人次。离线测试中，V4.3a 在沙城 II 进攻十回合全胜。另一次连续打了 80 回合，65 胜 15 负（81.3%）。">V4.4 scored the first point on offense against people. The team high for V4.4 and V4.7 was 24 eliminations on Dust II. Offline, V4.3a swept ten rounds on offense there. A separate 80-round test ended 65–15 (81.3%).</p>
-       <table><caption data-zh="专家电脑人，每组十回合">Expert bots, ten rounds per test</caption><thead><tr><th data-zh="地图">Map</th><th data-zh="版本">Version</th><th data-zh="胜–负">W–L</th><th data-zh="胜率">Win %</th><th data-zh="淘汰比">K/D</th></tr></thead><tbody><tr><th data-zh="沙城 II · 进攻">Dust II · Offense</th><td>V4.3a</td><td>10–0</td><td>100%</td><td>3.73</td></tr><tr><th data-zh="沙城 II · 防守">Dust II · Defense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.88</td></tr><tr><th data-zh="荒漠迷城 · 进攻">Mirage · Offense</th><td>V4.3b</td><td>9–1</td><td>90.0%</td><td>2.47</td></tr><tr><th data-zh="荒漠迷城 · 防守">Mirage · Defense</th><td>V4.3b</td><td>5–5</td><td>50.0%</td><td>1.85</td></tr><tr><th data-zh="远古遗迹*">Ancient*</th><td>V4.3b</td><td>8–2</td><td>80.0%</td><td>3.38</td></tr></tbody></table><small data-zh="* 这张地图没有用于训练。淘汰比指每阵亡一次平均淘汰的对手人数。">* The team never trained on Ancient. K/D means eliminations per death.</small>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="14"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="线上首个进攻得分">First point on offense</span> <time>00:14</time></a><a href="#replay" data-source="computer" data-seek="12"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="离线六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
+      <div class="observation">
+       <h4 data-zh="画面从 480p 提到 720p">Higher resolution, from 480p to 720p</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="YOLOv10x 同时检查全景和局部放大图，更容易发现远处的对手。">YOLOv10x checked the full frame and zoomed-in regions to spot distant players.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="把模型误认成有人的 244 帧空场景标出来，补进训练集。">We added 244 frames of empty scenery that the detector had mistaken for players.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="全队的单场纪录多了 7 次淘汰，最好比分连续第三次停在 1–13。">The team record rose by another seven eliminations. Its best score was still 1–13 for the third test in a row.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="30"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="看荒漠迷城的实战">Watch a Mirage round</span> <time>00:30</time></a></div>
       </div>
-     </details>
-     <details class="release" id="v5">
-      <summary>
-       <span class="version">V5</span>
-       <span class="change">
-        <strong data-zh="把画面从 480p 提升到 720p">From 480p to 720p</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="YOLOv10x，同一画面看全景和局部">YOLOv10x on full frames and close-ups</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="补入 244 帧曾被误判为有人的空场景">Added 244 empty frames that fooled the detector</span></span>
-       </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="1–13">1–13</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="分辨率提高后，模型能看清更远处的人，也会把地图中的道具当成人。我们从线上录像中找出这些画面，标明画面里没人。沙城 II 的单场最高淘汰数升到 31。">At higher resolution, the detector could see distant players but sometimes mistook scenery for people. We labeled those empty frames from online matches. The team high on Dust II rose to 31 eliminations.</p>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="30"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="拱门前的十秒">Ten seconds at the arch</span> <time>00:30</time></a></div>
+      <div class="observation">
+       <h4 data-zh="从职业选手的录像里学走位">Learning routes from professional players</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="用 GRU 模型学习连续移动，另一个模型从画面判断前方是否有障碍。">A GRU learned movement sequences. A separate vision model checked for obstacles.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="提取了 400 多场职业比赛的移动记录。">Movement data came from over 400 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="连续六场对真人拿到回合分。沙城 II 单场最高 35 次淘汰，荒漠迷城另有 32 次的纪录。">The team took rounds in six consecutive matches. It peaked at 35 eliminations on Dust II and 32 in a separate match on Mirage.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="human" data-seek="40"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第七回合">Round seven</span> <time>00:40</time></a><a href="#replay" data-source="human" data-seek="62"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="换边后得分">After the side switch</span> <time>01:02</time></a></div>
       </div>
+     </div>
+     <details class="scores" open>
+      <summary data-zh="查看全部数据">All results</summary>
+      <table>
+       <thead><tr><th scope="col" data-zh="改动">Change</th><th scope="col" data-zh="单场最高淘汰">Most eliminations</th><th scope="col" data-zh="最好比分">Best score</th></tr></thead>
+       <tbody>
+        <tr><th scope="row" data-zh="单一模型">0.8B</th><td>12</td><td>0–13</td></tr>
+        <tr><th scope="row" data-zh="独立识别">Detection</th><td>19</td><td>1–13</td></tr>
+        <tr><th scope="row" data-zh="加入指挥">4B leader</th><td>24</td><td>1–13</td></tr>
+        <tr><th scope="row" data-zh="高清画面">720p</th><td>31</td><td>1–13</td></tr>
+        <tr><th scope="row" data-zh="职业走位">Pro routes</th><td>35</td><td>3–13</td></tr>
+       </tbody>
+      </table>
      </details>
-     <details class="release" id="v6">
-      <summary>
-       <span class="version">V6</span>
-       <span class="change">
-        <strong data-zh="跟职业选手学移动和避障">Learning movement from pro players</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="GRU 移动模型，另加视觉避障模型">A GRU movement model plus visual obstacle detection</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="400 多场职业比赛的移动记录">Movement records from over 400 pro matches</span></span>
-       </span>
-       <span class="outcomes"><span class="result human"><small data-zh="线上真人 · 最好比分">Players · Best score</small><b data-zh="3–13">3–13</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="小地图改为固定朝北，转身时也能确认自己的位置。V6.4 到 V6.9c 连续六场对真人拿分，仍未赢下整场。单场最多淘汰 35 人次（沙城 II）和 32 人次（荒漠迷城）。两段录像都提前结束，比赛记录显示比分分别从 1–5 变成 2–5、从 0–12 变成 1–12。">A north-up minimap helped agents track their position while turning. V6.4 through V6.9c scored in six straight matches against human players, without a match win. The team peaked at 35 eliminations on Dust II and 32 on Mirage. Both clips end early. Match logs confirm the scores went from 1–5 to 2–5 and from 0–12 to 1–12.</p>
-       <div class="examples"><a href="#replay" data-source="human" data-seek="40"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第七回合">Round seven</span> <time>00:40</time></a><a href="#replay" data-source="human" data-seek="62"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="换边后得分">After switching sides</span> <time>01:02</time></a></div>
-      </div>
-     </details>
-     <details class="release" id="v7">
-      <summary>
-       <span class="version">V7</span>
-       <span class="change">
-        <strong data-zh="攻防双方分开学走位">Different movement models for each side</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="进攻、防守各训练一个 GRU">One GRU for offense and one for defense</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="职业选手移动片段，进攻 131,371 段，防守 115,989 段">131,371 offensive and 115,989 defensive clips</span></span>
-       </span>
-       <span class="outcomes"><span class="result test"><small data-zh="移动按键预测">Movement key accuracy</small><b data-zh="87.2% / 83.6%">87.2% / 83.6%</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="V7.7b 换边时会切换移动模型。两项数字依次是进攻和防守模型在验证集上猜对移动键的比例。这组记录没有单列整场战绩。">V7.7b switched movement models at halftime. The two figures measure how often each model predicted the recorded movement keys on held-out clips, offense first. The records give no separate match total.</p>
-       
-      </div>
-     </details>
-     <details class="release" id="v8-5">
-      <summary>
-       <span class="version">V8.5</span>
-       <span class="change">
-        <strong data-zh="选路时考虑楼层和队友的位置">Routes account for elevation and teammates</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="三维移动模型与 4B 指挥模型">A 3D movement model and a 4B team leader</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="指挥训练集含 72,000 对方案，双图各 36,000 对">72,000 plan comparisons, 36,000 per map</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 19 场">Expert bots · 19 games</small><b data-zh="13 胜 4 平 2 负">13W 4D 2L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="V8 开始区分地图上的不同楼层。到了 V8.5，训练指挥模型时还会比较同一局面下的两种安排。战绩来自沙城 II 和荒漠迷城的 19 场完整比赛，DUST 打进攻。">V8 introduced 3D maps. By V8.5 the team leader also learned by comparing two plans for the same situation. DUST played offense in 19 full matches on Dust II and Mirage.</p>
-       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>68.4%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>238–168</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>58.6%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>1.19</dd></div></dl>
-      </div>
-     </details>
-     <details class="release" id="v9">
-      <summary>
-       <span class="version">V9</span>
-       <span class="change">
-        <strong data-zh="学会在狭窄通道里给队友让路">Making room for teammates</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="V9.2 的攻防移动模型分别学习三维路线">V9.2 movement GRUs for both sides</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="双图同步保留五人轨迹，增加窄门、拥挤路段的比重">Synced team paths on two maps, with more weight on tight spaces</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="困难电脑人 · 10 场">Hard bots · 10 games</small><b data-zh="8 胜 1 平 1 负">8W 1D 1L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="把 V9 和 V9.2 移动模型装进 V8.5 队伍后，沙城 II 的 7 场打出 5 胜 1 平 1 负，荒漠迷城的 3 场全胜。对手均为困难级电脑人，与上方 19 场专家级比赛分开统计。">With V9 and V9.2 movement, the V8.5 team went 5W 1D 1L on Dust II and won all three matches on Mirage. These ten matches against Hard bots are separate from the 19 against Expert bots above.</p>
-       
-      </div>
-     </details>
-     <details class="release" id="v10">
-      <summary>
-       <span class="version">V10</span>
-       <span class="change">
-        <strong data-zh="把五种走位经验教给一个模型">Five models teach one movement model</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="519 万参数移动模型，Qwen3.5-4B 负责指挥">5.19M movement model and Qwen3.5-4B team leader</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="指挥训练新增 18,326 条样本">18,326 new examples for team decisions</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 31 场">Expert bots · 31 games</small><b data-zh="29 胜 1 平 1 负">29W 1D 1L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="五个模型分别示范不同场景中的移动，比赛时只用一个模型控制走位。V10 系列在沙城 II 的 16 场全胜，另有 15 场在荒漠迷城。总计 31 场，已包含下方 V10.6 的 5 场。">Five specialists demonstrated movement in different situations. One model handled movement in matches. V10 won all 16 matches on Dust II and played 15 more on Mirage. The 31 matches include all five V10.6 matches below.</p>
-       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>93.5%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>399–214</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>65.1%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>1.13</dd></div></dl>
-      </div>
-     </details>
-     <details class="release" id="v10-6">
-      <summary>
-       <span class="version">V10.6</span>
-       <span class="change">
-        <strong data-zh="只让一个程序控制转向">One controller handles turns</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="保留 V10 指挥，换用 V11 移动模型">V10 team leader with the V11 movement model</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="复查 5,500 多次原地转圈的记录">Reviewed over 5,500 incidents of spinning in place</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="计入 V10 · 5 场">Part of V10 · 5 games</small><b data-zh="5 胜 0 负">5W 0L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="队员转弯时，旧的导航程序也在调整视角。改为只让一套程序负责后，这组专家电脑人测试五场全胜。沙城 II 的比分为 13–5、13–6、13–8，荒漠迷城为 13–3、13–9。">The old navigation code was still moving the view while the agent turned. After the fix, this build won all five matches against Expert bots. Scores were 13–5, 13–6 and 13–8 on Dust II and 13–3 and 13–9 on Mirage.</p>
-       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>100.0%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>65–31</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>67.7%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>1.19</dd></div></dl>
-       <div class="examples"><a href="#replay" data-source="computer" data-seek="104"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="五人同步视角">All five views</span> <time>01:44</time></a><a href="#replay" data-source="computer" data-seek="132"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第 13 分">The 13th point</span> <time>02:12</time></a></div>
-      </div>
-     </details>
-     <details class="release" id="v11">
-      <summary>
-       <span class="version">V11</span>
-       <span class="change">
-        <strong data-zh="单独训练转向和绕障">Practicing turns and detours</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="沿用 519 万参数的 GRU，重训移动">Retrained the 5.19M movement GRU</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="一次训练约 1.05 亿步模拟移动">104.9M simulated steps in one training run</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 2 场试跑">Expert trial · 2 games</small><b data-zh="1 胜 1 平 0 负">1W 1D 0L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="V11 是移动模型的编号。V13 队伍试用它时，沙城 II 打出 13–6，荒漠迷城打出 12–12。这两场没有计入 V13 的 143 场直播记录。V10.6 也用过这套移动模型。">V11 names a movement model. In two trials with the V13 team, it won 13–6 on Dust II and drew 12–12 on Mirage. These two matches are separate from the 143 live matches. V10.6 also used V11 movement.</p>
-       
-      </div>
-     </details>
-     <details class="release" id="v12">
-      <summary>
-       <span class="version">V12</span>
-       <span class="change">
-        <strong data-zh="让转身和横移更接近真人">Smoother turns and sidesteps</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="约 549 万参数的键鼠模仿模型">A 5.49M model trained to imitate keyboard and mouse input</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="722 场职业比赛，约 3,547 万帧操作记录">722 pro matches and 35.47M frames of input data</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 39 场">Expert bots · 39 games</small><b data-zh="1 胜 1 平 37 负">1W 1D 37L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="队员在拐角反复横移，常常耗尽回合时间。这组测试里，主力配置一度连输 27 场。0.95 的淘汰与阵亡之比稍高于 V13 直播版的 0.92，整场胜率却低了近 70 个百分点。">Agents kept sidestepping at corners and often ran out of time. The main build lost 27 matches in a row. Its group recorded a K/D of 0.95, slightly higher than live V13's 0.92, yet its match win rate was nearly 70 percentage points lower.</p>
-       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>2.6%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>175–501</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>25.9%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>0.95</dd></div></dl>
-      </div>
-     </details>
-     <details class="release" id="v13">
-      <summary>
-       <span class="version">V13</span>
-       <span class="change">
-        <strong data-zh="直播版换回 V11 移动模型">The live team returns to V11 movement</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="V10 指挥与 V11 移动，保留平滑转向">V10 leader and V11 movement with smoother turns</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="复用两套已训练的模型，连续记录 2,911 回合">Reused trained models, logged 2,911 rounds of play</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 143 场">Expert bots · 143 games</small><b data-zh="103 胜 16 平 24 负">103W 16D 24L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="直播版在沙城 II 的整场胜率是 81.7%，在荒漠迷城是 62.5%。143 场是这套组合的比赛样本，单独统计，和下面重写的 V13.3 分开。">The live team won 81.7% of its matches on Dust II and 62.5% on Mirage. These 143 matches measure the live build alone. The rewritten V13.3 team had a separate test.</p>
-       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>72.0%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>1749–1162</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>60.1%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>0.92</dd></div></dl>
-       <div class="examples"><a href="#replay" data-source="computer" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="第一回合">Opening round</span> <time>00:00</time></a><a href="#replay" data-source="computer" data-seek="60"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="守住 B 点">Holding B</span> <time>01:00</time></a></div>
-      </div>
-     </details>
-     <details class="release" id="v13-3">
-      <summary>
-       <span class="version">V13.3</span>
-       <span class="change">
-        <strong data-zh="五个模型协作，一次只发一套指令">Five models share a single decision process</strong>
-        <span><b data-zh="模型">Model</b><span data-zh="YOLO 识别、画面复核、4B 指挥、行动与移动模型">YOLO, a verifier, a 4B leader, action and movement models</span></span>
-        <span><b data-zh="数据">Data</b><span data-zh="动作判断训练集含 32,898 段比赛样本和 7,239 段实测样本">32,898 match clips and 7,239 live examples for the action model</span></span>
-       </span>
-       <span class="outcomes"><span class="result match"><small data-zh="专家电脑人 · 10 场">Expert bots · 10 games</small><b data-zh="8 胜 2 负">8W 2L</b></span></span>
-       <span class="fold" aria-hidden="true"></span>
-      </summary>
-      <div class="record">
-       <p data-zh="每次决策只能用当时已经收到的信息，最后由一个程序发出按键和鼠标动作。这组测试只在沙城 II 进行，不能用它代表两张地图的表现。">Each decision can use only information available at that moment. One program sends the final keystrokes and mouse movements. All ten matches were on Dust II.</p>
-       <dl class="rates"><div><dt data-zh="整场胜率">Match wins</dt><dd>80.0%</dd></div><div><dt data-zh="回合胜负">Rounds W–L</dt><dd>122–87</dd></div><div><dt data-zh="回合胜率">Round wins</dt><dd>58.4%</dd></div><div><dt data-zh="淘汰 / 阵亡">K/D</dt><dd>0.67</dd></div></dl>
-      </div>
-     </details>
+     <p class="scope" data-zh="图中每个点代表一次模型改动后的单场最好成绩。淘汰数和比分分别取最高值，可能来自不同场次。">Each point marks the team record with that setup. The team's highest elimination count and best score can come from different matches.</p>
     </div>
-    <p class="caption" data-zh="模型和数据只列本版的主要变化。0.8B 表示 8 亿参数，4B 表示 40 亿参数。训练样本、复盘记录与实测场次分别计数。整场胜率的分母包含平局，淘汰与阵亡之比表示每阵亡一次平均淘汰多少名对手。">Model sizes use B for billions of parameters and M for millions. Training examples, review logs and test matches are counted separately. Match win rates include draws in the denominator. K/D is eliminations per death.</p>
+    <div class="study" id="matches">
+     <h3 data-zh="完整 5v5 对阵专家电脑人">Full 5v5 matches against Expert bots</h3>
+     <p class="finding" data-zh="把五种走位经验教给同一个模型后，整场胜率从 68.4% 升到 93.5%，提高了 25.1 个百分点。改学真人键鼠操作时，队员常在拐角耗尽时间，39 场只赢了 1 场。">After one model learned from five movement specialists, match wins rose from 68.4% to 93.5%, up 25.1 percentage points. When the team switched to imitating human inputs, it often ran out of time at corners and won only one of 39 matches.</p>
+     <div class="curve" hidden>
+      <div class="measures" role="group" aria-label="Choose a metric" data-zh-label="选择指标"></div>
+      <div class="plot" role="group" aria-label="Choose a point for details" data-zh-label="选择数据点查看详情"></div>
+     </div>
+     <div class="observations">
+      <div class="observation">
+       <h4 data-zh="按楼层和队友位置选路">Routes account for elevation and teammates</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="三维移动模型区分楼层。40 亿参数的指挥模型学习比较同一局面的两个方案。">A 3D movement model tracked elevation. A 4B team leader learned to compare two plans for the same situation.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="指挥训练用了 72,000 对方案，沙城 II 和荒漠迷城各 36,000 对。">Training used 72,000 pairs of plans, split equally between Dust II and Mirage.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="19 场比赛赢了 13 场，另有 4 场平局和 2 场失利。">The team won 13 of 19 matches, drew four and lost two.</dd></div>
+       </dl>
+      </div>
+      <div class="observation">
+       <h4 data-zh="五个模型示范，一个模型负责走位">One movement model learns from five others</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="一个 519 万参数的模型学习五种走位经验，Qwen3.5-4B 负责全队指挥。">A 5.19M movement model learned from five specialists. Qwen3.5-4B coordinated the team.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="指挥模型新增 18,326 条训练样本。">The team leader trained on 18,326 additional examples.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="31 场赢了 29 场，沙城 II 的 16 场全胜。修正转向后五战全胜的记录已计入这 31 场。">DUST won 29 of 31 matches, including all 16 on Dust II. The total includes five wins after a turning fix.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="computer" data-seek="104"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="五个同步视角">Five views in sync</span> <time>01:44</time></a><a href="#replay" data-source="computer" data-seek="132"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="拿下第 13 分">Winning round 13</span> <time>02:12</time></a></div>
+      </div>
+      <div class="observation">
+       <h4 data-zh="直接学习职业选手的键鼠操作">Imitating pro players' keyboard and mouse input</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="约 549 万参数的模型模仿真人转身和横移。">A 5.49M model imitated how players turned and sidestepped.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="从 722 场职业比赛提取了约 3,547 万帧操作记录。">The training set contained 35.47 million frames of input data from 722 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="队员会在拐角反复横移，来不及完成目标。主力配置一度连输 27 场。">Agents kept sidestepping at corners until time ran out. The main setup lost 27 matches in a row.</dd></div>
+       </dl>
+      </div>
+      <div class="observation">
+       <h4 data-zh="恢复独立走位模型，保留平滑转向">Restoring a dedicated movement model</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="沿用 40 亿参数的指挥模型，换回专门练过转向和绕障的 519 万参数 GRU。">The team kept its 4B leader and restored a 5.19M GRU trained on turns and detours.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="移动模型的一次训练包含约 1.05 亿步模拟移动。直播测试另记录了 2,911 个回合。">One movement training run used 104.9 million simulated steps. The live evaluation covered 2,911 rounds.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="143 场赢了 103 场。沙城 II 的整场胜率为 81.7%，荒漠迷城为 62.5%。淘汰比略降，但赢下的回合更多了。">DUST won 103 of 143 matches. Match wins reached 81.7% on Dust II and 62.5% on Mirage. The team won more rounds despite a slight drop in K/D.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="computer" data-seek="0"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="首回合">First round</span> <time>00:00</time></a><a href="#replay" data-source="computer" data-seek="60"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="守住 B 点">Holding B</span> <time>01:00</time></a></div>
+      </div>
+     </div>
+     <details class="scores" open>
+      <summary data-zh="查看全部数据">All results</summary>
+      <table>
+       <thead><tr><th scope="col" data-zh="改动">Change</th><th scope="col" data-zh="胜 / 平 / 负">W / D / L</th><th scope="col" data-zh="回合胜负">Rounds W–L</th><th scope="col" data-zh="整场胜率">Matches won</th><th scope="col" data-zh="回合胜率">Rounds won</th><th scope="col" data-zh="淘汰比">K/D</th></tr></thead>
+       <tbody>
+        <tr><th scope="row" data-zh="三维选路">3D routes</th><td>13 / 4 / 2</td><td>238–168</td><td>68.4%</td><td>58.6%</td><td>1.19</td></tr>
+        <tr><th scope="row" data-zh="统一走位">One model</th><td>29 / 1 / 1</td><td>399–214</td><td>93.5%</td><td>65.1%</td><td>1.13</td></tr>
+        <tr><th scope="row" data-zh="模仿键鼠">Imitation</th><td>1 / 1 / 37</td><td>175–501</td><td>2.6%</td><td>25.9%</td><td>0.95</td></tr>
+        <tr><th scope="row" data-zh="恢复走位">Retrained GRU</th><td>103 / 16 / 24</td><td>1,749–1,162</td><td>72.0%</td><td>60.1%</td><td>0.92</td></tr>
+       </tbody>
+      </table>
+     </details>
+     <p class="scope" data-zh="四组都是沙城 II 和荒漠迷城的完整比赛，DUST 打进攻。整场胜率的分母含平局。各组场次和训练数据不同，差值不能单独归因于某项改动。">All four tests were full matches on Dust II and Mirage with DUST on offense. Match totals include draws. Sample sizes and training data varied, so the differences do not isolate the effect of a single change.</p>
+    </div>
+    <div class="study" id="trials">
+     <h3 data-zh="每组十回合对阵专家电脑人">Ten rounds per test against Expert bots</h3>
+     <p class="finding" data-zh="在荒漠迷城，进攻赢了 9 回合，防守只赢了 5 回合。换到没用来训练的远古遗迹和核子危机，分别赢了 8 回合和 9 回合。">On Mirage, the team won nine rounds on offense and five on defense. On two maps held out of training, it won eight rounds on Ancient and nine on Nuke.</p>
+     <div class="curve" hidden>
+      <div class="measures" role="group" aria-label="Choose a metric" data-zh-label="选择指标"></div>
+      <div class="plot" role="group" aria-label="Choose a point for details" data-zh-label="选择数据点查看详情"></div>
+     </div>
+     <div class="observations">
+      <div class="observation">
+       <h4 data-zh="沙城 II · 进攻">Dust II · Offense</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="这十回合全部获胜。另一组 80 回合测试赢了 65 回合，胜率为 81.3%。">DUST won all ten rounds. In a separate 80-round test it won 65, a win rate of 81.3%.</dd></div>
+       </dl>
+       <div class="examples"><a href="#replay" data-source="computer" data-seek="12"><svg class="ic" aria-hidden="true"><use href="#play"/></svg><span data-zh="六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
+      </div>
+      <div class="observation">
+       <h4 data-zh="沙城 II · 防守">Dust II · Defense</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 9 回合，平均每次阵亡淘汰 2.88 名对手。">DUST won 9 of ten rounds and averaged 2.88 eliminations per death.</dd></div>
+       </dl>
+      </div>
+      <div class="observation">
+       <h4 data-zh="荒漠迷城 · 进攻">Mirage · Offense</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 9 回合，平均每次阵亡淘汰 2.47 名对手。">DUST won 9 of ten rounds and averaged 2.47 eliminations per death.</dd></div>
+       </dl>
+      </div>
+      <div class="observation">
+       <h4 data-zh="荒漠迷城 · 防守">Mirage · Defense</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 5 回合，平均每次阵亡淘汰 1.85 名对手。">DUST won 5 of ten rounds and averaged 1.85 eliminations per death.</dd></div>
+       </dl>
+      </div>
+      <div class="observation">
+       <h4 data-zh="远古遗迹 · 新地图">Ancient · Unseen</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="训练时没有用过远古遗迹的录像。">The team had never trained on Ancient.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 8 回合，平均每次阵亡淘汰 3.38 名对手。">DUST won 8 of ten rounds and averaged 3.38 eliminations per death.</dd></div>
+       </dl>
+      </div>
+      <div class="observation">
+       <h4 data-zh="核子危机 · 新地图">Nuke · Unseen</h4>
+       <dl>
+        <div><dt data-zh="模型">Model</dt><dd data-zh="YOLOv10 识别人，独立的移动模型选路。">YOLOv10 detected players and a separate model chose the route.</dd></div>
+        <div><dt data-zh="数据">Data</dt><dd data-zh="训练时没有用过核子危机的录像。">The team had never trained on Nuke.</dd></div>
+        <div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 9 回合，平均每次阵亡淘汰 1.19 名对手。">DUST won 9 of ten rounds and averaged 1.19 eliminations per death.</dd></div>
+       </dl>
+      </div>
+     </div>
+     <details class="scores" open>
+      <summary data-zh="查看全部数据">All results</summary>
+      <table>
+       <thead><tr><th scope="col" data-zh="地图与阵营">Map and side</th><th scope="col" data-zh="回合胜负">Rounds W–L</th><th scope="col" data-zh="回合胜率">Rounds won</th><th scope="col" data-zh="淘汰比">K/D</th></tr></thead>
+       <tbody>
+        <tr><th scope="row" data-zh="沙城 II · 进攻">Dust II · Offense</th><td>10–0</td><td>100%</td><td>3.73</td></tr>
+        <tr><th scope="row" data-zh="沙城 II · 防守">Dust II · Defense</th><td>9–1</td><td>90%</td><td>2.88</td></tr>
+        <tr><th scope="row" data-zh="荒漠迷城 · 进攻">Mirage · Offense</th><td>9–1</td><td>90%</td><td>2.47</td></tr>
+        <tr><th scope="row" data-zh="荒漠迷城 · 防守">Mirage · Defense</th><td>5–5</td><td>50%</td><td>1.85</td></tr>
+        <tr><th scope="row" data-zh="远古遗迹 · 新地图">Ancient · Unseen</th><td>8–2</td><td>80%</td><td>3.38</td></tr>
+        <tr><th scope="row" data-zh="核子危机 · 新地图">Nuke · Unseen</th><td>9–1</td><td>90%</td><td>1.19</td></tr>
+       </tbody>
+      </table>
+     </details>
+     <p class="scope" data-zh="每根柱子代表一组十回合测试。地图、阵营或模型不同，柱子的顺序不代表训练进度。">Each bar covers ten rounds. The maps, sides or models differ. The order of the bars does not represent training progress.</p>
+    </div>
+    <details class="side-tests">
+     <summary data-zh="其他测试与训练数据">Other tests and training data</summary>
+     <dl>
+      <div><dt data-zh="移动按键预测">Predicting movement keys</dt>
+       <dd data-zh="攻防各训练一个 GRU，分别用了 131,371 和 115,989 段职业选手走位录像。在留出的验证片段上，按键预测准确率分别为 87.2% 和 83.6%。">Separate GRUs trained on 131,371 offensive and 115,989 defensive clips. They predicted movement keys correctly on 87.2% and 83.6% of held-out examples, respectively.</dd></div>
+      <div><dt data-zh="困难级电脑人">Hard bots</dt>
+       <dd data-zh="早期 8 亿参数模型的一批训练数据有 70,405 段操作录像。四场全胜，73 回合拿下 52 回合。后来增加窄门和队员拥挤时的五人轨迹，分开训练攻防移动模型，另测十场，8 胜 1 平 1 负。">One early 0.8B model trained on a set of 70,405 clips. It won all four matches and 52 of 73 rounds. In a separate test, side-specific models trained on team movement through crowded passages went 8–1–1 in ten matches.</dd></div>
+      <div><dt data-zh="转向与绕障">Turns and detours</dt>
+       <dd data-zh="复查 5,500 多次原地转圈记录后，改由一个程序控制转向。修复后的五场已计入上方 31 场，回合战绩为 65 胜 31 负。直播前另有两场试跑，沙城 II 13–6，荒漠迷城 12–12，未计入直播的 143 场。">After reviewing over 5,500 cases of spinning in place, we gave one controller sole control of turns. The five matches included in the 31-match test went 65–31 in rounds. Two trials before the 143-match live run, 13–6 on Dust II and 12–12 on Mirage, are counted separately.</dd></div>
+      <div><dt data-zh="五个模型协作，单测沙城 II">Five models on Dust II only</dt>
+       <dd data-zh="识别、画面复核、指挥、行动和走位五个模型共用一套键鼠控制。行动模型使用 32,898 段比赛样本和 7,239 段实测样本训练。对阵专家电脑人 8 胜 2 负，赢下 209 回合中的 122 回合（58.4%），淘汰比为 0.67。">Detection, visual review, team planning, action and movement shared one set of controls. The action model trained on 32,898 match clips and 7,239 live examples. Against Expert bots, DUST won eight of ten matches and 122 of 209 rounds (58.4%), with a K/D of 0.67.</dd></div>
+     </dl>
+    </details>
    </section>
   </article>
  </div>

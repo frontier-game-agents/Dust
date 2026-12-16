@@ -8,19 +8,34 @@ const theme = $(".theme");
 const languageButtons = $$(".languages button");
 const tr = (zh, en) => root.lang === "en" ? en : zh;
 
-// In data-zh, {0}, {1}, ... stand for the original inline elements (links,
-// emphasis, icons, etc.). Keep the elements and their event handlers intact.
-const translations = $$("[data-zh]").map(el => {
-  const en = [...el.childNodes];
-  const zh = el.dataset.zh.split(/\{(\d+)\}/).map((part, i) =>
+// /en/ and /zh/ have localized HTML and share the same assets. The original
+// project URL defaults to English unless the visitor has chosen a language.
+const initialLanguage = root.lang;
+const alternate = initialLanguage === "en" ? "zh" : "en";
+const languagePage = root.hasAttribute("data-localized");
+const siteRoot = new URL(languagePage ? "../" : "./", location.href);
+// Keep relative media and the favicon on the project root when the first
+// language switch changes the address from /Dust/ to /Dust/en/ or /Dust/zh/.
+if (!languagePage && location.protocol !== "file:") {
+  for (const attr of ["src", "poster", "href"]) {
+    for (const el of $$(`img[${attr}],video[${attr}],link[${attr}]`)) {
+      el.setAttribute(attr, new URL(el.getAttribute(attr), siteRoot).href);
+    }
+  }
+}
+
+// Placeholders stand for inline elements. Keep their event handlers intact.
+const translations = $$("[data-" + alternate + "]").map(el => {
+  const original = [...el.childNodes];
+  const other = el.dataset[alternate].split(/\{(\d+)\}/).map((part, i) =>
     i % 2 ? el.children[Number(part)] : part);
-  return () => el.replaceChildren(...tr(zh, en));
+  return () => el.replaceChildren(...(root.lang === initialLanguage ? original : other));
 });
 for (const attr of ["aria-label", "alt", "content"]) {
-  const name = "data-zh-" + attr.replace("aria-", "");
+  const name = "data-" + alternate + "-" + attr.replace("aria-", "");
   for (const el of $$("[" + name + "]")) {
-    const en = el.getAttribute(attr);
-    translations.push(() => el.setAttribute(attr, tr(el.getAttribute(name), en)));
+    const original = el.getAttribute(attr);
+    translations.push(() => el.setAttribute(attr, root.lang === initialLanguage ? original : el.getAttribute(name)));
   }
 }
 
@@ -29,9 +44,19 @@ function translatePage(lang) {
   translations.forEach(apply => apply());
   languageButtons.forEach(btn => btn.setAttribute("aria-pressed", String(btn.lang === lang)));
 }
-let preferredLanguage;
-try { preferredLanguage = localStorage.getItem("dust-lang"); } catch {}
-if (preferredLanguage === "zh-CN") translatePage("zh-CN");
+if (!languagePage) {
+  try {
+    if (localStorage.getItem("dust-lang") === "zh-CN") translatePage("zh-CN");
+  } catch {}
+}
+
+function updateShareLink(lang) {
+  if (location.protocol === "file:") return;
+  const link = new URL(lang === "en" ? "en/" : "zh/", siteRoot);
+  link.search = location.search;
+  link.hash = location.hash;
+  history.replaceState(history.state, "", link);
+}
 
 function setMode(dark) {
   root.dataset.theme = dark ? "dark" : "light";
@@ -82,26 +107,26 @@ addEventListener("load", updateReading);
 // Inline chapter data keeps file:// playback independent of fetch permissions.
 const films = {
   human: [
-    ["net32", 0, "防守第一分", "Dust2", "V3.2"],
-    ["net44", 14, "进攻第一分", "Dust2", "V4.4"],
-    ["net57", 30, "拱门前的十秒", "Mirage", "V5.7"],
-    ["net64", 40, "从隧道到 B 点", "Dust2", "V6.4"],
-    ["net69", 62, "换边后的第一回合", "Dust2", "V6.9c"],
+    ["net32", 0, "防守第一分", "Dust2"],
+    ["net44", 14, "进攻第一分", "Dust2"],
+    ["net57", 30, "拱门前的十秒", "Mirage"],
+    ["net64", 40, "从隧道到 B 点", "Dust2"],
+    ["net69", 62, "换边后的第一回合", "Dust2"],
   ],
   computer: [
-    ["mir_01", 0, "第一回合，险胜", "Mirage", "V13"],
-    ["d2_00", 12, "六秒五杀", "Dust2", "V4.3a"],
-    ["d2_01", 20, "9 点血的残局", "Dust2", "V10.6"],
-    ["d2_02", 30, "队友进了 B 点", "Dust2", "V10.6"],
-    ["d2_07", 38, "从大门到 A 点", "Dust2", "V13"],
-    ["d2_06", 48, "小道上的五杀", "Dust2", "V13"],
-    ["d2_05", 60, "守住 B 点", "Dust2", "V13"],
-    ["mir_05", 70, "拱门前的队友", "Mirage", "V13"],
-    ["mir_02", 78, "7 点血的坚持", "Mirage", "V13"],
-    ["mir_06", 90, "从二楼到市场", "Mirage", "V13"],
-    ["mpov_d2", 104, "同一条街，五个视角", "Dust2", "V10.6"],
-    ["mpov_mir", 116, "队友在看哪里？", "Mirage", "V10.6"],
-    ["mir_04", 132, "赛点，拿下第 13 分", "Mirage", "V10.6"],
+    ["mir_01", 0, "第一回合，险胜", "Mirage"],
+    ["d2_00", 12, "六秒五杀", "Dust2"],
+    ["d2_01", 20, "9 点血的残局", "Dust2"],
+    ["d2_02", 30, "队友进了 B 点", "Dust2"],
+    ["d2_07", 38, "从大门到 A 点", "Dust2"],
+    ["d2_06", 48, "小道上的五杀", "Dust2"],
+    ["d2_05", 60, "守住 B 点", "Dust2"],
+    ["mir_05", 70, "拱门前的队友", "Mirage"],
+    ["mir_02", 78, "7 点血的坚持", "Mirage"],
+    ["mir_06", 90, "从二楼到市场", "Mirage"],
+    ["mpov_d2", 104, "同一条街，五个视角", "Dust2"],
+    ["mpov_mir", 116, "队友在看哪里？", "Mirage"],
+    ["mir_04", 132, "赛点，拿下第 13 分", "Mirage"],
   ]
 };
 const plainTitles = {
@@ -130,13 +155,15 @@ const mapName = map => tr(map === "Dust2" ? "沙城 II" : "荒漠迷城", englis
 
 // The English cut is also available without JavaScript. Both editions
 // share the same chapter boundaries.
-const editions = players.map(player => ({
-  player, zh: player.dataset.zhSrc, en: player.getAttribute("src")
-}));
+const editions = players.map(player => {
+  const other = new URL(player.getAttribute("data-" + alternate + "-src"), document.baseURI).href;
+  return {player, en: initialLanguage === "en" ? player.src : other,
+    zh: initialLanguage === "en" ? other : player.src};
+});
 function selectEdition() {
   for (const {player, zh, en} of editions) {
     const src = tr(zh, en);
-    if (player.getAttribute("src") === src) continue;
+    if (player.src === src) continue;
     const resume = !player.paused;
     const position = player.currentTime;
     const rate = player.playbackRate;
@@ -162,12 +189,12 @@ function translateFilm() {
   bigPlay.setAttribute("aria-label", tr("播放", "Play ") + video.getAttribute("aria-label"));
   localVideo.lastChild.textContent = localVideo.hasAttribute("download")
     ? tr("下载视频", "Download") : tr("打开视频", "Open video");
-  cuts.forEach(([key,,title,map,ver], i) => {
+  cuts.forEach(([key,,title,map], i) => {
     const row = list.children[i];
     const thumb = english ? key + "-en" : key;
-    row.querySelector("img").src = `media/${thumb}.webp`;
+    row.querySelector("img").src = new URL(`media/${thumb}.webp`, siteRoot).href;
     row.querySelector("b").textContent = tr(plainTitles[key] || title, englishTitles[key]);
-    row.querySelector("small").textContent = mapName(map) + " · " + ver;
+    row.querySelector("small").textContent = mapName(map);
   });
 }
 
@@ -251,23 +278,202 @@ for (const diagram of $$(".tech-demo")) {
   }
 }
 
-// Native details keep the open versions and their deep links across languages.
-const releases = $$("#releases .release");
-const allButton = $("#show-all");
-function syncVersions() {
-  const expanded = releases.every(row => row.open);
-  allButton.setAttribute("aria-expanded", String(expanded));
-  allButton.textContent = expanded ? tr("收起全部明细","Collapse all") : tr("展开全部明细","Expand all");
-  updateReading();
-}
-allButton.onclick = () => {
-  const expand = !releases.every(row => row.open);
-  releases.forEach(row => { row.open = expand; });
-  syncVersions();
+// Each series gets its labels and measurements from the visible results table.
+// Keep different opponents and formats separate. Only ordered stages get a line.
+const chartTypes = {
+  players: {first: 4, metrics: [
+    {column: 1, scale: 40, places: 0},
+    {column: 2, scale: 4, places: 0, score: true}
+  ]},
+  matches: {first: 1, metrics: [
+    {column: 3, scale: 100, places: 1, percentage: true},
+    {column: 4, scale: 100, places: 1, percentage: true},
+    {column: 5, scale: 1.6, places: 2, ratio: true}
+  ]},
+  trials: {first: 0, bars: true, metrics: [
+    {column: 2, scale: 100, places: 0, percentage: true},
+    {column: 3, scale: 4, places: 2, ratio: true}
+  ]}
 };
-releases.forEach(row => row.addEventListener("toggle", syncVersions));
-allButton.hidden = false;
-syncVersions();
+
+function node(name, className, text) {
+  const element = document.createElement(name);
+  element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+function chartButton(className, label, handler) {
+  const b = node("button", className, label);
+  b.type = "button";
+  b.onclick = handler;
+  return b;
+}
+function enableArrows(container) {
+  container.onkeydown = event => {
+    const controls = [...container.querySelectorAll("button")];
+    const i = controls.indexOf(event.target);
+    const targets = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:controls.length-1};
+    if (i === -1 || !Object.hasOwn(targets, event.key)) return;
+    event.preventDefault();
+    const next = controls[(targets[event.key]+controls.length) % controls.length];
+    next.focus({preventScroll:true});
+    next.click();
+  };
+}
+function setupStudy(panel) {
+  const {metrics, first, bars} = chartTypes[panel.id];
+  const table = panel.querySelector("table");
+  const rows = [...table.tBodies[0].rows];
+  const observations = [...panel.querySelectorAll(".observation")];
+  const plot = panel.querySelector(".plot");
+  const measures = panel.querySelector(".measures");
+  const curve = panel.querySelector(".curve");
+  const notes = node("div","chart-notes");
+  const focus = node("div","comparison");
+  focus.setAttribute("aria-live","polite");
+  const comparison = node("select","compare-with");
+  if (!bars) comparison.append(new Option("", "start"), new Option("", "previous"));
+  const definition = node("div","definition");
+  notes.append(focus);
+  if (!bars) notes.append(comparison);
+  curve.prepend(notes);
+  curve.append(definition);
+  curve.hidden = false;
+  panel.querySelector("h3").hidden = true;
+  panel.querySelector(".scores").open = false;
+  const cell = (i, col) => rows[i].cells[col].textContent;
+  const stage = i => cell(i,0);
+  const value = (i,m) => parseFloat(cell(i,m.column));
+  const title = m => table.tHead.rows[0].cells[m.column].textContent;
+  let selected = first, metric = metrics[0];
+  comparison.onchange = () => select(selected);
+  const points = [];
+  const metricButtons = metrics.map(m => {
+    const button = chartButton("measure", "", () => {
+      if (metric === m) return;
+      metric = m;
+      draw();
+      select(selected);
+    });
+    button.append(node("span","metric-title"),node("strong","metric-value"),node("span","metric-change"));
+    measures.append(button);
+    return button;
+  });
+  function select(index) {
+    selected = index;
+    const compare = !bars && index > 0;
+    const from = comparison.value === "previous" ? index-1 : 0;
+    const caption = compare ? stage(from) + " → " + stage(index) : stage(index);
+    const count = panel.id === "matches" ? cell(index,1).split("/").reduce((sum,n)=>sum + Number(n),0) : 0;
+    const sample = count ? tr(count+" 场",count+" matches") : "";
+    focus.textContent = [caption, sample].filter(Boolean).join(" · ");
+    metrics.forEach((m,j) => {
+      const button = metricButtons[j];
+      button.setAttribute("aria-pressed",String(m === metric));
+      button.children[0].textContent = title(m);
+      button.children[1].textContent = cell(index,m.column);
+      const delta = button.children[2];
+      if (compare) {
+        const diff = +(value(index,m) - value(from,m)).toFixed(m.places);
+        const unit = m.percentage ? tr(" 个百分点"," pp") : m.score ? tr(" 回合",Math.abs(diff) === 1 ? " round" : " rounds") : "";
+        const sign = diff > 0 ? "+" : "−";
+        delta.textContent = diff ? sign + Math.abs(diff).toFixed(m.places) + unit : tr("持平","No change");
+        delta.dataset.direction = diff > 0 ? "up" : diff < 0 ? "down" : "";
+      } else {
+        const [wins,losses] = cell(index,1).split("–");
+        delta.textContent = bars ? (m.percentage ? tr(wins+" 胜 "+losses+" 负",cell(index,1)+" W–L") : tr("每次阵亡","per death")) : tr("起点","Baseline");
+        delta.dataset.direction = "";
+      }
+    });
+    observations.forEach((el,i) => {
+      el.hidden = i !== selected;
+      points[i].setAttribute("aria-pressed",String(i === selected));
+      rows[i].classList.toggle("selected",i === selected);
+    });
+    definition.textContent = metric.ratio ? tr("淘汰比是平均每次阵亡淘汰的对手人数。","K/D is the number of eliminations per death.") :
+      metric.score ? tr("纵轴为单场赢下的回合数。","The vertical axis counts rounds won in a match.") :
+      metric.percentage && !bars ? tr("胜率差按图中显示值计算，单位为百分点。","Changes in percentage points (pp) use the displayed rates.") :
+      bars ? tr("选择柱子查看对应的地图和测试条件。","Select a bar to see the map and test conditions.") :
+      tr("选择指标，再点选图上的数据查看模型和训练数据的变化。","Choose a metric, then select a point to see what changed in training.");
+  }
+  function draw() {
+    plot.replaceChildren();
+    points.length = 0;
+    plot.classList.toggle("bars",!!bars);
+    const n = rows.length;
+    plot.style.setProperty("--count",n);
+    for (let tick=0; tick<=4; tick++) {
+      const label = (tick*metric.scale/4) + (metric.percentage ? "%" : "");
+      const rule = node("div","grid-rule");
+      rule.append(node("span","",label));
+      rule.style.bottom = tick * 25 + "%";
+      rule.setAttribute("aria-hidden","true");
+      plot.append(rule);
+    }
+    // HTML buttons carry the numbers. Only the connecting line is stretched.
+    const coords = rows.map((_,i) => [(i+.5)*100/n,100-value(i,metric)*100/metric.scale]);
+    if (!bars) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns,"svg");
+      svg.setAttribute("viewBox","0 0 100 100");
+      svg.setAttribute("preserveAspectRatio","none");
+      svg.setAttribute("aria-hidden","true");
+      const line = document.createElementNS(ns,"polyline");
+      line.setAttribute("points",coords.map(p=>p.join(",")).join(" "));
+      line.setAttribute("vector-effect","non-scaling-stroke");
+      const area = document.createElementNS(ns,"polygon");
+      area.setAttribute("points",coords[0][0]+",100 "+line.getAttribute("points")+" "+coords[n-1][0]+",100");
+      svg.append(area,line);
+      plot.append(svg);
+    }
+    coords.forEach(([,y],i) => {
+      const point = chartButton("point","",() => select(i));
+      point.style.setProperty("--height", (100-y)+"%");
+      const label = stage(i);
+      const amount = cell(i,metric.column);
+      point.setAttribute("aria-label",label+" · "+title(metric)+" "+amount);
+      const name = node("span","point-name",label);
+      if (bars) {
+        const [map,side] = label.split(" · ");
+        name.replaceChildren(map,node("small","",side));
+      }
+      point.append(node("span","mark"),node("span","amount",amount),name);
+      plot.append(point);
+      points.push(point);
+    });
+  }
+  enableArrows(measures);
+  enableArrows(plot);
+  return () => {
+    rows.forEach(row => [...row.cells].slice(1).forEach((cell,i) => {
+      cell.dataset.label = table.tHead.rows[0].cells[i+1].textContent;
+    }));
+    if (!bars) {
+      comparison.setAttribute("aria-label",tr("选择比较基准","Compare with"));
+      comparison.options[0].textContent = tr("与起点比","vs. first stage");
+      comparison.options[1].textContent = tr("与上一步比","vs. previous");
+    }
+    draw();
+    select(selected);
+  };
+}
+const studies = $$(".study");
+const refreshCharts = studies.map(setupStudy);
+const studySwitch = $(".study-switch");
+const studyButtons = $$(".study-switch button");
+studyButtons.forEach((button,i) => {
+  button.onclick = () => {
+    studies.forEach((panel,j) => {
+      panel.hidden = j !== i;
+      studyButtons[j].setAttribute("aria-pressed",String(j===i));
+    });
+    updateReading();
+  };
+});
+enableArrows(studySwitch);
+studyButtons[0].click();
+studySwitch.hidden = false;
+refreshCharts.forEach(render=>render());
 
 // Match the same reading block after reflow.
 function rememberReadingPosition() {
@@ -275,8 +481,8 @@ function rememberReadingPosition() {
   if (innerHeight + scrollY >= root.scrollHeight - 3)
     return () => scrollTo({top: root.scrollHeight, behavior: "instant"});
   const blocks = ".hero,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
-    ".byline,article h2,article h3,article p,.overview,.tech-demo,.version-nav,.release summary," +
-    ".record tr,.rates,.examples,footer";
+    ".byline,article h2,article h3,article p,.overview,.tech-demo,.study-switch,.measures,.plot," +
+    ".observations,.scores,.side-tests,footer";
   const before = $$(blocks);
   const edge = $(".mast").offsetHeight + 32;
   const i = before.findIndex(el => el.getBoundingClientRect().bottom > edge);
@@ -290,7 +496,7 @@ function rememberReadingPosition() {
 
 for (const btn of languageButtons) {
   btn.onclick = () => {
-    if (root.lang === btn.lang) return;
+    if (root.lang === btn.lang) { updateShareLink(btn.lang); return; }
     const restore = rememberReadingPosition();
     const chapter = list.children[previous];
     const offset = chapter.offsetTop - list.scrollTop;
@@ -300,7 +506,8 @@ for (const btn of languageButtons) {
     selectEdition();
     translateFilm();
     list.scrollTop = chapter.offsetTop - offset;
-    syncVersions();
+    refreshCharts.forEach(render=>render());
+    updateShareLink(btn.lang);
     restore();
     updateReading();
     try { localStorage.setItem("dust-lang", btn.lang); } catch {}
