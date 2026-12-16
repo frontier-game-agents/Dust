@@ -403,7 +403,8 @@ function setupStudy(panel) {
     const n = rows.length;
     plot.style.setProperty("--count",n);
     for (let tick=0; tick<=4; tick++) {
-      const label = (tick*metric.scale/4) + (metric.percentage ? "%" : "");
+      const tickValue = Number((tick * metric.scale / 4).toFixed(2));
+      const label = tickValue + (metric.percentage ? "%" : "");
       const rule = node("div","grid-rule");
       rule.append(node("span","",label));
       rule.style.bottom = tick * 25 + "%";
