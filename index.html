@@ -691,39 +691,39 @@
    </section>
    <section id="comparison" aria-labelledby="comparison-title">
     <h2 id="comparison-title" data-zh="我们的 CS:GO 对照实验">Our CS:GO experiments</h2>
-    <p data-zh="组建 CS2 五人队之前，我们在 CS:GO 的沙城 II 上复测了 {0} 的死亡竞赛模型。我们用它的对局录像微调了 {1} 发布的 GameScaling-0.8B，并缩短了模型从看到画面到执行动作的时间。">Before building our CS2 team, we retested the deathmatch agent from <a class="cite" id="cite-pearce" href="#ref-pearce" data-zh="Pearce 和 Zhu{0}">Pearce and Zhu<sup>[1]</sup></a> on Dust II in CS:GO. We used recordings of its matches to fine-tune GameScaling-0.8B from <a class="cite" id="cite-gamescaling" href="#ref-gamescaling" data-zh="Zhang 等人{0}">Zhang et al.<sup>[2]</sup></a> We also reduced the delay between seeing a frame and acting on it.</p>
+    <p data-zh="组建 CS2 五人队之前，我们在 CS:GO 的沙城 II 上复现了 {0} 的死亡竞赛实验。我们用该模型的对局录像微调了 {1} 发布的 GameScaling-0.8B，并缩短了从看到画面到执行动作的时间。我们将这套方案命名为 {2}。">Before building our CS2 team, we replicated the deathmatch experiment by <a class="cite" id="cite-pearce" href="#ref-pearce" data-zh="Pearce 和 Zhu{0}">Pearce and Zhu<sup>[1]</sup></a> on Dust II in CS:GO. We used recordings of their agent's matches to fine-tune GameScaling-0.8B from <a class="cite" id="cite-gamescaling" href="#ref-gamescaling" data-zh="Zhang 等人{0}">Zhang et al.<sup>[2]</sup></a> We also reduced the delay between seeing a frame and acting on it. We call our system <strong>dust-0.8B</strong>.</p>
     <div class="benchmark">
      <table>
       <caption data-zh="CS:GO 死亡竞赛 · 每分钟淘汰数">CS:GO deathmatch · Eliminations per minute</caption>
       <thead><tr><th scope="col" data-zh="成绩来源与模型">Source and model</th><th scope="col" data-zh="简单">Easy</th><th scope="col" data-zh="中等">Medium</th></tr></thead>
       <tbody>
        <tr class="published">
-        <th scope="row"><div class="test-model"><span class="source" data-zh="论文原值">Published</span><span data-zh="Pearce 和 Zhu">Pearce and Zhu</span><small data-zh="原论文表 3">Table 3 of the paper</small></div></th>
+        <th scope="row"><div class="test-model"><span class="source" data-zh="论文原值">Published</span><span data-zh="Pearce 和 Zhu">Pearce and Zhu</span></div></th>
         <td>5.06</td><td>3.72</td>
        </tr>
        <tr>
-        <th scope="row"><div class="test-model"><span class="source" data-zh="我们复测">Our rerun</span><span data-zh="Pearce 和 Zhu">Pearce and Zhu</span><small data-zh="原论文模型，每档 8 场">Original agent · 8 matches per level</small></div></th>
+        <th scope="row"><div class="test-model"><span class="source" data-zh="我们复现">Our replication</span><span data-zh="Pearce 和 Zhu">Pearce and Zhu</span></div></th>
         <td>5.08</td><td>3.54</td>
        </tr>
        <tr>
-        <th scope="row"><div class="test-model"><span class="source" data-zh="我们实测">Our baseline</span><span>GameScaling-0.8B</span><small data-zh="原版未微调，每档 4 场">As released · 4 matches per level</small></div></th>
+        <th scope="row"><div class="test-model"><span class="source" data-zh="我们复现">Our replication</span><span>GameScaling-0.8B</span></div></th>
         <td>0.05</td><td>0.00</td>
        </tr>
        <tr class="ours">
-        <th scope="row"><div class="test-model"><span class="source" data-zh="我们的结果">Our result</span><span>GameScaling-0.8B</span><small data-zh="微调并降低延迟后，每档 8 场">Our fine-tuned agent with lower latency · 8 matches per level</small></div></th>
+        <th scope="row"><div class="test-model"><span class="source" data-zh="我们的结果">Our result</span><span>dust-0.8B</span></div></th>
         <td>4.65</td><td>3.75</td>
        </tr>
       </tbody>
      </table>
     </div>
-    <p class="test-note" data-zh="我们每场测试 10 分钟。两行 GameScaling 成绩均由我们测得，微调前后使用的硬件不同。">Our matches lasted 10 minutes each. We measured both GameScaling results, using different hardware before and after fine-tuning.</p>
+    <p class="test-note" data-zh="每场 10 分钟。每档难度下，我们用原版 GameScaling-0.8B 跑了 4 场，用论文模型和 dust-0.8B 各跑了 8 场。微调前后使用的硬件不同。">At each difficulty, we played 4 matches with GameScaling-0.8B and 8 with each of the other two agents. Each match lasted 10 minutes. We used different hardware before and after fine-tuning.</p>
     <div class="benchmark paired">
      <table>
       <caption data-zh="我们的同场测试 · 淘汰防守方电脑的总数">Our side-by-side test · Total eliminations of defending bots</caption>
       <thead><tr><th scope="col" data-zh="参赛模型">Agent</th><th scope="col" data-zh="简单">Easy</th><th scope="col" data-zh="中等">Medium</th></tr></thead>
       <tbody>
        <tr><th scope="row" data-zh="Pearce 和 Zhu 的模型">Pearce and Zhu's agent</th><td>311</td><td>257</td></tr>
-       <tr class="ours"><th scope="row" data-zh="我们微调的 GameScaling-0.8B">Our fine-tuned GameScaling-0.8B</th><td>300</td><td>263</td></tr>
+       <tr class="ours"><th scope="row">dust-0.8B</th><td>300</td><td>263</td></tr>
       </tbody>
      </table>
     </div>
@@ -738,7 +738,7 @@
        <div class="ref-meta"><span data-zh="论文">Paper</span><span>2021</span><span>arXiv 2104.04258v2</span></div>
        <h3><a href="https://arxiv.org/html/2104.04258v2" lang="en">Counter-Strike Deathmatch with Large-Scale Behavioural Cloning<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></h3>
        <div class="ref-author" lang="en">Tim Pearce, Jun Zhu</div>
-       <p data-zh="我们复测了这篇论文的 CS:GO 死亡竞赛模型。对照实验中标为「论文原值」的两项成绩来自论文表 3。">We retested the authors' CS:GO deathmatch agent. Table 3 is the source of the two scores in the Published row.</p>
+       <p data-zh="我们复现了这篇论文的 CS:GO 死亡竞赛实验。对照实验中标为「论文原值」的两项成绩来自论文表 3。">We replicated the authors' CS:GO deathmatch experiment. Table 3 is the source of the two scores in the Published row.</p>
        <a class="back-cite" href="#cite-pearce" data-zh="{0}返回对照实验"><svg class="ic" aria-hidden="true"><use href="#return"/></svg>Back to the experiment</a>
       </div>
      </li>
@@ -748,7 +748,7 @@
        <div class="ref-meta"><span data-zh="论文">Paper</span><span>2026</span><span>arXiv 2610.28698</span></div>
        <h3><a href="https://arxiv.org/abs/2610.28698" lang="en">Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds<svg class="ic" aria-hidden="true"><use href="#external"/></svg></a></h3>
        <div class="ref-author" data-zh="Kuan Zhang、Yukun Chen、Zhihao Yang 等">Kuan Zhang, Yukun Chen, Zhihao Yang et al.</div>
-       <p data-zh="作者发布的 GameScaling-0.8B 是我们微调的起点。原版和微调版的 CS:GO 成绩都来自我们的测试。">We started with the authors' GameScaling-0.8B model. Our team measured the CS:GO results for both the original and fine-tuned models.</p>
+       <p data-zh="dust-0.8B 基于作者发布的 GameScaling-0.8B 微调而来。两者的 CS:GO 成绩都来自我们的测试。">We built dust-0.8B by fine-tuning the authors' GameScaling-0.8B model. Our team measured the CS:GO results for both models.</p>
        <a class="back-cite" href="#cite-gamescaling" data-zh="{0}返回微调实验"><svg class="ic" aria-hidden="true"><use href="#return"/></svg>Back to the model comparison</a>
       </div>
      </li>
