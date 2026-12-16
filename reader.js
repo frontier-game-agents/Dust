@@ -109,9 +109,9 @@ const films = {
   human: [
     ["net32", 0, "防守第一分", "Dust2"],
     ["net44", 14, "进攻第一分", "Dust2"],
-    ["net57", 30, "拱门前的十秒", "Mirage"],
-    ["net64", 40, "从隧道到 B 点", "Dust2"],
-    ["net69", 62, "换边后的第一回合", "Dust2"],
+    ["net57", 30, "拱门前的六秒", "Mirage"],
+    ["net64", 36, "从隧道到 B 点", "Dust2"],
+    ["net69", 58, "换边后的第一回合", "Dust2"],
   ],
   computer: [
     ["mir_01", 0, "第一回合，险胜", "Mirage"],
@@ -141,7 +141,7 @@ let video, cuts, previous;
 
 const englishTitles = {
   net32: "First point on defense", net44: "First point on offense",
-  net57: "Ten seconds at the arch", net64: "Tunnels to B", net69: "After the side switch",
+  net57: "Six seconds at the arch", net64: "Tunnels to B", net69: "After the side switch",
   mir_01: "A close first round", d2_00: "Five in six seconds",
   d2_01: "Only 9 HP left", d2_02: "A teammate reaches B",
   d2_07: "From the doors to A", d2_06: "Five on Short",
