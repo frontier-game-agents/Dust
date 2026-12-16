@@ -479,7 +479,7 @@ function rememberReadingPosition() {
     return () => scrollTo({top: root.scrollHeight, behavior: "instant"});
   const blocks = ".hero,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
     ".byline,article h2,article h3,article p,.overview,.tech-demo,.study-switch,.measures,.plot," +
-    ".observations,.scores,.match-notes,footer";
+    ".observations,.scores,.match-notes,.benchmark,.bibliography li,footer";
   const before = $$(blocks);
   const edge = $(".mast").offsetHeight + 32;
   const i = before.findIndex(el => el.getBoundingClientRect().bottom > edge);

@@ -23,6 +23,8 @@
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"></path></symbol>
 <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.4a9.2 9.2 0 0 1-11.4-11.3 9.2 9.2 0 1 0 11.4 11.3z"></path></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m10 8h-2M12 22v-2M2 12h2M5 5l1.5 1.5M19 5l-1.5 1.5M5 19l1.5-1.5M19 19l-1.5-1.5"></path></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"></path></symbol>
+<symbol id="return" viewBox="0 0 24 24"><path d="m9 4-6 6 6 6M3 10h12a6 6 0 0 1 6 6v2"></path></symbol>
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"></path></symbol>
 <symbol id="list" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"></path></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"></path></symbol>
@@ -34,7 +36,7 @@
 <div class="wrap head-inner">
 <a aria-label="DUST home" class="brand" data-zh-label="DUST 首页" href="#top"><img alt="" height="42" src="../assets/mark.svg" width="48"/><span>DUST</span></a>
 <nav aria-label="Main navigation" data-zh-label="主导航" id="links">
-<a data-zh="实战集锦" href="#replay">Highlights</a><a data-zh="项目概览" href="#start">Overview</a><a data-zh="关键技术" href="#system">How it works</a><a data-zh="战绩变化" href="#results">Results</a>
+<a data-zh="实战集锦" href="#replay">Highlights</a><a data-zh="项目概览" href="#start">Overview</a><a data-zh="关键技术" href="#system">How it works</a><a data-zh="战绩变化" href="#results">Results</a><a data-zh="参考文献" href="#references">References</a>
 </nav>
 <div aria-label="Language" class="languages" data-zh-label="语言" hidden="" role="group">
 <button aria-pressed="false" lang="zh-CN" type="button">中文</button>
@@ -99,7 +101,8 @@
 <a class="sub" data-zh="态势地图" href="#map">Shared map</a>
 <a class="sub" data-zh="分层 Harness" href="#harness">Team coordination</a>
 <a data-zh="战绩变化" href="#results">Results</a>
-<a data-zh="对照实验与引用" href="#comparison">Related work</a>
+<a data-zh="对照实验" href="#comparison">CS:GO tests</a>
+<a data-zh="参考文献与相关工作" href="#references">References</a>
 </nav>
 </div>
 </aside>
@@ -382,6 +385,7 @@
 </figure>
 <p data-zh="图中采用的设置是声音线索保留 5.5 秒，目击记录保留 11 秒。时间越久，队员越少依赖这条消息。{0}">In this example, sound markers last 5.5 seconds and sightings last 11. Agents give older reports less weight. <mark data-zh="标记消失只说明没有新消息，路口仍可能有人。">An expired marker means no new reports have come in. Someone could still be there.</mark></p>
 <h3 data-zh="用分层 Harness 协调全队行动" id="harness">How a layered harness coordinates the team</h3>
+<p data-zh="玩家可以向{0}这样的 AI 队友下达指令。DUST 的五名队员都是 AI，由队内的指挥模型分配任务。">Players can give instructions to AI teammates such as <a class="cite" data-zh="超参数科技的 Game Bot{0}" href="#ref-game-bot" id="cite-game-bot">Game Bot from Parametrix.ai<sup>[3]</sup></a>. In DUST, all five teammates are AI agents, and a team leader model assigns their roles.</p>
 <p data-zh="我们用 763 场职业比赛的记录训练指挥模型，让它根据比分、时间和队员手里的钱决定买什么、去哪儿集合。全队分工每秒更新一次就够了。队员走到墙边，却等不了一秒才拐弯。">We trained the team leader on records from 763 professional matches. It uses the score, time and available money to decide what to buy and where to meet. Updating roles once a second works for the team. An agent approaching a wall needs to turn much sooner.</p>
 <p data-zh="指挥定目标，小组互报进度，队员自己选路。普通消息可以等当前动作完成，紧急变化可以打断旧安排，过时的消息直接丢弃。">The leader sets a goal, small groups share updates, and each agent picks a route. Routine messages wait until the current action ends. Urgent news can interrupt the plan. Outdated messages get discarded.</p>
 <figure aria-label="How the team coordinates decisions at different levels" class="tech-demo" data-step="detour" data-zh-label="分层 Harness 示意图" id="harness-demo">
@@ -688,7 +692,7 @@
 </section>
 <section aria-labelledby="comparison-title" id="comparison">
 <h2 data-zh="我们的 CS:GO 对照实验" id="comparison-title">Our CS:GO experiments</h2>
-<p data-zh="组建 CS2 五人队之前，我们在 CS:GO 的沙城 II 上复测了 {0} 的死亡竞赛模型。我们用它的对局录像微调了 {1} 发布的 GameScaling-0.8B，并缩短了模型从看到画面到执行动作的时间。">Before building our CS2 team, we retested the deathmatch agent from <a data-zh="Pearce 和 Zhu" href="https://arxiv.org/html/2104.04258v2" title="Counter-Strike Deathmatch with Large-Scale Behavioural Cloning">Pearce and Zhu</a> on Dust II in CS:GO. We used recordings of its matches to fine-tune GameScaling-0.8B from <a data-zh="Zhang 等人" href="https://arxiv.org/abs/2610.28698" title="Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds">Zhang et al.</a> We also reduced the delay between seeing a frame and acting on it.</p>
+<p data-zh="组建 CS2 五人队之前，我们在 CS:GO 的沙城 II 上复测了 {0} 的死亡竞赛模型。我们用它的对局录像微调了 {1} 发布的 GameScaling-0.8B，并缩短了模型从看到画面到执行动作的时间。">Before building our CS2 team, we retested the deathmatch agent from <a class="cite" data-zh="Pearce 和 Zhu{0}" href="#ref-pearce" id="cite-pearce">Pearce and Zhu<sup>[1]</sup></a> on Dust II in CS:GO. We used recordings of its matches to fine-tune GameScaling-0.8B from <a class="cite" data-zh="Zhang 等人{0}" href="#ref-gamescaling" id="cite-gamescaling">Zhang et al.<sup>[2]</sup></a> We also reduced the delay between seeing a frame and acting on it.</p>
 <div class="benchmark">
 <table>
 <caption data-zh="CS:GO 死亡竞赛 · 每分钟淘汰数">CS:GO deathmatch · Eliminations per minute</caption>
@@ -725,8 +729,41 @@
 </table>
 </div>
 <p class="test-note" data-zh="我们让两个模型参加同一批比赛，每档难度 8 场。防守方电脑是两个模型训练时都遇到过的对手。两档的差距都不足以判断谁更强。">We tested both agents in the same eight matches per difficulty. We counted defending bots because both agents had trained against them. Neither difference was statistically significant.</p>
-<h3 data-zh="DUST 与 Game Bot 的角色差异">Team roles in DUST and Game Bot</h3>
-<p data-zh="{0} 既能当对手，根据玩家表现调整难度，也能当队友，响应玩家指挥。DUST 的五个位置都由 AI 担任，队员之间要自己分工、共享信息。"><a data-zh="超参数科技的 Game Bot" href="https://www.chaocanshu.cn/product/game_bot">Game Bot from Parametrix.ai</a> can adjust difficulty as an opponent or follow player instructions as a teammate. In DUST, AI agents fill all five positions, so they must share information and divide up roles among themselves.</p>
+</section>
+<section aria-labelledby="references-title" id="references">
+<h2 data-zh="参考文献与相关工作" id="references-title">References and related work</h2>
+<ol class="bibliography" role="list">
+<li id="ref-pearce" tabindex="-1">
+<span aria-hidden="true" class="ref-number">[1]</span>
+<div>
+<div class="ref-meta"><span data-zh="论文">Paper</span><span>2021</span><span>arXiv 2104.04258v2</span></div>
+<h3><a href="https://arxiv.org/html/2104.04258v2" lang="en">Counter-Strike Deathmatch with Large-Scale Behavioural Cloning<svg aria-hidden="true" class="ic"><use href="#external"></use></svg></a></h3>
+<div class="ref-author" lang="en">Tim Pearce, Jun Zhu</div>
+<p data-zh="我们复测了这篇论文的 CS:GO 死亡竞赛模型。对照实验中标为「论文原值」的两项成绩来自论文表 3。">We retested the authors' CS:GO deathmatch agent. Table 3 is the source of the two scores in the Published row.</p>
+<a class="back-cite" data-zh="{0}返回对照实验" href="#cite-pearce"><svg aria-hidden="true" class="ic"><use href="#return"></use></svg>Back to the experiment</a>
+</div>
+</li>
+<li id="ref-gamescaling" tabindex="-1">
+<span aria-hidden="true" class="ref-number">[2]</span>
+<div>
+<div class="ref-meta"><span data-zh="论文">Paper</span><span>2026</span><span>arXiv 2610.28698</span></div>
+<h3><a href="https://arxiv.org/abs/2610.28698" lang="en">Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds<svg aria-hidden="true" class="ic"><use href="#external"></use></svg></a></h3>
+<div class="ref-author" data-zh="Kuan Zhang、Yukun Chen、Zhihao Yang 等">Kuan Zhang, Yukun Chen, Zhihao Yang et al.</div>
+<p data-zh="作者发布的 GameScaling-0.8B 是我们微调的起点。原版和微调版的 CS:GO 成绩都来自我们的测试。">We started with the authors' GameScaling-0.8B model. Our team measured the CS:GO results for both the original and fine-tuned models.</p>
+<a class="back-cite" data-zh="{0}返回微调实验" href="#cite-gamescaling"><svg aria-hidden="true" class="ic"><use href="#return"></use></svg>Back to the model comparison</a>
+</div>
+</li>
+<li id="ref-game-bot" tabindex="-1">
+<span aria-hidden="true" class="ref-number">[3]</span>
+<div>
+<div class="ref-meta"><span data-zh="产品资料">Product</span></div>
+<h3><a href="https://www.chaocanshu.cn/product/game_bot" lang="en">Game Bot<svg aria-hidden="true" class="ic"><use href="#external"></use></svg></a></h3>
+<div class="ref-author" data-zh="超参数科技（Parametrix.ai）">Parametrix.ai</div>
+<p data-zh="Game Bot 可以根据玩家表现调整对抗难度，也能作为队友响应玩家指挥。DUST 则由五名 AI 共享信息，自行分配任务。">Game Bot can adapt its difficulty as an opponent or follow player instructions as a teammate. In DUST, five AI agents share information and divide up the work themselves.</p>
+<a class="back-cite" data-zh="{0}返回队内分工" href="#cite-game-bot"><svg aria-hidden="true" class="ic"><use href="#return"></use></svg>Back to team coordination</a>
+</div>
+</li>
+</ol>
 </section>
 </article>
 </div>
