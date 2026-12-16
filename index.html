@@ -836,7 +836,6 @@
     <p data-zh="尽管架构和延迟不同，两个模型的同场表现很接近。与 Pearce 和 Zhu 的模型相比，DUST-0.8B 在简单难度下的淘汰数少 3.5%，在中等难度下多 2.3%。">Despite differences in architecture and latency, the two agents performed similarly in the same matches. DUST-0.8B recorded 3.5% fewer eliminations than Pearce and Zhu's agent on Easy and 2.3% more on Medium.</p>
 
     <h3 id="input-cycle" data-zh="相差 4 毫秒，就会晚一帧吗？">Does a 4 ms gap mean a missed frame?</h3>
-    <p data-zh="Pearce 和 Zhu 的专用模型一次就能算出当前的键鼠操作。DUST-0.8B 逐段生成动作，我们用{0}提前发出第一步。原版 GameScaling-0.8B 在早期测试中的实战中位延迟是 199.3 毫秒，DUST-0.8B 为 33.2 毫秒。">Pearce and Zhu's specialist predicts inputs directly. DUST-0.8B generates them in sequence, so our <a href="#streaming" data-zh="流式算子">streaming operator</a> hands off the first step early. We measured a median in-game latency of 33.2 ms for DUST-0.8B and 199.3 ms for the original GameScaling-0.8B in an earlier test.</p>
     <p data-zh="在我们的复现实验中，Pearce 和 Zhu 的专用模型中位延迟为 29.2 毫秒，比 DUST-0.8B 低 4 毫秒。">In our replication, Pearce and Zhu's model had a median latency of 29.2 ms, 4 ms lower than DUST-0.8B.</p>
     <p data-zh="假设程序每秒向游戏发送 30 次输入。{0} 例如，一个动作在第 31 毫秒算好，第 33.3 毫秒就能发出。另一个在第 35 毫秒才算好，得等到第 66.7 毫秒。">Imagine a controller that sends inputs 30 times a second. <strong data-zh="两个动作算完的时间只差 4 毫秒，实际发出的时间却可能相差约 33 毫秒。">Two actions ready just 4 ms apart can be sent about 33 ms apart.</strong> An action ready at 31 ms goes out at 33.3 ms. One ready at 35 ms misses that opportunity and waits until 66.7 ms.</p>
     <figure class="cycle-demo" id="cycle-demo" aria-labelledby="cycle-title">
