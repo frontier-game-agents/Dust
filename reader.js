@@ -248,16 +248,12 @@ for (const diagram of $$(".tech-demo")) {
 // Each series gets its labels and measurements from the visible results table.
 // Retain source order for the timeline, comparisons and each model's details.
 const chartTypes = {
-  players: {first: 4, metrics: [
-    {column: 1, scale: 40, places: 0},
-    {column: 2, scale: 4, places: 0, score: true}
-  ]},
   matches: {first: 1, ranked: true, metrics: [
     {column: 3, scale: 100, places: 1, percentage: true},
     {column: 4, scale: 100, places: 1, percentage: true},
     {column: 5, scale: 1.6, places: 2, ratio: true}
   ]},
-  trials: {first: 0, ranked: true, bars: true, metrics: [
+  trials: {first: 4, ranked: true, bars: true, metrics: [
     {column: 2, scale: 100, places: 0, percentage: true},
     {column: 3, scale: 4, places: 2, ratio: true}
   ]}
@@ -302,7 +298,6 @@ function setupStudy(panel) {
   focus.setAttribute("aria-live","polite");
   const comparison = node("select","compare-with");
   if (fullMatches) rows.forEach((_,i) => comparison.add(new Option("", String(i))));
-  else if (!bars) comparison.append(new Option("", "start"), new Option("", "previous"));
   const definition = node("div","definition");
   notes.append(focus);
   if (!bars) notes.append(comparison);
@@ -331,12 +326,11 @@ function setupStudy(panel) {
   });
   function select(index) {
     selected = index;
-    const from = fullMatches ? Number(comparison.value) :
-      comparison.value === "previous" ? Math.max(0,index-1) : 0;
-    const compare = !bars && index !== from;
-    const caption = compare && !fullMatches ? stage(from) + " → " + stage(index) : stage(index);
-    const count = fullMatches ? cell(index,1).split("/").reduce((sum,n)=>sum + Number(n),0) : 0;
-    const sample = count ? tr(count+" 场",count+" matches") : "";
+    const from = Number(comparison.value);
+    const compare = fullMatches && index !== from;
+    const caption = stage(index);
+    const count = cell(index,1).split(fullMatches ? "/" : "–").reduce((sum,n)=>sum + Number(n),0);
+    const sample = fullMatches ? tr(count+" 场",count+" matches") : tr(count+" 回合",count+" rounds");
     focus.textContent = [caption, sample].filter(Boolean).join(" · ");
     metrics.forEach((m,j) => {
       const button = metricButtons[j];
@@ -346,7 +340,7 @@ function setupStudy(panel) {
       const delta = button.children[2];
       if (compare) {
         const diff = +(value(index,m) - value(from,m)).toFixed(m.places);
-        const unit = m.percentage ? tr(" 个百分点"," pp") : m.score ? tr(" 回合",Math.abs(diff) === 1 ? " round" : " rounds") : "";
+        const unit = m.percentage ? tr(" 个百分点"," pp") : "";
         const sign = diff > 0 ? "+" : "−";
         delta.textContent = diff ? sign + Math.abs(diff).toFixed(m.places) + unit : tr("持平","No change");
         delta.dataset.direction = diff > 0 ? "up" : diff < 0 ? "down" : "";
@@ -362,10 +356,8 @@ function setupStudy(panel) {
       rows[i].classList.toggle("selected",i === selected);
     });
     definition.textContent = metric.ratio ? tr("淘汰比是平均每次阵亡淘汰的对手人数。","K/D is the number of eliminations per death.") :
-      metric.score ? tr("纵轴为单场赢下的回合数。","The vertical axis counts rounds won in a match.") :
-      metric.percentage && !bars ? tr("胜率差按图中显示值计算，单位为百分点。","Changes in percentage points (pp) use the displayed rates.") :
-      bars ? tr("选择柱子查看对应的地图和测试条件。","Select a bar to see the map and test conditions.") :
-      tr("选择指标，再点选图上的数据查看模型和训练数据的变化。","Choose a metric, then select a point to see what changed in training.");
+      fullMatches ? tr("胜率差按图中显示值计算，单位为百分点。","Changes in percentage points (pp) use the displayed rates.") :
+      tr("选择柱子查看对应的地图和测试条件。","Select a bar to see the map and test conditions.");
   }
   function draw() {
     plot.replaceChildren();
@@ -407,7 +399,9 @@ function setupStudy(panel) {
       point.style.setProperty("--height", (100-y)+"%");
       const label = stage(i);
       const amount = cell(i,metric.column);
-      point.setAttribute("aria-label",label+" · "+title(metric)+" "+amount);
+      const split = rows[i].cells[0].dataset.split;
+      if (split) point.dataset.split = split;
+      point.setAttribute("aria-label",[label,split?.toUpperCase(),title(metric)+" "+amount].filter(Boolean).join(" · "));
       const name = node("span","point-name",label);
       if (bars) {
         const [map,side] = label.split(" · ");
@@ -417,6 +411,20 @@ function setupStudy(panel) {
       plot.append(point);
       points[i] = point;
     });
+  }
+  // The featured runs point to source rows so sorting never changes their meaning.
+  if (fullMatches) {
+    for (const link of $$(".highlights-inner [data-run]")) {
+      const index = rows.findIndex(row => row.dataset.run === link.dataset.run);
+      if (index === -1) continue;
+      link.addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        showFullMatches();
+        metric = metrics[0];
+        draw();
+        select(index);
+      });
+    }
   }
   const sortSwitch = panel.querySelector(".order-switch");
   if (sortSwitch) {
@@ -437,16 +445,11 @@ function setupStudy(panel) {
     rows.forEach(row => [...row.cells].slice(1).forEach((cell,i) => {
       cell.dataset.label = table.tHead.rows[0].cells[i+1].textContent;
     }));
-    if (!bars) {
+    if (fullMatches) {
       comparison.setAttribute("aria-label",tr("选择比较基准","Compare with"));
-      if (fullMatches) {
-        rows.forEach((_,i) => {
-          comparison.options[i].textContent = tr("与"+stage(i)+"比","vs. "+stage(i));
-        });
-      } else {
-        comparison.options[0].textContent = tr("与起点比","vs. first stage");
-        comparison.options[1].textContent = tr("与上一步比","vs. previous");
-      }
+      rows.forEach((_,i) => {
+        comparison.options[i].textContent = tr("与"+stage(i)+"比","vs. "+stage(i));
+      });
     }
     draw();
     select(selected);
@@ -462,14 +465,29 @@ function setupSwitch(group) {
     });
     updateReading();
   }
-  buttons.forEach(button => button.onclick = () => activate(button));
+  const forHash = () => location.hash === "#results" ? buttons[0] :
+    buttons.find(button => "#" + button.getAttribute("aria-controls") === location.hash);
+  function followHash() {
+    const target = forHash();
+    if (target) {
+      activate(target);
+      if (location.hash !== "#results") $("#results").scrollIntoView({behavior:"instant"});
+    }
+  }
+  buttons.forEach(button => button.onclick = () => {
+    activate(button);
+    if (location.protocol !== "file:") {
+      history.replaceState(history.state, "", button === buttons[0] ? "#results" : "#trials");
+    }
+  });
   enableArrows(group);
-  activate(buttons[0]);
+  activate(forHash() || buttons[0]);
   group.hidden = false;
+  addEventListener("hashchange",followHash);
+  addEventListener("load",followHash,{once:true});
+  return () => activate(buttons[0]);
 }
-$("#experts > h3").hidden = true;
-setupSwitch($(".study-switch"));
-setupSwitch($(".format-switch"));
+const showFullMatches = setupSwitch($(".format-switch"));
 refreshCharts.forEach(render=>render());
 
 // Match the same reading block after reflow.
@@ -477,9 +495,9 @@ function rememberReadingPosition() {
   if (scrollY === 0) return () => {};
   if (innerHeight + scrollY >= root.scrollHeight - 3)
     return () => scrollTo({top: root.scrollHeight, behavior: "instant"});
-  const blocks = ".hero,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
-    ".byline,article h2,article h3,article p,.overview,.tech-demo,.study-switch,.measures,.plot," +
-    ".observations,.scores,.match-notes,.benchmark,.bibliography li,footer";
+  const blocks = ".hero,.highlights-bar,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
+    ".byline,article h2,article h3,article p,.overview,.contributions li,.tech-demo,.format-switch,.measures,.plot," +
+    ".observations,.scores,.match-notes,.benchmark,.bibliography li,.citation-box,footer";
   const before = $$(blocks);
   const edge = $(".mast").offsetHeight + 32;
   const i = before.findIndex(el => el.getBoundingClientRect().bottom > edge);
@@ -498,6 +516,7 @@ for (const btn of languageButtons) {
     const chapter = list.children[previous];
     const offset = chapter.offsetTop - list.scrollTop;
     translatePage(btn.lang);
+    clearCopyStatus();
     setMode(root.dataset.theme === "dark");
     showMenu(false);
     selectEdition();
@@ -511,3 +530,41 @@ for (const btn of languageButtons) {
   };
 }
 $(".languages").hidden = false;
+
+// Leave the BibTeX readable and selectable even on local HTTP or file URLs.
+const copyButton = $("#copy-citation");
+const citation = $("#bibtex");
+const copyStatus = $("#copy-status");
+let copyTimer;
+function clearCopyStatus() {
+  clearTimeout(copyTimer);
+  copyStatus.textContent = "";
+}
+function copySelection() {
+  const selection = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(citation);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  try {
+    if (document.execCommand("copy")) {
+      selection.removeAllRanges();
+      return true;
+    }
+  } catch {}
+  return false;
+}
+copyButton.hidden = false;
+copyButton.onclick = async () => {
+  clearCopyStatus();
+  let copied;
+  try {
+    await navigator.clipboard.writeText(citation.textContent);
+    copied = true;
+  } catch {
+    copied = copySelection();
+  }
+  copyStatus.textContent = copied ? tr("已复制引用", "Citation copied") :
+    tr("已选中引用，请使用设备的复制功能。", "The citation is selected. Use your device's Copy command.");
+  if (copied) copyTimer = setTimeout(clearCopyStatus, 2500);
+};
