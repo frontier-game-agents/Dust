@@ -536,14 +536,22 @@ html:lang(en) .observation dl>div{grid-template-columns:3.5em 1fr}
 .benchmark{margin:24px 0;border:var(--line);border-radius:14px;overflow:hidden}
 .benchmark caption{text-align:left;background:var(--yellow);color:var(--ink);font-weight:900;padding:13px 19px;line-height:1.45}
 .benchmark th,.benchmark td{padding:12px 19px;line-height:1.45}
-.benchmark th:first-child{width:61%}
-.benchmark td{font-weight:700;font-size:1.2rem}
+.benchmark th:first-child{width:62%}
+.benchmark td{width:19%;font-weight:700;font-size:1.2rem}
 .benchmark th small{margin-top:2px;line-height:1.45}
 .benchmark tbody tr:last-child>*{border-bottom:none}
 #comparison .test-note{font-size:.9rem;line-height:1.65;color:var(--muted);margin-top:-12px}
-#comparison strong{white-space:nowrap}
-.benchmark tbody tr:last-child{background:var(--wash);color:var(--blue)}
-.benchmark tbody tr:hover{background:var(--soft)}
+.test-model{display:grid;grid-template-columns:7.4rem 1fr;align-items:center;column-gap:14px}
+.test-model .source{grid-row:1/3;justify-self:start;font-size:.85rem;border-radius:6px;padding:5px 10px;background:var(--wash);color:var(--blue)}
+.published .source{background:var(--soft);color:var(--muted)}
+.benchmark .ours{background:var(--wash);color:var(--blue)}
+.ours .source{background:var(--yellow);color:var(--ink)}
+.paired caption{background:var(--text);color:var(--paper)}
+.paired th[scope=row]{text-wrap:balance}
+@container (max-width:650px){
+ .test-model{display:flex;flex-direction:column;align-items:flex-start}
+ .test-model .source{font-size:.76rem;margin-bottom:4px;padding:3px 7px}
+}
 @container (max-width:520px){
  .benchmark caption{font-size:.93rem;padding:11px 10px}
  .benchmark td,.benchmark th{padding:10px 6px}
@@ -551,5 +559,5 @@ html:lang(en) .observation dl>div{grid-template-columns:3.5em 1fr}
  .benchmark th:last-child,.benchmark td:last-child{padding-right:10px}
  .benchmark tbody th{font-size:clamp(.77rem,3.5cqw,.92rem)}
  .benchmark thead th,.benchmark th small{font-size:.76rem}
- .benchmark td{font-size:1rem}
+ .benchmark td{width:23%;font-size:1rem}
 }
