@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffca16">
+  <meta name="author" content="Xianwei Chen">
+  <meta name="author" content="Longxu Dou">
   <title data-zh="DUST ｜ 第一个纯视觉的5v5 CS2 Agent">DUST | Our First Vision-Only 5v5 CS2 Agent</title>
   <meta name="description" content="Meet DUST, our first five-agent CS2 team trained to play from the screen alone. Watch 5v5 highlights and see how we later added sound, a shared map and team coordination." data-zh-content="我们用纯视觉模型组建了第一支 CS2 五人队 DUST。五个 AI 各看自己的游戏画面，独立操作键鼠。看 5v5 比赛集锦，了解后来加入的听声定位、态势地图和队内分工。">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -50,6 +52,10 @@
    <div class="actions">
     <a class="action watch" href="#replay" data-seek="0" data-source="human" data-zh="{0}线上集锦{1}"><svg class="ic"><use href="#play"/></svg>Watch clips<small>01:20</small></a>
     <a class="action read" href="#article" data-zh="{0}阅读正文"><svg class="ic"><use href="#book"/></svg>Read article</a>
+   </div>
+   <div class="credits" id="authors" role="group" aria-label="Authors and affiliation" data-zh-label="作者与单位">
+    <strong lang="en">Xianwei Chen, Longxu Dou</strong>
+    <span data-zh="腾讯混元 Frontier 部门">Frontier Department, Tencent Hunyuan</span>
    </div>
   </div>
  </div>
@@ -102,7 +108,7 @@
     </nav>
    </div>
   </aside>
-  <article>
+  <article aria-describedby="authors">
    <section id="start">
     <div class="byline" data-zh="DUST 开发手记 {0} {1}">DUST Dev Notes<span> / </span><time datetime="2026-12-15" data-zh="2026.12.15">Dec 15, 2026</time></div>
     <h2 data-zh="五块屏幕，一张队内地图">Five screens, one shared map</h2>
