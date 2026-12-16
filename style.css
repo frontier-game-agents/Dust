@@ -587,6 +587,93 @@ html:lang(en) .observation dl>div{grid-template-columns:3.5em 1fr}
  .timing .test-model .source{font-size:clamp(.65rem,3cqw,.78rem);padding:3px 5px}
 }
 
+/* Compare the two designs, keeping the same labels on narrow screens. */
+.method-table,.cycle-demo{margin:24px 0;border:var(--line);border-radius:14px;overflow:hidden}
+[data-theme=dark] :is(.method-table,.cycle-demo){border-color:var(--border)}
+.method-table table{table-layout:fixed;text-align:left}
+.method-table .row-label{width:19%}
+.method-table :is(th,td){text-align:left;padding:13px 15px;line-height:1.52}
+.method-table thead th{font-size:1rem;background:#171924;color:#fff}
+.method-table thead th:last-child{background:var(--yellow);color:var(--ink)}
+.method-table tbody{font-size:.95rem;color:var(--copy)}
+.method-table tbody th{color:var(--text);font-size:.91rem;overflow-wrap:break-word}
+.method-table tbody td:last-child{background:var(--wash)}
+.method-table tbody tr:last-child>*{border-bottom:0}
+#comparison p + .benchmark{margin-top:20px}
+@container (max-width:700px){
+ .method-table :is(th,td){padding:11px 10px}
+ .method-table tbody,.method-table tbody th{font-size:.9rem}
+}
+@container (max-width:595px){
+ .method-table :is(table,thead,tbody){display:block}
+ .method-table colgroup{display:none}
+ .method-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .method-table :is(th,td){padding:10px 9px;overflow-wrap:anywhere}
+ .method-table thead th:first-child{position:absolute;clip-path:inset(50%);width:auto;height:1px;padding:0;overflow:hidden}
+ .method-table thead th{font-size:clamp(.78rem,3.45cqw,.95rem)}
+ .method-table tbody th{grid-column:1/-1;background:var(--soft);font-size:.82rem;padding-block:6px}
+ .method-table tbody td{font-size:clamp(.79rem,3.45cqw,.95rem);line-height:1.5}
+ .method-table tbody tr:last-child th{border-bottom:1px solid var(--border)}
+}
+
+/* A 30 Hz scheduling example. Bars show generation and waiting on a shared clock. */
+.cycle-demo{font-variant-numeric:tabular-nums}
+.cycle-top,.cycle-key,.cycle-key span,.cycle-scrub>div,.cycle-presets{display:flex;align-items:center}
+.cycle-top{padding:15px 23px;gap:12px;justify-content:space-between;font-size:1.06rem;border-bottom:var(--line);color:var(--ink);background:#fff5cb}
+.cycle-top strong{color:inherit}
+.cycle-top span{padding:4px 10px;font-size:.83rem;color:var(--ink);font-weight:700;background:var(--yellow);border-radius:7px;white-space:nowrap}
+.cycle-plot{--lane-label:4.6rem;--track-blue:#214fd7;--stripe:repeating-linear-gradient(-50deg,#ffcd24 0 5px,#ffea99 5px 9px);padding:22px 30px 16px 22px}
+.cycle-key{justify-content:center;gap:24px;flex-wrap:wrap;font-size:.89rem;font-weight:700}
+.cycle-key span{gap:7px}
+.cycle-key span:before{content:"";width:1.4em;height:.85em;background:var(--track-blue);border-radius:3px}
+.cycle-key span:nth-child(2):before{background:var(--stripe);box-shadow:inset 0 0 0 1px #d29818}
+.cycle-key span:last-child:before,.cycle-track b:after{height:.78em;width:.78em;border-radius:50%;background:var(--text);border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--text)}
+.cycle-lines{margin:28px 16px 17px 0}
+.cycle-axis{display:flex;justify-content:space-between;margin:0 0 8px var(--lane-label);color:var(--muted);font-size:.88rem;position:relative}
+.cycle-axis span{white-space:nowrap}
+.cycle-axis span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.cycle-axis span:last-child{transform:translateX(35%)}
+.cycle-row{display:grid;grid-template-columns:var(--lane-label) 1fr;align-items:center;font-size:1.02rem}
+.cycle-track{position:relative;border-inline:1px dashed var(--muted);padding-block:16px;display:flex;align-items:center}
+.cycle-track:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed var(--muted)}
+.cycle-track i,.cycle-track b{height:29px;position:relative}
+.cycle-track i{background:var(--track-blue);width:var(--ready);border-radius:5px 0 0 5px}
+.cycle-track b{background:var(--stripe);width:calc(var(--send) - var(--ready))}
+.cycle-track b:after{content:"";position:absolute;top:50%;right:0;transform:translate(50%,-50%);font-size:1.05rem}
+.cycle-scrub{padding-top:15px;border-top:1px solid var(--border);text-align:center;font-size:.92rem}
+.cycle-scrub>div{gap:14px;color:var(--muted);font-size:.86rem;font-weight:700}
+.cycle-scrub span{flex:none}
+#ready-at{min-width:0;flex:1;height:36px;margin:0;accent-color:var(--blue);cursor:ew-resize}
+.cycle-demo figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px 25px;padding:18px 22px;background:var(--soft);border-top:1px solid var(--border)}
+.cycle-demo [role=status]{font-size:.92rem;color:var(--copy)}
+.cycle-demo [role=status] strong{display:block;color:var(--blue);font-size:1.04rem;margin-bottom:4px}
+.cycle-presets{gap:5px;flex-shrink:0}
+.cycle-presets button{font-weight:700;min-height:40px;padding:8px 12px;border-radius:8px;color:var(--text);background:var(--paper);box-shadow:inset 0 0 0 1px var(--border);line-height:1.3;font-size:.91rem}
+.cycle-presets button[aria-pressed=true]{color:var(--ink);background:var(--yellow);box-shadow:inset 0 0 0 2px var(--ink)}
+.cycle-presets button:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+@container (max-width:680px){
+ .cycle-demo figcaption{flex-direction:column;align-items:stretch}
+ .cycle-presets button{flex:1}
+}
+@container (max-width:500px){
+ .cycle-top{gap:7px;font-size:clamp(.86rem,3.7cqw,1rem);padding:12px;line-height:1.35}
+ .cycle-top span{font-size:.73rem;padding:4px 6px}
+ .cycle-plot{--lane-label:3.2rem;padding:16px 12px 8px}
+ .cycle-lines{margin:18px 15px 14px 0}
+ .cycle-axis{font-size:.73rem}
+ .cycle-row{font-size:.84rem}
+ .cycle-track{padding-block:12px}
+ .cycle-track i,.cycle-track b{height:23px}
+ .cycle-track b:after{font-size:.87rem}
+ .cycle-key{font-size:clamp(.66rem,3cqw,.83rem);gap:6px 10px}
+ .cycle-key span{gap:4px}
+ .cycle-scrub,.cycle-demo [role=status],.cycle-presets button{font-size:.84rem}
+ .cycle-scrub>div{font-size:.74rem;gap:9px}
+ .cycle-demo figcaption{padding:13px}
+ .cycle-demo [role=status] strong{font-size:.96rem}
+ .cycle-presets button{padding-inline:6px}
+}
+
 /* Citations and the annotated bibliography. */
 .cite,.bibliography li{scroll-margin-top:calc(var(--header) + 23px)}
 article a.cite{white-space:nowrap}

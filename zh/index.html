@@ -120,6 +120,9 @@
 <a class="sub" data-en="Streaming operator" href="#streaming">流式算子</a>
 <a data-en="Results" href="#results">战绩变化</a>
 <a data-en="CS:GO tests" href="#comparison">对照实验</a>
+<a class="sub" data-en="Model design" href="#approaches">模型对比</a>
+<a class="sub" data-en="Deathmatch" href="#deathmatch">死亡竞赛</a>
+<a class="sub" data-en="Input timing" href="#input-cycle">输入延迟</a>
 <a data-en="References" href="#references">参考文献与相关工作</a>
 <a data-en="Cite DUST" href="#citation">引用项目</a>
 </nav>
@@ -749,7 +752,49 @@
 </section>
 <section aria-labelledby="comparison-title" id="comparison">
 <h2 data-en="Our CS:GO experiments" id="comparison-title">我们的 CS:GO 对照实验</h2>
-<p data-en="Before building our CS2 team, we replicated the deathmatch experiment by {0} on Dust II in CS:GO. We used recordings of their agent's matches to fine-tune GameScaling-0.8B from {1} We also reduced the delay between seeing a frame and acting on it. We call our system {2}.">组建 CS2 五人队之前，我们在 CS:GO 的沙城 II 上复现了 <a class="cite" data-en="Pearce and Zhu{0}" href="#ref-pearce" id="cite-pearce">Pearce 和 Zhu<sup>[1]</sup></a> 的死亡竞赛实验。我们用该模型的对局录像微调了 <a class="cite" data-en="Zhang et al.{0}" href="#ref-gamescaling" id="cite-gamescaling">Zhang 等人<sup>[2]</sup></a> 发布的 GameScaling-0.8B，并缩短了从看到画面到执行动作的时间。我们将这套方案命名为 <strong>DUST-0.8B</strong>。</p>
+<p data-en="Pearce and Zhu built a specialist that controls the keyboard and mouse directly from the game screen. Could a model that also takes text prompts keep up with the pace of CS:GO deathmatch?">Pearce 和 Zhu 的模型专门为 CS:GO 死亡竞赛设计，能直接根据画面控制键鼠。我们想知道，换成一个还能接收文字指令的模型，它能跟上同样的比赛节奏吗？</p>
+<h3 data-en="Why use a vision-language model?" id="approaches">为什么选择视觉语言模型？</h3>
+<p data-en='An agent reaches a junction and is about to move on. Then a teammate says, "Wait for me." The view is unchanged, but the next action should change. We wanted the model to take that message into account.'>在五人比赛里，队员走到路口，原本打算继续前进。队友说了句「等我」，眼前的画面没变，下一步该做的事却变了。我们希望模型做决定时也能考虑这句话。</p>
+<p data-en="We replicated the Dust II deathmatch experiment by {0}. We then used recordings of their agent's matches to fine-tune GameScaling-0.8B from {1} We call the fine-tuned model running on our inference engine {2}.">我们在沙城 II 上复现了 <a class="cite" data-en="Pearce and Zhu{0}" href="#ref-pearce" id="cite-pearce">Pearce 和 Zhu<sup>[1]</sup></a> 的死亡竞赛实验，再用他们的模型生成的对局录像微调 <a class="cite" data-en="Zhang et al.{0}" href="#ref-gamescaling" id="cite-gamescaling">Zhang 等人<sup>[2]</sup></a> 发布的 GameScaling-0.8B。微调后的模型配合我们编写的推理引擎，组成了 <strong>DUST-0.8B</strong>。</p>
+<div class="method-table">
+<table aria-labelledby="approaches">
+<colgroup><col class="row-label"/><col/><col/></colgroup>
+<thead><tr>
+<th data-en="Design" scope="col">设计</th>
+<th data-en="Pearce and Zhu" scope="col">Pearce 和 Zhu</th>
+<th scope="col">DUST-0.8B</th>
+</tr></thead>
+<tbody>
+<tr>
+<th data-en="Architecture" scope="row">模型架构</th>
+<td data-en="EfficientNet-B0 extracts visual features. ConvLSTM tracks changes.">用 EfficientNet-B0 提取画面特征，用 ConvLSTM 追踪变化</td>
+<td data-en="A vision-language model based on GameScaling-0.8B">基于 GameScaling-0.8B 的视觉语言模型</td>
+</tr>
+<tr>
+<th data-en="History" scope="row">历史信息</th>
+<td data-en="Updates its internal state with each frame.">每看一帧，就更新一次模型内部的记忆</td>
+<td data-en="Uses the current frame along with past frames and actions.">除了当前画面，还能看历史画面和动作</td>
+</tr>
+<tr>
+<th data-en="Text input" scope="row">文字指令</th>
+<td data-en="The original model takes images only.">原模型只接收画面</td>
+<td data-en="Accepts task descriptions and team instructions alongside images.">能把任务说明和队友指令作为输入</td>
+</tr>
+<tr>
+<th data-en="Actions" scope="row">动作生成</th>
+<td data-en="Predicts the current keyboard and mouse inputs in one pass.">一次计算直接预测当前的键鼠操作</td>
+<td data-en="Generates actions in sequence and sends the first step as soon as it is ready.">逐段生成动作序列，第一步就绪即可交给执行程序</td>
+</tr>
+<tr>
+<th data-en="Trade-off" scope="row">主要取舍</th>
+<td data-en="A short path from pixels to actions. Text instructions would require a model change.">从画面到动作的步骤少，但接入文字指令需要改造模型</td>
+<td data-en="Text can specify different tasks. Generating each step in sequence adds computation.">可以用文字描述任务，代价是逐段生成动作需要更多计算</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 data-en="Which agent scored higher?" id="deathmatch">两档难度下，谁的得分更高？</h3>
+<p data-en="Compared with our replication of the specialist, DUST-0.8B recorded 0.43 fewer eliminations per minute on Easy ({0}) and 0.21 more on Medium ({1}).">和我们复现的专用模型相比，DUST-0.8B 在简单难度下平均每分钟少淘汰 0.43 个对手（<strong>−8.5%</strong>），中等难度下多淘汰 0.21 个（<strong>+5.9%</strong>）。</p>
 <div class="benchmark timing">
 <table aria-describedby="latency-note">
 <caption data-en="CS:GO deathmatch · Eliminations per minute and latency">CS:GO 死亡竞赛 · 每分钟淘汰数与实战延迟</caption>
@@ -775,6 +820,7 @@
 </table>
 </div>
 <p class="test-note" data-en="Easy and Medium show eliminations per minute. Latency is the median time from frame capture to the first input sent during play. Some timings came from separate runs. Hardware and execution methods varied." id="latency-note">简单和中等两列是每分钟淘汰数。实战延迟取采集画面到发出首个动作的中位数。部分延迟来自单独测试，各组的硬件和执行方式也有差异。</p>
+<p data-en="We then put both agents in the same matches against the same opponents. We counted only eliminations of defending bots because both agents had trained against them.">为了让两个模型面对同一批对手，我们又安排了同场测试。我们只统计对防守方电脑的淘汰数，因为两个模型都曾在训练中遇到这类对手。</p>
 <div class="benchmark paired">
 <table>
 <caption data-en="Our side-by-side test · Total eliminations of defending bots">我们的同场测试 · 淘汰防守方电脑的总数</caption>
@@ -785,8 +831,50 @@
 </tbody>
 </table>
 </div>
-<p class="test-note" data-en="Both agents played in the same eight matches at each difficulty. We counted only eliminations of defending bots because both agents had trained against them.">每档难度各测 8 场，两个模型同场参赛。由于两者在训练时都遇到过防守方电脑，我们只统计对这类对手的淘汰数。</p>
-<p data-en="Despite differences in architecture and inference latency, the two agents performed similarly in the same matches. DUST-0.8B recorded 3.5% fewer eliminations than Pearce and Zhu’s agent on Easy and 2.3% more on Medium.">两个模型的架构和推理延迟不同，但同场表现很接近。与 Pearce 和 Zhu 的模型相比，DUST-0.8B 在简单难度下的淘汰数少 3.5%，在中等难度下多 2.3%。</p>
+<p class="test-note" data-en="We ran eight matches per difficulty. The table shows totals across those eight matches, separate from the per-minute results above.">每档难度各测 8 场。表中是每组 8 场的合计，和上表的每分钟淘汰数分开统计。</p>
+<p data-en="Despite differences in architecture and latency, the two agents performed similarly in the same matches. DUST-0.8B recorded 3.5% fewer eliminations than Pearce and Zhu's agent on Easy and 2.3% more on Medium.">尽管架构和延迟不同，两个模型的同场表现很接近。与 Pearce 和 Zhu 的模型相比，DUST-0.8B 在简单难度下的淘汰数少 3.5%，在中等难度下多 2.3%。</p>
+<h3 data-en="Does a 4 ms gap mean a missed frame?" id="input-cycle">相差 4 毫秒，就会晚一帧吗？</h3>
+<p data-en="Pearce and Zhu's specialist predicts inputs directly. DUST-0.8B generates them in sequence, so our {0} hands off the first step early. We measured a median in-game latency of 33.2 ms for DUST-0.8B and 199.3 ms for the original GameScaling-0.8B in an earlier test.">Pearce 和 Zhu 的专用模型一次就能算出当前的键鼠操作。DUST-0.8B 逐段生成动作，我们用<a data-en="streaming operator" href="#streaming">流式算子</a>提前发出第一步。原版 GameScaling-0.8B 在早期测试中的实战中位延迟是 199.3 毫秒，DUST-0.8B 为 33.2 毫秒。</p>
+<p data-en="In our replication, Pearce and Zhu's model had a median latency of 29.2 ms, 4 ms lower than DUST-0.8B.">在我们的复现实验中，Pearce 和 Zhu 的专用模型中位延迟为 29.2 毫秒，比 DUST-0.8B 低 4 毫秒。</p>
+<p data-en="Imagine a controller that sends inputs 30 times a second. {0} An action ready at 31 ms goes out at 33.3 ms. One ready at 35 ms misses that opportunity and waits until 66.7 ms.">假设程序每秒向游戏发送 30 次输入。<strong data-en="Two actions ready just 4 ms apart can be sent about 33 ms apart.">两个动作算完的时间只差 4 毫秒，实际发出的时间却可能相差约 33 毫秒。</strong> 例如，一个动作在第 31 毫秒算好，第 33.3 毫秒就能发出。另一个在第 35 毫秒才算好，得等到第 66.7 毫秒。</p>
+<figure aria-labelledby="cycle-title" class="cycle-demo" id="cycle-demo">
+<div class="cycle-top">
+<strong data-en="Two results, 4 ms apart" id="cycle-title">同样相差 4 毫秒</strong>
+<span data-en="30 Hz example">30 Hz 示意</span>
+</div>
+<div class="cycle-plot">
+<div class="cycle-key">
+<span data-en="Generating">生成动作</span>
+<span data-en="Waiting">等待发送</span>
+<span data-en="Input sent">发出输入</span>
+</div>
+<div aria-hidden="true" class="cycle-lines">
+<div class="cycle-axis"><span>0</span><span>33.3 ms</span><span>66.7 ms</span></div>
+<div class="cycle-row" style="--ready:46.5%;--send:50%">
+<strong>31 ms</strong>
+<div class="cycle-track"><i></i><b></b></div>
+</div>
+<div class="cycle-row" style="--ready:52.5%;--send:100%">
+<strong>35 ms</strong>
+<div class="cycle-track"><i></i><b></b></div>
+</div>
+</div>
+<div class="cycle-scrub" hidden="">
+<label data-en="Move the first result earlier or later" for="ready-at">拖动滑块，改变第一组动作的就绪时间</label>
+<div><span>20 ms</span><input id="ready-at" max="42" min="20" step="1" type="range" value="31"/><span>42 ms</span></div>
+</div>
+</div>
+<figcaption>
+<div aria-atomic="true" aria-live="polite" role="status">
+<strong data-en="Inputs sent 33.3 ms apart">发送时间相差 33.3 毫秒</strong>
+<span data-en="The results are ready at 31 and 35 ms. The first goes out at 33.3 ms and the second at 66.7 ms.">两组动作分别在第 31 和 35 毫秒就绪。第一组赶上了第 33.3 毫秒的输入，第二组要等到第 66.7 毫秒。</span>
+</div>
+<div aria-label="选择发送时机示例" class="cycle-presets" data-en-label="Timing examples" hidden="" role="group">
+<button aria-pressed="false" data-en="Same slot" data-ready="27" type="button">同时发出</button>
+<button aria-pressed="true" data-en="One slot apart" data-ready="31" type="button">相隔一个周期</button>
+</div>
+</figcaption>
+</figure>
 </section>
 <section aria-labelledby="references-title" id="references">
 <h2 data-en="References and related work" id="references-title">参考文献与相关工作</h2>

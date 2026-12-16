@@ -245,6 +245,47 @@ for (const diagram of $$(".tech-demo")) {
   }
 }
 
+// Two illustrative completion times, never the agents' measured latencies.
+const clockDemo = $("#cycle-demo");
+const readyAt = $("#ready-at");
+const cycleRows = $$("#cycle-demo .cycle-row");
+const presets = $$("#cycle-demo [data-ready]");
+function renderCycle() {
+  const period = 1000 / 30;
+  const first = Number(readyAt.value);
+  const second = first + 4;
+  const ready = [first, second];
+  const sent = ready.map(t => Math.ceil(t / period) * period);
+  cycleRows.forEach((row, i) => {
+    row.querySelector("strong").textContent = ready[i] + " ms";
+    row.style.setProperty("--ready", ready[i] / (2 * period) * 100 + "%");
+    row.style.setProperty("--send", sent[i] / (2 * period) * 100 + "%");
+  });
+  presets.forEach(button => button.setAttribute("aria-pressed", String(first === Number(button.dataset.ready))));
+  readyAt.setAttribute("aria-valuetext", tr(first + " 毫秒", first + " milliseconds"));
+  const together = sent[0] === sent[1];
+  const t1 = sent[0].toFixed(1), t2 = sent[1].toFixed(1);
+  const statement = clockDemo.querySelector('[role="status"]');
+  statement.querySelector("strong").textContent = together
+    ? tr("两组同时发出", "Both inputs sent together")
+    : tr("发送时间相差 " + (sent[1]-sent[0]).toFixed(1) + " 毫秒", "Inputs sent " + (sent[1]-sent[0]).toFixed(1) + " ms apart");
+  statement.querySelector("span").textContent = tr(
+    `两组动作分别在第 ${first} 和 ${second} 毫秒就绪。` + (together
+      ? `两组都在第 ${t1} 毫秒发出。` : `第一组在第 ${t1} 毫秒发出，第二组要等到第 ${t2} 毫秒。`),
+    `The results are ready at ${first} and ${second} ms. ` + (together
+      ? `Both go out at ${t1} ms.` : `The first goes out at ${t1} ms and the second at ${t2} ms.`));
+}
+readyAt.addEventListener("input", renderCycle);
+for (const button of presets) {
+  button.onclick = () => {
+    readyAt.value = button.dataset.ready;
+    renderCycle();
+  };
+}
+clockDemo.querySelector(".cycle-scrub").hidden = false;
+clockDemo.querySelector(".cycle-presets").hidden = false;
+renderCycle();
+
 // Each series gets its labels and measurements from the visible results table.
 // Retain source order for the timeline, comparisons and each model's details.
 const chartTypes = {
@@ -497,7 +538,7 @@ function rememberReadingPosition() {
     return () => scrollTo({top: root.scrollHeight, behavior: "instant"});
   const blocks = ".hero,.highlights-bar,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
     ".byline,article h2,article h3,article p,.overview,.contributions li,.tech-demo,.format-switch,.measures,.plot," +
-    ".observations,.scores,.match-notes,.benchmark,.bibliography li,.citation-box,footer";
+    ".observations,.scores,.match-notes,.method-table,.benchmark,.cycle-demo,.bibliography li,.citation-box,footer";
   const before = $$(blocks);
   const edge = $(".mast").offsetHeight + 32;
   const i = before.findIndex(el => el.getBoundingClientRect().bottom > edge);
@@ -516,6 +557,7 @@ for (const btn of languageButtons) {
     const chapter = list.children[previous];
     const offset = chapter.offsetTop - list.scrollTop;
     translatePage(btn.lang);
+    renderCycle();
     clearCopyStatus();
     setMode(root.dataset.theme === "dark");
     showMenu(false);
