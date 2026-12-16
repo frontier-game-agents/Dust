@@ -99,6 +99,7 @@
 <a class="sub" data-zh="态势地图" href="#map">Shared map</a>
 <a class="sub" data-zh="分层 Harness" href="#harness">Team coordination</a>
 <a data-zh="战绩变化" href="#results">Results</a>
+<a data-zh="对照实验与引用" href="#comparison">Related work</a>
 </nav>
 </div>
 </aside>
@@ -684,6 +685,25 @@
 <p class="scope" data-zh="每组只打十回合，按所选指标从低到高排列。这些回合不计入完整 5v5 的战绩。">Each bar represents ten rounds, sorted by the selected metric from low to high. These tests are separate from the full 5v5 matches.</p>
 </div>
 </div>
+</section>
+<section aria-labelledby="comparison-title" id="comparison">
+<h2 data-zh="对照实验与相关工作" id="comparison-title">Comparisons and related work</h2>
+<p data-zh="组建 CS2 五人队之前，我们在 CS:GO 的沙城 II 上复测了 {0} 的死亡竞赛模型。我们用它的对局录像微调了 {1} 发布的 GameScaling-0.8B，还缩短了模型从看到画面到执行动作的时间。">Before building the CS2 team, we tested the deathmatch agent from <a data-zh="Pearce 和 Zhu" href="https://arxiv.org/html/2104.04258v2" title="Counter-Strike Deathmatch with Large-Scale Behavioural Cloning">Pearce and Zhu</a> on Dust II in CS:GO. We used recordings of its matches to fine-tune GameScaling-0.8B from <a data-zh="Zhang 等人" href="https://arxiv.org/abs/2610.28698" title="Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds">Zhang et al.</a> We also reduced the delay between seeing a frame and acting on it.</p>
+<div class="benchmark">
+<table>
+<caption data-zh="CS:GO 死亡竞赛 · 每分钟淘汰数">CS:GO deathmatch · Eliminations per minute</caption>
+<thead><tr><th data-zh="模型与测试" scope="col">Model and test</th><th data-zh="简单" scope="col">Easy</th><th data-zh="中等" scope="col">Medium</th></tr></thead>
+<tbody>
+<tr><th data-zh="Pearce 和 Zhu {0}" scope="row">Pearce and Zhu <small data-zh="原论文表 3">Published in Table 3</small></th><td>5.06</td><td>3.72</td></tr>
+<tr><th data-zh="同一模型 {0}" scope="row">Same agent <small data-zh="我们复测，每档 8 场">Our rerun · 8 matches per level</small></th><td>5.08</td><td>3.54</td></tr>
+<tr><th scope="row">GameScaling-0.8B<small data-zh="原始模型，每档 4 场">As released · 4 matches per level</small></th><td>0.05</td><td>0.00</td></tr>
+<tr><th scope="row">GameScaling-0.8B<small data-zh="微调并降低延迟后，每档 8 场">Fine-tuned, lower latency · 8 matches per level</small></th><td>4.65</td><td>3.75</td></tr>
+</tbody>
+</table>
+</div>
+<p class="test-note" data-zh="除第一行外，数据均来自我们的测试，每场 10 分钟。微调前后的 GameScaling 使用了不同的硬件。">Only the first row comes from the paper. We ran the other tests in 10-minute matches. The two GameScaling tests used different hardware.</p>
+<p data-zh="我们还让两个模型同场比赛，每档难度各打 8 场。只统计两者训练时都遇到过的防守方电脑，微调后的 GameScaling 和论文模型在简单难度下分别淘汰了 {0} 名，中等难度下分别为 {1} 名。两档的差距都不足以判断谁更强。">We also put both agents in the same matches, eight at each difficulty. We counted only eliminations of defending bots, the opponents both agents had trained against. Our tuned GameScaling agent and the original deathmatch agent recorded <strong data-zh="300 和 311">300 and 311</strong> on Easy and <strong data-zh="263 和 257">263 and 257</strong> on Medium, respectively. Neither difference was statistically significant.</p>
+<p data-zh="{0} 既能当对手，根据玩家表现调整难度，也能当队友，响应玩家指挥。DUST 的五个位置都由 AI 担任，队员之间要自己分工、共享信息。"><a data-zh="超参数科技的 Game Bot" href="https://www.chaocanshu.cn/product/game_bot">Game Bot from Parametrix.ai</a> can adjust difficulty as an opponent or follow player instructions as a teammate. In DUST, AI agents fill all five positions, so they must share information and divide up roles among themselves.</p>
 </section>
 </article>
 </div>

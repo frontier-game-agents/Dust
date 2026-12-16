@@ -528,3 +528,28 @@ html:lang(en) .observation dl>div{grid-template-columns:3.5em 1fr}
  #matches td:nth-child(2){grid-row:3;grid-column:1}
  #matches td:nth-child(3){grid-row:3;grid-column:2/-1}
 }
+
+/* Earlier CS:GO tests use different rules from the CS2 results. */
+#comparison{container-type:inline-size}
+#comparison a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#comparison a:hover{text-decoration-thickness:2px}
+.benchmark{margin:24px 0;border:var(--line);border-radius:14px;overflow:hidden}
+.benchmark caption{text-align:left;background:var(--yellow);color:var(--ink);font-weight:900;padding:13px 19px;line-height:1.45}
+.benchmark th,.benchmark td{padding:12px 19px;line-height:1.45}
+.benchmark th:first-child{width:61%}
+.benchmark td{font-weight:700;font-size:1.2rem}
+.benchmark th small{margin-top:2px;line-height:1.45}
+.benchmark tbody tr:last-child>*{border-bottom:none}
+#comparison .test-note{font-size:.9rem;line-height:1.65;color:var(--muted);margin-top:-12px}
+#comparison strong{white-space:nowrap}
+.benchmark tbody tr:last-child{background:var(--wash);color:var(--blue)}
+.benchmark tbody tr:hover{background:var(--soft)}
+@container (max-width:520px){
+ .benchmark caption{font-size:.93rem;padding:11px 10px}
+ .benchmark td,.benchmark th{padding:10px 6px}
+ .benchmark th:first-child{width:54%;padding-left:10px;overflow-wrap:anywhere}
+ .benchmark th:last-child,.benchmark td:last-child{padding-right:10px}
+ .benchmark tbody th{font-size:clamp(.77rem,3.5cqw,.92rem)}
+ .benchmark thead th,.benchmark th small{font-size:.76rem}
+ .benchmark td{font-size:1rem}
+}
