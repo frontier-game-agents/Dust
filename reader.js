@@ -105,15 +105,7 @@ addEventListener("resize", updateReading);
 addEventListener("load", updateReading);
 
 // Inline chapter data keeps file:// playback independent of fetch permissions.
-const films = {
-  human: [
-    ["net32", 0, "防守第一分", "Dust2"],
-    ["net44", 14, "进攻第一分", "Dust2"],
-    ["net57", 30, "拱门前的六秒", "Mirage"],
-    ["net64", 36, "从隧道到 B 点", "Dust2"],
-    ["net69", 58, "换边后的第一回合", "Dust2"],
-  ],
-  computer: [
+const cuts = [
     ["mir_01", 0, "第一回合，险胜", "Mirage"],
     ["d2_00", 12, "六秒五杀", "Dust2"],
     ["d2_01", 20, "9 点血的残局", "Dust2"],
@@ -127,21 +119,18 @@ const films = {
     ["mpov_d2", 104, "同一条街，五个视角", "Dust2"],
     ["mpov_mir", 116, "队友在看哪里？", "Mirage"],
     ["mir_04", 132, "赛点，拿下第 13 分", "Mirage"],
-  ]
-};
+  ];
 const plainTitles = {
   d2_01: "只剩 9 点生命值", mir_02: "只剩 7 点生命值",
   d2_00: "六秒淘汰五人", d2_06: "小道上淘汰五人", mir_04: "拿下第 13 分"
 };
-const players = $$(".stage video");
+const video = $("#computer");
 const localVideo = $(".download");
 const bigPlay = $(".bigplay");
 const list = $("#chapters");
-let video, cuts, previous;
+let previous;
 
 const englishTitles = {
-  net32: "First point on defense", net44: "First point on offense",
-  net57: "Six seconds at the arch", net64: "Tunnels to B", net69: "After the side switch",
   mir_01: "A close first round", d2_00: "Five in six seconds",
   d2_01: "Only 9 HP left", d2_02: "A teammate reaches B",
   d2_07: "From the doors to A", d2_06: "Five on Short",
@@ -151,40 +140,34 @@ const englishTitles = {
   mir_04: "The 13th point"
 };
 const englishMap = map => map === "Dust2" ? "Dust II" : map;
-const mapName = map => tr(map === "Dust2" ? "沙城 II" : "荒漠迷城", englishMap(map));
+const mapName = map => tr(map === "Dust2" ? "炙热沙城 II" : "荒漠迷城", englishMap(map));
 
 // The English cut is also available without JavaScript. Both editions
 // share the same chapter boundaries.
-const editions = players.map(player => {
-  const other = new URL(player.getAttribute("data-" + alternate + "-src"), document.baseURI).href;
-  return {player, en: initialLanguage === "en" ? player.src : other,
-    zh: initialLanguage === "en" ? other : player.src};
-});
+const alternateVideo = new URL(video.getAttribute("data-" + alternate + "-src"), document.baseURI).href;
+const originalVideo = video.src;
 function selectEdition() {
-  for (const {player, zh, en} of editions) {
-    const src = tr(zh, en);
-    if (player.src === src) continue;
-    const resume = !player.paused;
-    const position = player.currentTime;
-    const rate = player.playbackRate;
-    player.preload = !player.hidden && player.controls ? "auto" : "none";
-    player.src = src;
-    player.playbackRate = rate;
-    if (position > 0) player.currentTime = position;
-    if (resume) player.play().catch(() => {});
-  }
+  const src = root.lang === initialLanguage ? originalVideo : alternateVideo;
+  if (video.src === src) return;
+  const resume = !video.paused;
+  const position = video.currentTime;
+  const rate = video.playbackRate;
+  video.preload = video.controls ? "auto" : "none";
+  video.src = src;
+  video.playbackRate = rate;
+  if (position > 0) video.currentTime = position;
+  if (resume) video.play().catch(() => {});
 }
 
 function translateFilm() {
   const english = root.lang === "en";
-  const name = video.id === "human" ? "Online" : "Offline";
   localVideo.href = video.src;
   if (localVideo.protocol === "file:") {
     localVideo.target = "_blank";
     localVideo.rel = "noopener";
     localVideo.querySelector("use").setAttribute("href","#play");
   } else {
-    localVideo.download = "DUST-" + name + (english ? "-EN" : "") + ".mp4";
+    localVideo.download = "DUST-Offline" + (english ? "-EN" : "") + ".mp4";
   }
   bigPlay.setAttribute("aria-label", tr("播放", "Play ") + video.getAttribute("aria-label"));
   localVideo.lastChild.textContent = localVideo.hasAttribute("download")
@@ -222,18 +205,10 @@ function playFrom(t) {
   video.currentTime = t;
   video.play().catch(() => {});
 }
-function selectFilm(id) {
-  const next = document.getElementById(id);
-  if (next === video) return;
-  if (video) video.pause();
-  video = next;
-  players.forEach(player => player.hidden = player !== video);
-  $$("[data-film]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.film === id)));
-  $$("[data-caption]").forEach(c => c.hidden = c.dataset.caption !== id);
-  bigPlay.hidden = $(".on-film").hidden = video.controls;
-  $(".on-film").textContent = video.dataset.duration;
-  previous = -1;
-  cuts = films[id];
+function setupFilm() {
+  video.controls = false;
+  bigPlay.hidden = $(".on-film").hidden = false;
+  selectEdition();
   list.replaceChildren();
   cuts.forEach(([,t]) => {
     const btn = document.createElement("button");
@@ -246,35 +221,13 @@ function selectFilm(id) {
   translateFilm();
   markChapter();
 }
-for (const player of players) {
-  player.controls = false;
-  for (const event of ["play","error"])
-    player.addEventListener(event, () => { if (player === video) revealPlayer(); });
-  for (const event of ["timeupdate","seeking"])
-    player.addEventListener(event, () => { if (player === video) markChapter(); });
-}
-selectEdition();
-// Keep the two reels independently shareable, including on the localized pages.
-const filmTabs = $(".film-tabs");
-selectFilm(location.hash === "#online" ? "human" : "computer");
+for (const event of ["play","error"]) video.addEventListener(event, revealPlayer);
+for (const event of ["timeupdate","seeking"]) video.addEventListener(event, markChapter);
+setupFilm();
 bigPlay.onclick = () => playFrom(0);
-for (const btn of filmTabs.querySelectorAll("button")) {
-  btn.onclick = () => {
-    selectFilm(btn.dataset.film);
-    const hash = video.id === "human" ? "#online" : "#replay";
-    history.replaceState(history.state, "", hash);
-  };
-}
-enableArrows(filmTabs);
-filmTabs.hidden = false;
-addEventListener("hashchange", () => {
-  if (location.hash === "#online") selectFilm("human");
-  if (location.hash === "#replay") selectFilm("computer");
-});
 document.addEventListener("click", event => {
   const link = event.target.closest("[data-seek]");
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  selectFilm(link.dataset.source || "computer");
   playFrom(Number(link.dataset.seek));
 });
 
