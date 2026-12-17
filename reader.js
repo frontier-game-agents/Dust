@@ -105,7 +105,15 @@ addEventListener("resize", updateReading);
 addEventListener("load", updateReading);
 
 // Inline chapter data keeps file:// playback independent of fetch permissions.
-const cuts = [
+const films = {
+  human: [
+    ["net32", 0, "防守第一分", "Dust2"],
+    ["net44", 14, "进攻第一分", "Dust2"],
+    ["net57", 30, "拱门前的六秒", "Mirage"],
+    ["net64", 36, "从隧道到 B 点", "Dust2"],
+    ["net69", 58, "换边后的第一回合", "Dust2"],
+  ],
+  computer: [
     ["mir_01", 0, "第一回合，险胜", "Mirage"],
     ["d2_00", 12, "六秒五杀", "Dust2"],
     ["d2_01", 20, "9 点血的残局", "Dust2"],
@@ -119,18 +127,21 @@ const cuts = [
     ["mpov_d2", 104, "同一条街，五个视角", "Dust2"],
     ["mpov_mir", 116, "队友在看哪里？", "Mirage"],
     ["mir_04", 132, "赛点，拿下第 13 分", "Mirage"],
-  ];
+  ]
+};
 const plainTitles = {
   d2_01: "只剩 9 点生命值", mir_02: "只剩 7 点生命值",
   d2_00: "六秒淘汰五人", d2_06: "小道上淘汰五人", mir_04: "拿下第 13 分"
 };
-const video = $("#computer");
+const players = $$(".stage video");
 const localVideo = $(".download");
 const bigPlay = $(".bigplay");
 const list = $("#chapters");
-let previous;
+let video, cuts, previous;
 
 const englishTitles = {
+  net32: "First point on defense", net44: "First point on offense",
+  net57: "Six seconds at the arch", net64: "Tunnels to B", net69: "After the side switch",
   mir_01: "A close first round", d2_00: "Five in six seconds",
   d2_01: "Only 9 HP left", d2_02: "A teammate reaches B",
   d2_07: "From the doors to A", d2_06: "Five on Short",
@@ -144,30 +155,36 @@ const mapName = map => tr(map === "Dust2" ? "沙城 II" : "荒漠迷城", englis
 
 // The English cut is also available without JavaScript. Both editions
 // share the same chapter boundaries.
-const alternateVideo = new URL(video.getAttribute("data-" + alternate + "-src"), document.baseURI).href;
-const originalVideo = video.src;
+const editions = players.map(player => {
+  const other = new URL(player.getAttribute("data-" + alternate + "-src"), document.baseURI).href;
+  return {player, en: initialLanguage === "en" ? player.src : other,
+    zh: initialLanguage === "en" ? other : player.src};
+});
 function selectEdition() {
-  const src = root.lang === initialLanguage ? originalVideo : alternateVideo;
-  if (video.src === src) return;
-  const resume = !video.paused;
-  const position = video.currentTime;
-  const rate = video.playbackRate;
-  video.preload = video.controls ? "auto" : "none";
-  video.src = src;
-  video.playbackRate = rate;
-  if (position > 0) video.currentTime = position;
-  if (resume) video.play().catch(() => {});
+  for (const {player, zh, en} of editions) {
+    const src = tr(zh, en);
+    if (player.src === src) continue;
+    const resume = !player.paused;
+    const position = player.currentTime;
+    const rate = player.playbackRate;
+    player.preload = !player.hidden && player.controls ? "auto" : "none";
+    player.src = src;
+    player.playbackRate = rate;
+    if (position > 0) player.currentTime = position;
+    if (resume) player.play().catch(() => {});
+  }
 }
 
 function translateFilm() {
   const english = root.lang === "en";
+  const name = video.id === "human" ? "Online" : "Offline";
   localVideo.href = video.src;
   if (localVideo.protocol === "file:") {
     localVideo.target = "_blank";
     localVideo.rel = "noopener";
     localVideo.querySelector("use").setAttribute("href","#play");
   } else {
-    localVideo.download = "DUST-Offline" + (english ? "-EN" : "") + ".mp4";
+    localVideo.download = "DUST-" + name + (english ? "-EN" : "") + ".mp4";
   }
   bigPlay.setAttribute("aria-label", tr("播放", "Play ") + video.getAttribute("aria-label"));
   localVideo.lastChild.textContent = localVideo.hasAttribute("download")
@@ -205,10 +222,18 @@ function playFrom(t) {
   video.currentTime = t;
   video.play().catch(() => {});
 }
-function setupFilm() {
-  video.controls = false;
-  bigPlay.hidden = $(".on-film").hidden = false;
-  selectEdition();
+function selectFilm(id) {
+  const next = document.getElementById(id);
+  if (next === video) return;
+  if (video) video.pause();
+  video = next;
+  players.forEach(player => player.hidden = player !== video);
+  $$("[data-film]").forEach(b => b.setAttribute("aria-pressed",String(b.dataset.film === id)));
+  $$("[data-caption]").forEach(c => c.hidden = c.dataset.caption !== id);
+  bigPlay.hidden = $(".on-film").hidden = video.controls;
+  $(".on-film").textContent = video.dataset.duration;
+  previous = -1;
+  cuts = films[id];
   list.replaceChildren();
   cuts.forEach(([,t]) => {
     const btn = document.createElement("button");
@@ -221,13 +246,35 @@ function setupFilm() {
   translateFilm();
   markChapter();
 }
-for (const event of ["play","error"]) video.addEventListener(event, revealPlayer);
-for (const event of ["timeupdate","seeking"]) video.addEventListener(event, markChapter);
-setupFilm();
+for (const player of players) {
+  player.controls = false;
+  for (const event of ["play","error"])
+    player.addEventListener(event, () => { if (player === video) revealPlayer(); });
+  for (const event of ["timeupdate","seeking"])
+    player.addEventListener(event, () => { if (player === video) markChapter(); });
+}
+selectEdition();
+// Keep the two reels independently shareable, including on the localized pages.
+const filmTabs = $(".film-tabs");
+selectFilm(location.hash === "#online" ? "human" : "computer");
 bigPlay.onclick = () => playFrom(0);
+for (const btn of filmTabs.querySelectorAll("button")) {
+  btn.onclick = () => {
+    selectFilm(btn.dataset.film);
+    const hash = video.id === "human" ? "#online" : "#replay";
+    history.replaceState(history.state, "", hash);
+  };
+}
+enableArrows(filmTabs);
+filmTabs.hidden = false;
+addEventListener("hashchange", () => {
+  if (location.hash === "#online") selectFilm("human");
+  if (location.hash === "#replay") selectFilm("computer");
+});
 document.addEventListener("click", event => {
   const link = event.target.closest("[data-seek]");
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  selectFilm(link.dataset.source || "computer");
   playFrom(Number(link.dataset.seek));
 });
 
@@ -244,6 +291,12 @@ for (const diagram of $$(".tech-demo")) {
     };
   }
 }
+
+enableArrows($("#stream-demo .demo-controls"));
+$("#latency-test a").addEventListener("click", event => {
+  if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey)
+    $("#stream-demo button[data-state=engines]").click();
+});
 
 // Two illustrative completion times, never the agents' measured latencies.
 const clockDemo = $("#cycle-demo");
@@ -287,14 +340,13 @@ clockDemo.querySelector(".cycle-presets").hidden = false;
 renderCycle();
 
 // Each series gets its labels and measurements from the visible results table.
-// Retain source order for the timeline, comparisons and each model's details.
 const chartTypes = {
-  matches: {first: 1, ranked: true, metrics: [
+  matches: {first: 1, metrics: [
     {column: 3, scale: 100, places: 1, percentage: true},
     {column: 4, scale: 100, places: 1, percentage: true},
     {column: 5, scale: 1.6, places: 2, ratio: true}
   ]},
-  trials: {first: 4, ranked: true, bars: true, metrics: [
+  trials: {first: 4, bars: true, metrics: [
     {column: 2, scale: 100, places: 0, percentage: true},
     {column: 3, scale: 4, places: 2, ratio: true}
   ]}
@@ -324,26 +376,36 @@ function enableArrows(container) {
     next.click();
   };
 }
+// Keep links attached to the run, independent of chart order and language.
+const runs = new Map();
 function setupStudy(panel) {
-  const {metrics, first, bars, ranked} = chartTypes[panel.id];
+  const {metrics, first, bars} = chartTypes[panel.id];
   const fullMatches = panel.id === "matches";
-  let byScore = ranked;
   const table = panel.querySelector("table");
   const rows = [...table.tBodies[0].rows];
-  const observations = [...panel.querySelectorAll(".observation")];
+  // The chart reorders rows for each metric. Keep the baseline tied to its run.
+  const baseline = rows.findIndex(row => row.dataset.run === "imitation");
+  // Every run has a score and a link, even if it has no written breakdown.
+  const hashes = rows.map(row => "#run-" + row.dataset.run);
+  const details = panel.querySelector(".observations");
+  const observations = hashes.map(hash => details.querySelector(hash));
+  const findings = observations.map(el => el?.querySelector(".finding"));
   const plot = panel.querySelector(".plot");
   const measures = panel.querySelector(".measures");
   const curve = panel.querySelector(".curve");
   const notes = node("div","chart-notes");
   const focus = node("div","comparison");
   focus.setAttribute("aria-live","polite");
-  const comparison = node("select","compare-with");
-  if (fullMatches) rows.forEach((_,i) => comparison.add(new Option("", String(i))));
+  const comparison = node("span","compare-with");
   const definition = node("div","definition");
   notes.append(focus);
-  if (!bars) notes.append(comparison);
+  if (fullMatches) notes.append(comparison);
   curve.prepend(notes);
-  curve.append(definition);
+  // Keep the plot stationary when the selected result has a longer explanation.
+  const analysis = node("div","findings");
+  analysis.setAttribute("aria-live","polite");
+  analysis.append(...findings.filter(Boolean));
+  curve.append(definition, analysis);
   curve.hidden = false;
   panel.querySelector("h3, .study-title").hidden = true;
   panel.querySelector(".scores").open = false;
@@ -352,7 +414,6 @@ function setupStudy(panel) {
   const value = (i,m) => parseFloat(cell(i,m.column));
   const title = m => table.tHead.rows[0].cells[m.column].textContent;
   let selected = first, metric = metrics[0];
-  comparison.onchange = () => select(selected);
   const points = [];
   const metricButtons = metrics.map(m => {
     const button = chartButton("measure", "", () => {
@@ -367,8 +428,7 @@ function setupStudy(panel) {
   });
   function select(index) {
     selected = index;
-    const from = Number(comparison.value);
-    const compare = fullMatches && index !== from;
+    const compare = fullMatches && index !== baseline;
     const caption = stage(index);
     const count = cell(index,1).split(fullMatches ? "/" : "–").reduce((sum,n)=>sum + Number(n),0);
     const sample = fullMatches ? tr(count+" 场",count+" matches") : tr(count+" 回合",count+" rounds");
@@ -380,7 +440,7 @@ function setupStudy(panel) {
       button.children[1].textContent = cell(index,m.column);
       const delta = button.children[2];
       if (compare) {
-        const diff = +(value(index,m) - value(from,m)).toFixed(m.places);
+        const diff = +(value(index,m) - value(baseline,m)).toFixed(m.places);
         const unit = m.percentage ? tr(" 个百分点"," pp") : "";
         const sign = diff > 0 ? "+" : "−";
         delta.textContent = diff ? sign + Math.abs(diff).toFixed(m.places) + unit : tr("持平","No change");
@@ -391,14 +451,18 @@ function setupStudy(panel) {
         delta.dataset.direction = "";
       }
     });
+    details.hidden = !observations[index];
     observations.forEach((el,i) => {
-      el.hidden = i !== selected;
+      if (el) el.hidden = i !== selected;
+      if (findings[i]) findings[i].hidden = i !== selected;
       points[i].setAttribute("aria-pressed",String(i === selected));
       rows[i].classList.toggle("selected",i === selected);
     });
-    definition.textContent = metric.ratio ? tr("淘汰比是平均每次阵亡淘汰的对手人数。","K/D is the number of eliminations per death.") :
-      fullMatches ? tr("胜率差按图中显示值计算，单位为百分点。","Changes in percentage points (pp) use the displayed rates.") :
+    const orderNote = fullMatches ? tr("成绩从低到高排列。", "Results are sorted from low to high. ") : "";
+    const metricNote = metric.ratio ? tr("淘汰比是平均每次阵亡淘汰的对手人数。","K/D is the number of eliminations per death.") :
+      fullMatches ? tr("胜率差按图中数值计算，单位为百分点。","Changes in percentage points (pp) use the displayed rates.") :
       tr("选择柱子查看对应的地图和测试条件。","Select a bar to see the map and test conditions.");
+    definition.textContent = orderNote + metricNote;
   }
   function draw() {
     plot.replaceChildren();
@@ -417,7 +481,7 @@ function setupStudy(panel) {
     }
     // Sort row indices only. A point always keeps its own sample, model and clips.
     const order = rows.map((_,i) => i);
-    if (byScore) order.sort((a,b) => value(a,metric) - value(b,metric));
+    order.sort((a,b) => value(a,metric) - value(b,metric));
     table.tBodies[0].append(...order.map(i => rows[i]));
     const coords = order.map((i,x) => [(x+.5)*100/n,100-value(i,metric)*100/metric.scale]);
     if (!bars) {
@@ -436,7 +500,11 @@ function setupStudy(panel) {
     }
     coords.forEach(([,y],x) => {
       const i = order[x];
-      const point = chartButton("point","",() => select(i));
+      const point = chartButton("point","",() => {
+        select(i);
+        if (location.protocol !== "file:")
+          history.replaceState(history.state, "", hashes[i]);
+      });
       point.style.setProperty("--height", (100-y)+"%");
       const label = stage(i);
       const amount = cell(i,metric.column);
@@ -453,33 +521,13 @@ function setupStudy(panel) {
       points[i] = point;
     });
   }
-  // The featured runs point to source rows so sorting never changes their meaning.
-  if (fullMatches) {
-    for (const link of $$(".highlights-inner [data-run]")) {
-      const index = rows.findIndex(row => row.dataset.run === link.dataset.run);
-      if (index === -1) continue;
-      link.addEventListener("click", event => {
-        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-        showFullMatches();
-        metric = metrics[0];
-        draw();
-        select(index);
-      });
-    }
-  }
-  const sortSwitch = panel.querySelector(".order-switch");
-  if (sortSwitch) {
-    const buttons = [...sortSwitch.querySelectorAll("button")];
-    for (const button of buttons) {
-      button.onclick = () => {
-        byScore = button.dataset.order === "score";
-        buttons.forEach(b => b.setAttribute("aria-pressed",String(b === button)));
-        draw();
-        select(selected);
-      };
-    }
-    enableArrows(sortSwitch);
-  }
+  hashes.forEach((hash, i) => {
+    runs.set(hash, {panel, show() {
+      metric = metrics[0];
+      draw();
+      select(i);
+    }});
+  });
   enableArrows(measures);
   enableArrows(plot);
   return () => {
@@ -487,10 +535,7 @@ function setupStudy(panel) {
       cell.dataset.label = table.tHead.rows[0].cells[i+1].textContent;
     }));
     if (fullMatches) {
-      comparison.setAttribute("aria-label",tr("选择比较基准","Compare with"));
-      rows.forEach((_,i) => {
-        comparison.options[i].textContent = tr("与"+stage(i)+"比","vs. "+stage(i));
-      });
+      comparison.textContent = tr("与" + stage(baseline) + " 比", "vs. " + stage(baseline));
     }
     draw();
     select(selected);
@@ -506,30 +551,40 @@ function setupSwitch(group) {
     });
     updateReading();
   }
-  const forHash = () => location.hash === "#results" ? buttons[0] :
-    buttons.find(button => "#" + button.getAttribute("aria-controls") === location.hash);
   function followHash() {
-    const target = forHash();
-    if (target) {
-      activate(target);
-      if (location.hash !== "#results") $("#results").scrollIntoView({behavior:"instant"});
-    }
+    const run = runs.get(location.hash);
+    const id = run?.panel.id || location.hash.slice(1);
+    const target = buttons.find(b => b.getAttribute("aria-controls") === id);
+    if (!target) return;
+    activate(target);
+    run?.show();
+    $("#experts").scrollIntoView({behavior:"instant"});
   }
   buttons.forEach(button => button.onclick = () => {
     activate(button);
     if (location.protocol !== "file:") {
-      history.replaceState(history.state, "", button === buttons[0] ? "#results" : "#trials");
+      history.replaceState(history.state, "", "#" + button.getAttribute("aria-controls"));
     }
   });
   enableArrows(group);
-  activate(forHash() || buttons[0]);
+  activate(buttons[0]);
   group.hidden = false;
+  followHash();
   addEventListener("hashchange",followHash);
   addEventListener("load",followHash,{once:true});
-  return () => activate(buttons[0]);
+  // Open the correct plot before scrolling, including repeated links to the same run.
+  for (const a of $$('a[href^="#run-"]')) {
+    a.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (location.hash !== a.hash) history.pushState(history.state, "", a.hash);
+      event.preventDefault();
+      followHash();
+      $("#experts").focus({preventScroll:true});
+    });
+  }
 }
-const showFullMatches = setupSwitch($(".format-switch"));
 refreshCharts.forEach(render=>render());
+setupSwitch($(".format-switch"));
 
 // Match the same reading block after reflow.
 function rememberReadingPosition() {
@@ -537,7 +592,7 @@ function rememberReadingPosition() {
   if (innerHeight + scrollY >= root.scrollHeight - 3)
     return () => scrollTo({top: root.scrollHeight, behavior: "instant"});
   const blocks = ".hero,.highlights-bar,.screen-head,.screen,.screening .caption p,.screening p[data-caption]," +
-    ".byline,article h2,article h3,article p,.overview,.contributions li,.tech-demo,.format-switch,.measures,.plot," +
+    ".byline,article h2,article h3,article p,.overview,.contributions li,.tech-copy>div,.tech-demo,.test-pair,.run-list,.format-switch,.measures,.plot," +
     ".observations,.scores,.match-notes,.method-table,.benchmark,.cycle-demo,.bibliography li,.citation-box,footer";
   const before = $$(blocks);
   const edge = $(".mast").offsetHeight + 32;

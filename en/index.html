@@ -7,8 +7,8 @@
 <meta content="#ffca16" name="theme-color"/>
 <meta content="Xianwei Chen" name="author"/>
 <meta content="Longxu Dou" name="author"/>
-<title data-zh="DUST ｜ 以视觉为主的 5v5 CS2 Agent">DUST | Our First Vision-Based 5v5 CS2 Agent</title>
-<meta content="DUST is a five-agent CS2 team. Each agent relies primarily on its own screen, with game audio and a shared tactical map for coordination. See our results against Expert bots." data-zh-content="DUST 是我们的第一支 CS2 五人 AI 队。每名队员以自己的游戏画面为主，结合声音线索和共享态势地图协作。查看对阵专家电脑的实战集锦和成绩。" name="description"/>
+<title data-zh="DUST ｜ 以视觉为主的 5v5 CS2 Agent">DUST | A Vision-Based 5v5 CS2 Agent</title>
+<meta content="DUST is our first five-agent CS2 team. Each agent relies primarily on its own screen, with game audio and a shared tactical map for coordination. Watch highlights and see our results against Expert bots." data-zh-content="DUST 是我们的第一支 CS2 五人 AI 队。每名队员以自己的游戏画面为主，结合声音线索和共享态势地图协作。查看对阵专家电脑的实战集锦和成绩。" name="description"/>
 <link href="https://frontier-game-agents.github.io/Dust/en/" hreflang="en" rel="alternate"/>
 <link href="https://frontier-game-agents.github.io/Dust/zh/" hreflang="zh-CN" rel="alternate"/>
 <link href="../assets/mark.svg" rel="icon" type="image/svg+xml"/>
@@ -49,16 +49,16 @@
 </header>
 <main>
 <div class="hero">
-<img alt="Five robots in blue headsets run out of an alley on Dust II." class="squad" data-zh-alt="五个戴着蓝色耳机的小机器人从沙城巷口跑出来" fetchpriority="high" height="793" src="../assets/squad.webp" width="1984"/>
+<img alt="Five robots in blue headsets run out of an alley on Dust II." class="squad" data-zh-alt="五个戴着蓝色耳机的小机器人从炙热沙城巷口跑出来" fetchpriority="high" height="793" src="../assets/squad.webp" width="1984"/>
 <div class="wrap hero-inner">
 <div class="edition"><span class="wordmark">DUST</span><i></i><div lang="en"><b>D</b>istributed <b>U</b>nits, <b>S</b>hared <b>T</b>actics</div></div>
-<h1><span class="tagline" data-zh="以{0}为主的">Our First <em data-zh="视觉{0}">Vision-Based<svg aria-hidden="true" viewBox="0 0 184 16"><path d="M0 10C42 1 143 -2 183 4L172 8 180 10Q79 6 12 16L15 13 3 15 7 11Z" fill="currentColor"></path></svg></em></span><span lang="en">5v5 CS2 Agent</span></h1>
-<p data-zh="五名 AI 各看自己的屏幕，独立操作键鼠。{0}它们结合游戏声音，在态势地图上共享线索。">Each agent relies mainly on its own screen.<br/> The five agents use game audio and a shared tactical map to coordinate.</p>
+<h1><span class="tagline" data-zh="以{0}为主的">A <em data-zh="视觉{0}">Vision-Based<svg aria-hidden="true" viewBox="0 0 184 16"><path d="M0 10C42 1 143 -2 183 4L172 8 180 10Q79 6 12 16L15 13 3 15 7 11Z" fill="currentColor"></path></svg></em></span><span lang="en">5v5 CS2 Agent</span></h1>
+<p data-zh="五名 AI 各看自己的屏幕，独立操作键鼠。{0}它们结合游戏声音，在态势地图上共享线索。">Each agent watches its own screen and controls its own keyboard and mouse.<br/>All five share what they see and hear on a tactical map.</p>
 <div class="actions">
 <a class="action watch" data-seek="0" data-zh="{0}实战集锦{1}" href="#replay"><svg class="ic"><use href="#play"></use></svg>Watch clips<small>02:24</small></a>
 <a class="action read" data-zh="{0}阅读正文" href="#article"><svg class="ic"><use href="#book"></use></svg>Read article</a>
 </div>
-<div aria-label="Authors and affiliation" class="credits" data-zh-label="作者与单位" id="authors" role="group">
+<div aria-label="Authors and affiliations" class="credits" data-zh-label="作者与单位" id="authors" role="group">
 <div><strong lang="en">Xianwei Chen</strong><span data-zh="香港理工大学">The Hong Kong Polytechnic University</span></div>
 <div><strong lang="en">Longxu Dou</strong><span data-zh="腾讯混元 Frontier 部门">Frontier Department, Tencent Hunyuan</span></div>
 </div>
@@ -68,20 +68,20 @@
 <div class="wrap highlights-inner">
 <a href="#contributions">
 <strong>5v5</strong>
-<span><b data-zh="五名 AI 协作">Five AI teammates</b><small data-zh="各自独立操作">One client each</small></span>
+<span><b data-zh="五名 AI 协作">Five AI teammates</b><small data-zh="各自独立操作">Independent controls</small></span>
 </a>
-<a data-run="unified" href="#results">
+<a data-run="unified" href="#run-unified">
 <strong>93.5%</strong>
 <span><b data-zh="对专家电脑胜率">Win rate vs. Expert bots</b><small data-zh="31 场赢下 29 场">29 wins in 31 matches</small></span>
 </a>
-<a data-run="long" href="#results">
+<a data-run="long" href="#run-long">
 <strong data-zh="143{0}">143<small data-zh="场"> matches</small></strong>
-<span><b data-zh="独立长期测试">Separate long run</b><small data-zh="103 胜 16 平 24 负">103 W / 16 D / 24 L</small></span>
+<span><b data-zh="长期测试与迭代">Long-term testing and iteration</b><small data-zh="103 胜（72.0%）">103 wins (72.0%)</small></span>
 </a>
 </div>
 </div>
 <section aria-labelledby="replay-title" class="wrap screening" id="replay">
-<div class="screen-head">
+<div class="screen-head" id="online">
 <h2 data-zh="{0}实战集锦" id="replay-title"><svg aria-hidden="true" class="film-icon" viewBox="0 0 54 48">
 <g stroke="#141418" stroke-linejoin="round" stroke-width="2.8" transform="rotate(-5 27 24)">
 <rect fill="#ffce19" height="26" rx="4" width="43" x="5" y="18"></rect>
@@ -90,11 +90,16 @@
 <path d="m10 16 4-7 5-1-4 7zm13-2 4-8 5-1-4 8zm13-3 4-7 5-1-4 7z" fill="#141418"></path>
 <path d="m23 29 8 4.5-8 4.5z" fill="#141418"></path>
 </g></svg>Highlights</h2>
+<div aria-label="Choose an opponent" class="film-tabs" data-zh-label="选择对手" hidden="" role="group">
+<button aria-controls="computer" aria-pressed="true" data-film="computer" data-zh="专家电脑 {0}" type="button">Expert bots <small>02:24</small></button>
+<button aria-controls="human" aria-pressed="false" data-film="human" data-zh="线上对真人 {0}" type="button">Online vs. players <small>01:10</small></button>
+</div>
 <a class="download" href="#replay"><svg class="ic"><use href="#download"></use></svg>Download</a>
 </div>
 <div class="screen">
 <div class="stage">
 <video aria-label="DUST offline against Expert bots, thirteen clips" controls="" data-duration="02:24" data-zh-label="DUST 离线对专家电脑人，十三段比赛集锦" data-zh-src="../media/reel.mp4" height="720" id="computer" playsinline="" poster="../media/poster.webp" preload="none" src="../media/reel-en.mp4" width="1280"></video>
+<video aria-label="DUST against human players in five online match clips" controls="" data-duration="01:10" data-zh-label="DUST 线上对真人，五段比赛集锦" data-zh-src="../media/online.mp4" height="720" hidden="" id="human" playsinline="" poster="../media/online.webp" preload="none" src="../media/online-en.mp4" width="1280"></video>
 <button aria-label="Play highlights" class="bigplay" hidden=""><svg class="ic"><use href="#play"></use></svg></button>
 <span class="on-film">02:24</span>
 </div>
@@ -103,7 +108,6 @@
 <div aria-label="Choose a chapter" data-zh-label="选择视频片段" id="chapters" role="group"></div>
 </div>
 </div>
-<p class="caption" data-caption="computer" data-zh="这 13 段的对手都是最高难度的电脑人。{0} 是早期只打十个回合的测试，其余来自完整的五对五比赛。{1} 起，五名队员的画面会一起出现。">All 13 clips are against bots on Expert, the highest difficulty. The clip at <a data-seek="12" href="#replay">00:12</a> comes from an early ten-round test. The rest are from full 5v5 matches. At <a data-seek="104" href="#replay">01:44</a>, you can see all five screens in sync.</p>
 </section>
 <div class="reading wrap" id="article">
 <aside>
@@ -113,16 +117,16 @@
 <a data-zh="项目概览" href="#start">Overview</a>
 <a data-zh="核心贡献" href="#contributions">Contributions</a>
 <a data-zh="关键技术" href="#system">How it works</a>
-<a class="sub" data-zh="听声定位" href="#sound">Locating sounds</a>
+<a class="sub" data-zh="听声定位" href="#sound">Sound localization</a>
 <a class="sub" data-zh="SLAM 定位" href="#slam">SLAM</a>
-<a class="sub" data-zh="态势地图" href="#map">Shared map</a>
-<a class="sub" data-zh="分层 Harness" href="#harness">Team coordination</a>
-<a class="sub" data-zh="流式算子" href="#streaming">Streaming operator</a>
+<a class="sub" data-zh="态势地图" href="#map">Tactical map</a>
+<a class="sub" data-zh="分层 Harness" href="#harness">Layered harness</a>
+<a class="sub" data-zh="低延迟推理" href="#streaming">Low-latency inference</a>
 <a data-zh="战绩变化" href="#results">Results</a>
 <a data-zh="对照实验" href="#comparison">CS:GO tests</a>
-<a class="sub" data-zh="模型对比" href="#approaches">Model design</a>
-<a class="sub" data-zh="死亡竞赛" href="#deathmatch">Deathmatch</a>
-<a class="sub" data-zh="输入延迟" href="#input-cycle">Input timing</a>
+<a class="sub" data-zh="模型设计" href="#approaches">Model design</a>
+<a class="sub" data-zh="死斗模式" href="#deathmatch">Deathmatch</a>
+<a class="sub" data-zh="延迟的影响" href="#input-cycle">Effect of latency</a>
 <a data-zh="参考文献与相关工作" href="#references">References</a>
 <a data-zh="引用项目" href="#citation">Cite DUST</a>
 </nav>
@@ -133,7 +137,7 @@
 <div class="byline" data-zh="DUST 开发手记 {0} {1}">DUST Dev Notes<span> / </span><time data-zh="2026.12.15" datetime="2026-12-15">Dec 15, 2026</time></div>
 <h2 data-zh="五块屏幕，一张队内地图">Five screens, one shared map</h2>
 <p data-zh="{0} 是我们在《反恐精英 2》（CS2）里组建的第一支五人 AI 队。队名取自 {1} 的首字母。"><strong>DUST</strong> is our first five-agent team in Counter-Strike 2 (CS2). Its name stands for <span lang="en">Distributed Units, Shared Tactics</span>.</p>
-<p data-zh="队员主要根据第一人称画面决定下一步动作。拐角外的脚步声和队友刚刚看到的动静，也会影响它的判断。五名队员把这些线索标在同一张态势地图上。">Each agent decides what to do primarily from its first-person view. Footsteps around a corner or a teammate's last sighting can change that decision. All five agents mark these clues on the same tactical map.</p>
+<p data-zh="队员主要根据第一人称画面决定下一步动作。环境声音和队友感知，也会影响它的判断。五名队员把各自的线索标记在同一张态势地图上，协作完成比赛。">Each agent bases its next move primarily on what it sees from its own viewpoint. In-game sounds and reports from teammates also shape that decision. All five agents mark what they see and hear on a shared tactical map.</p>
 <h3 data-zh="核心贡献" id="contributions">Our contributions</h3>
 <ol class="contributions">
 <li><a data-seek="104" href="#replay">
@@ -142,15 +146,15 @@
 </a></li>
 <li><a href="#harness">
 <strong data-zh="分层决策与实时控制">Team planning and real-time control</strong>
-<span data-zh="指挥模型每秒更新一次分工。队员每秒约观察和行动 30 次，遇到障碍可以立即改道。">The leader updates assignments once a second. Each agent observes and acts about 30 times a second, so it can change course immediately.</span>
+<span data-zh="指挥模型每秒更新一次分工；队员每秒约观察和行动 30 次。">The leader assigns roles once a second. Each agent observes and acts about 30 times a second.</span>
 </a></li>
 <li><a href="#sound">
 <strong data-zh="听声定位与共享态势地图">Sound localization and a shared tactical map</strong>
-<span data-zh="我们用小地图和地标校正队员的位置，再把不同队员听到的方位和看到的位置标在一起。">We correct each agent's position using the minimap and landmarks, then combine teammates' sound directions and sightings on one map.</span>
+<span data-zh="我们结合 SLAM 的定位结果和态势地图校正队员位置，再汇总五名队员的报告。">DUST uses SLAM estimates and the tactical map to correct each agent's position, then combines reports from all five agents.</span>
 </a></li>
 <li><a href="#streaming">
-<strong data-zh="DUST-0.8B 的训练与低延迟推理">Training DUST-0.8B for low-latency inference</strong>
-<span data-zh="我们用 CS:GO 对局录像微调模型，自己编写流式算子。实战中，DUST-0.8B 从采集画面到发出动作的中位延迟为 33.2 毫秒。">We fine-tuned DUST-0.8B on CS:GO match recordings and wrote a streaming operator. In play, the median delay from frame capture to the first input was 33.2 ms.</span>
+<strong data-zh="DUST-0.8B 的训练与低延迟推理">DUST-0.8B training and low-latency inference</strong>
+<span data-zh="我们用对局录像微调 DUST-0.8B，并为它编写推理引擎。回放测试中，从客户端发起请求到收到第一步动作，中位延迟为 21.8 毫秒。">We fine-tuned DUST-0.8B on match recordings and built an inference engine for it. In replay tests, the client received the first action a median of 21.8 ms after requesting it.</span>
 </a></li>
 </ol>
 <details class="overview">
@@ -173,9 +177,12 @@
 </section>
 <section id="system">
 <h2 data-zh="从画面和声音到键鼠操作">How agents turn sights and sounds into actions</h2>
-<p data-zh="游戏会提供队员自己的生命值、余额和装备信息。程序不读游戏内存，也拿不到墙后对手的坐标。对于画面外的敌人，队员得依靠声音、先前的目击记录和队友的消息来判断。">The game reports each agent's own health, money and equipment. DUST doesn't read game memory or get the coordinates of opponents behind walls. When someone is out of view, the agents rely on sounds, earlier sightings and reports from teammates.</p>
-<h3 data-zh="两名队员一起听声定位" id="sound">Two agents hear the same footsteps</h3>
-<p data-zh="看不见路口时，队员有时能先听见脚步。1 号根据左右声道的差别，能估出声音从哪边传来。可同一个路口可能在 1 号左边、2 号右边。两人得先把方向标在同一张地图上，才能缩小范围。">An agent can sometimes hear footsteps before it sees the intersection. Agent 1 compares the left and right audio channels to estimate the direction. The same sound might come from Agent 1's left and Agent 2's right. Plotting both directions on one map narrows down the source.</p>
+<p data-zh="以炙热沙城 II（Dust II）的一次防守为例。B 点的队员听见了脚步，守 A 点的队友要不要赶过去？DUST 得先判断声音来自哪里，再把线索传给全队，最后由指挥分配任务、队员各自执行。DUST 不读取游戏内存。队员根据声音、先前的目击记录和队友的消息来推断对手位置。">Imagine defending Dust II. An agent at B hears footsteps. Should a teammate leave A to help? DUST has to locate the sound, share the evidence and decide who should move. Each agent then has to carry out its part of the plan. DUST does not read game memory. Agents estimate where opponents are from sounds, past sightings and reports from teammates.</p>
+<h3 data-zh="听声定位" id="sound">Sound localization</h3>
+<dl class="tech-copy">
+<div><dt data-zh="问题">Problem</dt><dd data-zh="隔着墙，队员只能听出脚步大致来自哪边。近处的拐角和远处的通道可能在同一个方向。">A wall blocks the view. Footsteps from a nearby corner and a distant passage can come from the same direction.</dd></div>
+<div><dt data-zh="实现">How</dt><dd data-zh="每名队员根据左右声道估计声音的方向。两人几乎同时听见脚步时，程序从各自的位置出发，沿着听到的方向在地图上画线。两条线交会的地方就是候选位置。落在队友脚下的交点会被排除。">Each agent compares the left and right audio channels to estimate a bearing. When two agents hear footsteps at nearly the same time, DUST draws a line from each listener along that bearing. It checks where the lines cross and discards intersections that land on a teammate.</dd></div>
+</dl>
 <figure aria-label="Two teammates hear a sound at the same intersection" class="tech-demo" data-step="two" data-zh-label="两名队员在同一个路口听见声音的示意图" id="sound-demo">
 <div aria-label="Compare sound reports" class="demo-controls" data-zh-label="切换声音线索" role="group">
 <button aria-pressed="false" data-state="one" data-zh="一人听见">One listener</button>
@@ -228,10 +235,16 @@
 </svg>
 <figcaption aria-live="polite"><b data-zh="路口示意图">Sound</b><span data-state="one" data-zh="1 号听见了声音。蓝色扇形里，远处和近处都说得通。" hidden="">Agent 1 hears a sound. It could be near or far, anywhere in the blue cone.</span><span data-state="two" data-zh="两人几乎同时听见声音。两片扇形重叠的区域是可能的声源位置。">Both agents hear the sound at almost the same time. It likely came from where the cones overlap.</span><span data-state="late" data-zh="六秒没听到新动静，地图已经删掉了这条声音记录。人有没有离开，队员还不知道。" hidden="">Six seconds pass in silence. The marker expires, but the agents still don't know whether anyone has left.</span></figcaption>
 </figure>
-<h3 data-zh="用 SLAM 修正位置偏差" id="slam">Correcting position errors with SLAM</h3>
-<p data-zh="要画出上面两条线，得先知道两名队员各自站在哪儿、面朝哪边。SLAM 的中文是「同时定位与建图」。游戏地图已经标出了墙壁和楼层，我们主要用它来定位。">To plot those directions, we need to know where each agent is and which way it faces. SLAM stands for simultaneous localization and mapping. The game map already shows walls and floors, so we use SLAM mainly to track each agent's position.</p>
-<p data-zh="程序根据实际按过的键和鼠标转过的角度估算走过的路，再对照小地图和画面里的地标。比如，前进键一直按着，门框在画面里却纹丝不动，队员可能正顶着墙。">DUST estimates how far the agent has traveled from its keystrokes and mouse movements. It checks that estimate against the minimap and visible landmarks. If the agent holds the forward key and a door frame stays perfectly still, it may be walking into a wall.</p>
-<p data-zh="小地图有时会慢几十到几百毫秒。假如它慢了 0.2 秒，就用这条记录修正 {0}的位置，再把之后的动作算进去。直接拿旧位置覆盖当前位置，正在跑的队员就会在图上突然往回跳。">The minimap can lag by tens or even hundreds of milliseconds. If it's 0.2 seconds behind, DUST corrects the position from <strong data-zh="0.2 秒前">0.2 seconds ago</strong>, then accounts for every move since. Using the old reading as the current position would make a running agent jump backward on the map.</p>
+<dl class="tech-copy tech-outcome">
+<div><dt data-zh="效果">Result</dt><dd data-zh="守 A 的队员也能知道 B 点哪个路口可能有人。把听声定位和快速转防结合起来后，DUST 在炙热沙城 II 的防守测试中取得了 9 胜 1 负。">The defender at A can tell which approach to B may be occupied. With sound localization and faster rotations enabled together, DUST won 9 of 10 rounds defending Dust II.</dd></div>
+</dl>
+<a class="result-link" href="#run-defense"><span data-zh="查看炙热沙城 II 防守战绩">See Dust II defense results</span><span aria-hidden="true">↓</span></a>
+<h3 data-zh="SLAM 定位" id="slam">Localization with SLAM</h3>
+<dl class="tech-copy">
+<div><dt data-zh="问题">Problem</dt><dd data-zh="游戏原生雷达图是 2D 的，位置更新有延迟，定位精度低。">CS2's built-in radar is two-dimensional. Delayed updates make it hard for an agent to pinpoint its current position.</dd></div>
+<div><dt data-zh="实现">How</dt><dd data-zh="3D 地图布局已知，SLAM（同时定位与建图）在这里主要负责定位。我们用路径积分估算队员走过的距离和方向，再用小地图上的标记校正位置。假如小地图慢了 0.2 秒，程序就先校正 0.2 秒前的位置，再根据这段时间的按键和鼠标转向记录，推算队员现在站在哪儿。">The 3D layout is already known, so we use SLAM (simultaneous localization and mapping) mainly for localization. We use path integration to estimate how far each agent has moved and in which direction, then correct its position using markers on the minimap. If a minimap update arrives 0.2 seconds late, we correct the position from 0.2 seconds ago, then replay the intervening keystrokes and mouse turns to estimate the current position.</dd></div>
+<div><dt data-zh="效果">Result</dt><dd data-zh="成功定位队员的比例从 40% 提高到 99.6%。">The localization success rate rose from 40% to 99.6%.</dd></div>
+</dl>
 <figure aria-label="Correcting an agent's position on a street" class="tech-demo" data-step="now" data-zh-label="街道定位示意图" id="slam-demo">
 <div aria-label="Steps in a position update" class="demo-controls" data-zh-label="查看定位的三个步骤" role="group">
 <button aria-pressed="false" data-state="guess" data-zh="估算位置">Estimate</button>
@@ -338,9 +351,12 @@
 </svg>
 <figcaption aria-live="polite"><b data-zh="定位示意图">Position</b><span data-state="guess" data-zh="根据按键和转向，1 号估计自己刚走过蓝色虚线这一段。" hidden="">Agent 1 uses its keystrokes and turns to estimate the path shown by the dashed blue line.</span><span data-state="fix" data-zh="小地图晚了 0.2 秒。按图上的记录，1 号当时在拱门口，比红叉靠左。" hidden="">The minimap is 0.2 seconds behind. It puts Agent 1 at the archway then, to the left of the red cross.</span><span data-state="now" data-zh="从拱门口算起，补上最近 0.2 秒走的几步，就能估出现在的位置。">Starting at the archway, add the last 0.2 seconds of movement to estimate where Agent 1 is now.</span></figcaption>
 </figure>
-<h3 data-zh="全局态势地图" id="map">A shared map for the whole team</h3>
-<p data-zh="把队员的位置、目击记录、声音线索和烟雾遮挡标到同一张地图上，就得到了全队共用的{0}。位置还要记楼层。俯视图上重叠的两个人，可能一个在桥上，一个在桥下。">DUST combines teammates' positions, sightings, sounds and smoke cover on a <strong data-zh="态势地图">shared map</strong>. It also tracks elevation. Two players who overlap in a top-down view could be on different levels, one on a bridge and the other underneath.</p>
-<p data-zh="下图中，1 号听见了脚步，3 号在另一个路口看见有人经过。切换时间，可以看到这两条记录先后消失。">Agent 1 hears footsteps while Agent 3 spots someone at another intersection. Step forward in time to see the two reports expire.</p>
+<a class="result-link" href="#position-test"><span data-zh="查看小地图定位成功率">Compare localization success rates</span><span aria-hidden="true">↓</span></a>
+<h3 data-zh="态势地图" id="map">Shared tactical map</h3>
+<dl class="tech-copy">
+<div><dt data-zh="目的">Goal</dt><dd data-zh="全局信息汇总、融合、过滤，让队伍指挥统筹全局。">Give the leader a team-wide view by combining reports from all five agents and filtering out duplicate or outdated information.</dd></div>
+<div><dt data-zh="实现">How</dt><dd data-zh="通过相对位置变换，把画面里的人和环境声音换算到同一张地图上。按 3D 位置、距离和时间合并相近的记录，标记道具，再把 A、B 两处包点的敌情分别汇总给指挥。">DUST maps sightings and sounds relative to each agent's position and facing direction. It merges reports that are close in 3D space and time, marks grenade effects, and summarizes enemy activity at A and B for the leader.</dd></div>
+</dl>
 <figure aria-label="The team's shared map" class="tech-demo" data-step="fresh" data-zh-label="全队共用的态势地图示意图" id="map-demo">
 <div aria-label="Advance time without new reports" class="demo-controls" data-zh-label="假设没有新消息，切换地图时间" role="group">
 <button aria-pressed="true" data-state="fresh" data-zh="刚刚">Now</button>
@@ -424,11 +440,21 @@
 </div>
 <figcaption aria-live="polite"><b data-zh="态势示意图">Team map</b><span data-state="fresh" data-zh="1 号在左边听见脚步，3 号在右边看见有人。中间的路口被烟挡住了。">Agent 1 hears footsteps on the left. Agent 3 sees someone on the right. Smoke blocks the middle intersection.</span><span data-state="six" data-zh="声音标记消失了。红色菱形变淡，表示这里已经六秒没看见人了。" hidden="">The sound marker disappears. The red diamond fades as six seconds pass without a new sighting.</span><span data-state="twelve" data-zh="目击记录也过期了。路口还有没有人，队员并不知道。" hidden="">The sighting has expired too. The agents still don't know whether anyone is at the intersection.</span></figcaption>
 </figure>
-<p data-zh="图中采用的设置是声音线索保留 5.5 秒，目击记录保留 11 秒。时间越久，队员越少依赖这条消息。{0}">In this example, sound markers last 5.5 seconds and sightings last 11. Agents give older reports less weight. <mark data-zh="标记消失只说明没有新消息，路口仍可能有人。">An expired marker means no new reports have come in. Someone could still be there.</mark></p>
-<h3 data-zh="用分层 Harness 协调全队行动" id="harness">How a layered harness coordinates the team</h3>
-<p data-zh="玩家可以向{0}这样的 AI 队友下达指令。DUST 的五名队员都是 AI，由队内的指挥模型分配任务。">Players can give instructions to AI teammates such as <a class="cite" data-zh="超参数科技的 Game Bot{0}" href="#ref-game-bot" id="cite-game-bot">Game Bot from Parametrix.ai<sup>[3]</sup></a>. In DUST, all five teammates are AI agents, and a team leader model assigns their roles.</p>
-<p data-zh="我们用 763 场职业比赛的记录训练指挥模型，让它根据比分、时间和队员手里的钱决定买什么、去哪儿集合。全队分工每秒更新一次就够了。队员走到墙边，却等不了一秒才拐弯。">We trained the team leader on records from 763 professional matches. It uses the score, time and available money to decide what to buy and where to meet. Updating roles once a second works for the team. An agent approaching a wall needs to turn much sooner.</p>
-<p data-zh="指挥定目标，小组互报进度，队员自己选路。普通消息可以等当前动作完成，紧急变化可以打断旧安排，过时的消息直接丢弃。">The leader sets a goal, small groups share updates, and each agent picks a route. Routine messages wait until the current action ends. Urgent news can interrupt the plan. Outdated messages get discarded.</p>
+<dl class="tech-copy tech-outcome">
+<div><dt data-zh="效果">Result</dt><dd data-zh="队伍指挥根据队友刚看到的敌情安排进攻，其他队员也能提前留意关键位置。使用共享地图和队伍指挥时，队伍在炙热沙城 II 的一组 80 回合进攻测试中赢下 65 回合。">The leader can plan an attack around a teammate's latest sighting while other agents watch key positions. With the shared map and team leader, DUST won 65 of 80 rounds on offense in a Dust II test.</dd></div>
+</dl>
+<a class="result-link" href="#run-shared"><span data-zh="查看炙热沙城 II 实验结果">See Dust II test results</span><span aria-hidden="true">↓</span></a>
+<h3 data-zh="分层 Harness" id="harness">Layered harness</h3>
+<dl class="tech-copy">
+<div><dt data-zh="目的">Goal</dt><dd data-zh="指挥要根据对局的进展，全局态势，决定队员分工和战术。">The leader needs to adjust tactics and assign roles as the round unfolds and new reports come in from across the map.</dd></div>
+<div><dt data-zh="实现">How</dt><dd>
+<ol class="stack">
+<li><strong data-zh="指挥定目标">Team plan</strong><span data-zh="我们用 763 场职业比赛的记录训练了 Qwen3.5-4B 指挥模型。它结合态势地图、剩余时间和装备，决定谁留守、谁支援、到哪里集合。">We trained a Qwen3.5-4B team leader on 763 professional matches. It reads the shared map, time remaining and equipment to decide who stays, who rotates and where to meet.</span></li>
+<li><strong data-zh="小组报进度">Group updates</strong><span data-zh="赶去支援的队员互相通报谁已到位、哪条路走不通。消息按紧急程度和时间排序，新的封路消息可以打断原来的行进安排。">Agents on the move report who has arrived and which routes are blocked. The harness checks urgency and timing so a fresh warning can interrupt a move.</span></li>
+<li><strong data-zh="个人选路线">Local control</strong><span data-zh="集合点不变，队员根据眼前的障碍选一条绕行路线。">Agents choose a detour around obstacles they can see while keeping the same meeting point.</span></li>
+</ol>
+</dd></div>
+</dl>
 <figure aria-label="How the team coordinates decisions at different levels" class="tech-demo" data-step="detour" data-zh-label="分层 Harness 示意图" id="harness-demo">
 <div aria-label="See how different messages affect Agent 1" class="demo-controls" data-zh-label="查看不同消息怎样影响 1 号的动作" role="group">
 <button aria-pressed="false" data-state="normal" data-zh="正常集合">Meet up</button>
@@ -466,12 +492,12 @@
 <g data-state="detour">
 <text data-zh="前面不通" x="268" y="177">Road blocked</text>
 <text data-zh="先听新消息" x="268" y="285">New alert first</text>
-<text data-zh="拐进小巷" fill="white" x="268" y="393">Take the alley</text>
+<text data-zh="路线选择" fill="white" x="268" y="393">Choose route</text>
 </g>
 <g data-state="late" hidden="">
 <text data-zh="旧消息到达" x="268" y="177">Old message</text>
 <text data-zh="忽略旧消息" x="268" y="285">Ignore it</text>
-<text data-zh="沿小巷走" fill="white" x="268" y="393">Stay in alley</text>
+<text data-zh="保持路线" fill="white" x="268" y="393">Stay on route</text>
 </g>
 </g>
 <path d="M397 375H428V361L456 384 428 407V393H397Z" fill="#1a43db" stroke="#131620" stroke-linejoin="round" stroke-width="3.5"></path>
@@ -509,14 +535,61 @@
 <text data-zh="赛后回看" fill="#1842ce" x="104" y="495">Review</text>
 <text data-zh="收到什么消息？当时按了什么键？" font-size="26" x="261" y="495">Which messages? Which keys?</text>
 </svg>
-<figcaption aria-live="polite"><b data-zh="分工示意图">Team roles</b><span data-state="normal" data-zh="全队约好在路口集合。听说队友已经到了，1 号决定继续往前走。" hidden="">The team plans to meet at the corner. Agent 1 hears that teammates are there and keeps going straight.</span><span data-state="detour" data-zh="队友说前面不通。集合地点没变，1 号自己选了条小巷绕过去。">A teammate reports a blocked road. The meeting point stays the same. Agent 1 takes a side alley.</span><span data-state="late" data-zh="拐进小巷后，1 号才收到先前发出的「走大路」。消息已过时，1 号继续走小巷。" hidden="">An earlier message to take the main road arrives after Agent 1 has turned. It's out of date, so the agent stays in the alley.</span></figcaption>
 </figure>
-<h3 data-zh="自研 Streaming 算子如何缩短等待时间" id="streaming">Our streaming operator sends the first action early</h3>
-<p data-zh="在 CS2 中，DUST-0.8B 一次预测 6 步动作。我们写的流式算子会逐段读取模型输出。鼠标位移和第一组按键一到齐，它就把第一步交给执行程序，省去了等待后面 5 步的时间。">In CS2, DUST-0.8B predicts six steps at a time. Our streaming operator reads the output as the model generates it. As soon as the mouse movement and the first set of keys are ready, the controller can use them without waiting for the other five steps.</p>
-<figure aria-label="Compare waiting for six steps with streaming the first step" class="tech-demo" data-step="early" data-zh-label="对比等待完整六步动作和流式返回第一步" id="stream-demo">
-<div aria-label="When to send the first action" class="demo-controls" data-zh-label="选择何时交付第一步动作" role="group">
-<button aria-pressed="false" data-state="full" data-zh="等齐 6 步" type="button">Wait for all six</button>
-<button aria-pressed="true" data-state="early" data-zh="流式返回" type="button">Stream the first step</button>
+<dl class="tech-copy tech-outcome">
+<div><dt data-zh="效果">Result</dt><dd data-zh="队员可以自己绕路，指挥不用为一个路口重排全队的任务。保留这套分工后，我们训练模型的导航和走位能力，给指挥补充了训练样本。在完整 5v5 测试中，「继续迭代」组的整场胜率为 93.5%，「直接 SFT」组为 2.6%。">Agents can take a detour without asking the leader to reassign the entire team. We trained the agents in navigation and movement and expanded the leader's training set. In full 5v5 matches, the win rate was 93.5% for the “Further iterations” group and 2.6% for “Direct SFT” (supervised fine-tuning).</dd></div>
+</dl>
+<a class="result-link" href="#run-unified"><span data-zh="比较两组完整 5v5 战绩">Compare the two 5v5 runs</span><span aria-hidden="true">↓</span></a>
+<h3 data-zh="低延迟推理" id="streaming">Low-latency inference</h3>
+<dl class="tech-copy">
+<div><dt data-zh="问题">Problem</dt><dd data-zh="控制程序每秒向游戏发送 30 次键鼠操作，两次输入相隔 33.3 毫秒。{0} 每次预测 6 步动作。要赶上下一次输入，客户端得先拿到鼠标位移和第一组按键。">At 30 inputs per second, the controller has 33.3 ms between updates. <a href="#approaches">DUST-0.8B</a> predicts six actions at a time. To act on the next update, the client needs the mouse movement and the first set of keys.</dd></div>
+<div><dt data-zh="实现">How</dt><dd>
+<ol class="stack">
+<li><strong data-zh="重写 GDN 层的单步计算">Rewriting the GDN decoding step</strong><span data-zh="在 Qwen3.5 的 Gated DeltaNet（GDN）层里，四组投影都要读取同一份输入。我们把四组权重拼在一起，用一次矩阵乘法算出全部结果。解码下一个符号时，引擎直接更新上一步保留的状态。">In each Gated DeltaNet (GDN) layer of Qwen3.5, four projections share the same input. We stacked their weights so one matrix multiplication computes all four. As the engine decodes each token, it updates the state carried over from the previous step.</span></li>
+<li><strong data-zh="减少重复计算和 GPU 调度">Reducing redundant computation and GPU scheduling overhead</strong><span data-zh="引擎缓存任务说明和历史画面的计算结果，只对新画面做视觉编码。我们把每步都要执行的运算编译好，录成 CUDA 图，让 GPU 直接重放。">The engine caches the processed instructions and features from past frames, so it only encodes the new image. We compile the repeated operations and capture them in CUDA Graphs for the GPU to replay.</span></li>
+<li><strong data-zh="第一步算完就发">Sending the first action early</strong><span data-zh="动作只用到词表里的一小部分符号。我们只给这些符号计算概率。鼠标位移和第一组按键一生成，执行程序就能接手，省去等待后面 5 步的时间。">The engine scores only the tokens allowed in an action. As soon as the mouse movement and first set of keys are ready, the controller can act without waiting for the other five steps.</span></li>
+</ol>
+</dd></div>
+</dl>
+<figure aria-label="First-action latency and how DUST generates actions" class="tech-demo" data-step="engines" data-zh-label="首步动作延迟与 DUST 的动作生成过程" id="stream-demo">
+<div aria-label="Choose an inference view" class="demo-controls" data-zh-label="选择推理演示" role="group">
+<button aria-pressed="true" data-state="engines" data-zh="引擎对比" type="button">Engines</button>
+<button aria-pressed="false" data-state="decode" data-zh="GDN 计算" type="button">GDN</button>
+<button aria-pressed="false" data-state="early" data-zh="返回首步" type="button">First action</button>
+<button aria-pressed="false" data-state="full" data-zh="生成六步" type="button">All six</button>
+</div>
+<div class="engine-panel">
+<div class="engine-heading">
+<strong data-zh="首步动作延迟" id="engine-metric">First-action latency</strong>
+<span data-zh="越短越好">Lower is better</span>
+</div>
+<p data-zh="从客户端发起推理请求开始计时，直到它收到鼠标位移和第一组按键。" id="engine-scope">We measure how long the client waits for the mouse movement and first set of keys after sending a request.</p>
+<table aria-describedby="engine-scope engine-note" aria-labelledby="engine-metric" class="engine-chart">
+<thead>
+<tr>
+<th data-zh="推理引擎" scope="col">Engine</th>
+<th aria-hidden="true" class="engine-scale"><span>0</span><b>33.3 ms</b><span>80 ms</span></th>
+<th scope="col"><b>P50</b></th>
+<th scope="col"><b>P99</b></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">vLLM</th>
+<td aria-hidden="true" class="engine-bars" style="--p50:59.4;--p99:76.4"><i></i></td>
+<td>59.4 ms</td><td>76.4 ms</td>
+</tr>
+<tr class="ours">
+<th data-zh="DUST 引擎" scope="row">DUST engine</th>
+<td aria-hidden="true" class="engine-bars" style="--p50:21.8;--p99:26.8"><i></i></td>
+<td>21.8 ms</td><td>26.8 ms</td>
+</tr>
+</tbody>
+</table>
+<div id="engine-note">
+<strong data-zh="虚线标出 30 Hz 下两次输入的间隔（33.3 毫秒）。">The dashed line marks one 30 Hz input interval (33.3 ms).</strong>
+<span data-zh="P50 是中位数。P99 表示约 99% 的请求能在这个时间内返回第一步动作。">P50 is the median. P99 is the time by which about 99% of requests returned the first action.</span>
+</div>
 </div>
 <svg aria-hidden="true" class="illustration stream-board" viewBox="0 0 720 355">
 <defs>
@@ -534,6 +607,46 @@
 </defs>
 <path d="M0 0H720V217H0Z" fill="#fff9dd"></path>
 <path d="M0 0H720V217H0Z" fill="url(#stream-dots)"></path>
+<g data-state="decode" hidden="">
+<g stroke="#151721" stroke-linejoin="round" stroke-width="3.5">
+<rect fill="#fffefb" height="76" rx="14" width="142" x="28" y="67"></rect>
+<path d="M178 105H215M203 93L216 105 203 117" fill="none" stroke-linecap="round" stroke-width="5"></path>
+<rect fill="#151721" height="80" rx="14" width="242" x="228" y="65"></rect>
+<rect fill="#ffcf21" height="80" rx="14" width="242" x="225" y="61"></rect>
+<g fill="#fffefb" stroke-width="2.6">
+<rect height="46" rx="6" width="43" x="242" y="78"></rect>
+<rect height="46" rx="6" width="43" x="297" y="78"></rect>
+<rect height="46" rx="6" width="43" x="352" y="78"></rect>
+<rect height="46" rx="6" width="43" x="407" y="78"></rect>
+</g>
+<path d="M475 105H513M500 93L513 105 500 117" fill="none" stroke-linecap="round" stroke-width="5"></path>
+<rect fill="#1844d8" height="76" rx="14" width="170" x="523" y="67"></rect>
+<path d="M647 60V42Q647 24 629 24H590Q570 24 570 42V57M559 45L570 58 581 45" fill="none" stroke="#1844d8" stroke-linecap="round" stroke-width="5.5"></path>
+</g>
+<g font-size="25" text-anchor="middle">
+<text data-zh="当前输入" x="99" y="114">Input</text>
+<text data-zh="GDN 的四组投影" x="346" y="40">4 GDN projections</text>
+<text font-size="16" x="263" y="108">QKV</text><text x="318" y="111">z</text>
+<text x="373" y="111">b</text><text x="428" y="111">a</text>
+<text data-zh="合成一次矩阵乘法" x="346" y="184">One matrix multiplication</text>
+<text data-zh="更新" fill="#fff" x="608" y="99">Update</text>
+<text data-zh="模型状态" fill="#fff" x="608" y="127">state</text>
+</g>
+<path d="M0 208H720V355H0Z" fill="#fffefb"></path>
+<path d="M0 208H720" fill="none" stroke="#121522" stroke-dasharray="11 7" stroke-width="3"></path>
+<g font-size="23" text-anchor="middle">
+<path d="M183 233V333M360 233V333M537 233V333" stroke="#d0d6e1" stroke-width="3"></path>
+<g fill="#1844d8" font-size="33">
+<text x="95" y="265">QKV</text><text x="271" y="265">z</text>
+<text x="449" y="265">b</text><text x="625" y="265">a</text>
+</g>
+<text data-zh="读写状态" x="95" y="313">Read / write</text>
+<text data-zh="控制输出" x="271" y="313">Output gate</text>
+<text data-zh="更新强度" x="449" y="313">Update rate</text>
+<text data-zh="衰减速度" x="625" y="313">Decay rate</text>
+</g>
+</g>
+<g class="action-timing">
 <g stroke="#121522" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
 <path d="M34 139L41 111 18 103 37 84 29 55 59 58 70 32 92 52 130 40 122 69 147 80 122 102 129 130 97 128 74 155 60 133Z" fill="#ffce16" stroke-width="3"></path>
 <use href="#bot-head" transform="translate(80 96) rotate(-8) scale(.83)"></use>
@@ -555,7 +668,7 @@
 </g>
 <g transform="translate(179 87)">
 <use color="#ffcb1b" href="#stream-key"></use>
-<g data-state="early">
+<g data-state="early" hidden="">
 <use href="#stream-spare" x="59"></use><use href="#stream-spare" x="118"></use>
 <use href="#stream-spare" x="177"></use><use href="#stream-spare" x="236"></use><use href="#stream-spare" x="295"></use>
 <path d="M23 -10V-25Q23 -40 39 -40H442Q460 -40 460 -25V-15M449 -26L460 -15 471 -26" fill="none" stroke="#1844d8" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"></path>
@@ -577,9 +690,9 @@
 </g>
 <path d="M0 217H720V355H0Z" fill="#fffefb"></path>
 <path d="M0 217H720" fill="none" stroke="#121522" stroke-dasharray="11 7" stroke-width="3"></path>
-<text data-zh="等待时间（回放）" font-size="26" x="36" y="270">Wait time (replay)</text>
+<text data-zh="DUST 引擎内部耗时" font-size="26" x="36" y="270">Inside the DUST engine</text>
 <g fill="#1946d2" font-size="38" text-anchor="end">
-<text data-state="early" x="684" y="272">17.96 ms</text>
+<text data-state="early" hidden="" x="684" y="272">17.96 ms</text>
 <text data-state="full" hidden="" x="684" y="272">40.50 ms</text>
 </g>
 <rect fill="#e4e9f5" height="25" rx="12.5" width="648" x="36" y="296"></rect>
@@ -589,63 +702,74 @@
 <circle fill="#ffcf21" r="21" stroke="#151721" stroke-width="3.5"></circle>
 <path d="M-1 -15L-12 3H-2L-6 15 12 -4H2L7 -15Z"></path>
 </g>
+</g>
 </svg>
-<figcaption aria-live="polite">
-<span data-state="early" data-zh="流式算子在 17.96 毫秒后交付第一步，比等齐 6 步早 22.54 毫秒。">With streaming, the first step is ready in 17.96 ms, 22.54 ms earlier than if the controller waits for all six.</span>
-<span data-state="full" data-zh="等齐 6 步需要 40.50 毫秒。第一步的内容已经生成，执行程序仍要等到最后一组按键返回。" hidden="">Waiting for all six steps takes 40.50 ms. Even when the first step is ready, the controller waits for the last set of keys.</span>
-</figcaption>
 </figure>
+<a class="result-link" href="#latency-test"><span data-zh="查看首步动作延迟对比">Compare first-action latency</span><span aria-hidden="true">↓</span></a>
 </section>
 <section aria-labelledby="results-title" id="results">
-<h2 data-zh="DUST 对阵 CS2 专家电脑" id="results-title">DUST vs. Expert bots in CS2</h2>
-<div id="experts">
+<h2 data-zh="DUST 的战绩变化" id="results-title">How DUST’s results changed</h2>
+<div id="impact">
+<div class="test-pair">
+<figure id="position-test">
+<figcaption><a data-zh="小地图定位成功率" href="#slam">Minimap localization success rate</a></figcaption>
+<div class="test-delta" data-zh="提高约 60 个百分点">Up about 60 percentage points</div>
+<div class="mini-bar"><span data-zh="原设置">Before</span><i style="--length:40%"></i><b>40%</b></div>
+<div class="mini-bar"><span data-zh="调整后">After</span><i style="--length:99.6%"></i><b>99.6%</b></div>
+</figure>
+<figure id="latency-test">
+<figcaption><a data-zh="首步动作延迟 · 中位数" href="#stream-demo">Median first-action latency</a></figcaption>
+<div class="test-delta" data-zh="延迟降低 60% 以上">Over 60% lower latency</div>
+<div class="mini-bar"><span>vLLM</span><i style="--length:100%"></i><b>59.4 ms</b></div>
+<div class="mini-bar"><span>DUST</span><i style="--length:36.70%"></i><b>21.8 ms</b></div>
+</figure>
+</div>
+<h3 data-zh="对阵 CS2 专家电脑">Against Expert bots in CS2</h3>
+<p class="impact-note" data-zh="每组测试采用不同的关键技术。">Each test used a different set of techniques.</p>
+<div class="run-list">
+<a href="#run-defense"><strong data-zh="听声定位">Sound localization</strong><span data-zh="炙热沙城 II">Dust II</span><b data-zh="9 胜 1 负">Won 9 of 10 rounds</b></a>
+<a href="#run-shared"><strong data-zh="共享态势地图">Shared tactical map</strong><span data-zh="炙热沙城 II">Dust II</span><b data-zh="10 回合全胜">Won all 10 rounds</b></a>
+<a href="#run-unified"><strong data-zh="继续迭代">Further iterations</strong><span data-zh="完整 5v5">Full 5v5</span><b data-zh="31 场 29 胜">29 wins in 31 matches</b></a>
+</div>
+</div>
+<div id="experts" tabindex="-1">
+<h3 data-zh="比赛数据">Match breakdown</h3>
 <div aria-label="Choose a test" class="format-switch" data-zh-label="选择测试" hidden="" role="group">
-<button aria-controls="matches" aria-pressed="true" data-zh="完整 5v5" type="button">Full 5v5 matches</button>
+<button aria-controls="matches" aria-pressed="true" data-zh="完整 5v5 战绩演化" type="button">Progress in full 5v5</button>
 <button aria-controls="trials" aria-pressed="false" data-zh="跨地图泛化测试" type="button">Cross-map generalization</button>
 </div>
 <div class="study" id="matches">
-<h4 class="study-title" data-zh="完整 5v5">Full 5v5 matches</h4>
-<p class="finding" data-zh="三维选路模型在 19 场中赢了 13 场，胜率 68.4%。让同一个模型学习五种走位后，31 场赢了 29 场，胜率 93.5%，高出 25.1 个百分点。">The 3D routing model won 13 of 19 matches (68.4%). A single model trained by five movement specialists won 29 of 31 (93.5%), a difference of 25.1 percentage points.</p>
+<h4 class="study-title" data-zh="完整 5v5 战绩演化">Progress in full 5v5</h4>
 <div class="curve" hidden="">
 <div aria-label="Choose a metric" class="measures" data-zh-label="选择指标" role="group"></div>
-<div aria-label="Chart order" class="order-switch" data-zh-label="横轴排序" role="group">
-<button aria-pressed="true" data-order="score" data-zh="成绩从低到高" type="button">Low to high</button>
-<button aria-pressed="false" data-order="time" data-zh="按测试先后" type="button">Test order</button>
-</div>
 <div aria-label="Choose a point for details" class="plot" data-zh-label="选择数据点查看详情" role="group"></div>
 </div>
 <div class="observations">
-<div class="observation">
-<h4 data-zh="按楼层和队友位置选路">Routes account for elevation and teammates</h4>
+<div class="observation" id="run-routes">
+<p class="finding" data-zh="指挥根据{0}上的队友位置和楼层分配路线。队伍 19 场 13 胜。与直接 SFT 比，整场胜率高出 65.8 个百分点。">The team leader used the <a data-zh="态势地图" href="#map">tactical map</a> to assign routes based on each teammate’s position and floor. DUST won 13 of 19 matches, a win rate 65.8 percentage points higher than with direct SFT.</p>
 <dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="三维移动模型区分楼层。40 亿参数的指挥模型学习比较同一局面的两个方案。">A 3D movement model tracked elevation. A 4B team leader learned to compare two plans for the same situation.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="指挥训练用了 72,000 对方案，沙城 II 和荒漠迷城各 36,000 对。">Training used 72,000 pairs of plans, split equally between Dust II and Mirage.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="19 场比赛赢了 13 场，另有 4 场平局和 2 场失利。">The team won 13 of 19 matches, drew four and lost two.</dd></div>
+<div><dt data-zh="数据">Data</dt><dd data-zh="指挥训练用了 72,000 对方案，炙热沙城 II 和荒漠迷城各 36,000 对。">Training used 72,000 pairs of plans, split equally between Dust II and Mirage.</dd></div>
 </dl>
 </div>
-<div class="observation">
-<h4 data-zh="五个模型示范，一个模型负责走位">One movement model learns from five others</h4>
+<div class="observation" id="run-unified">
+<p class="finding" data-zh="补充了{0} 训练样本。与直接 SFT 比，整场胜率高出 90.9 个百分点。">We added training examples for the <a data-zh="分层 Harness" href="#harness">layered harness</a>. The match win rate was 90.9 percentage points higher than with direct SFT.</p>
 <dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="一个 519 万参数的模型学习五种走位经验，Qwen3.5-4B 负责全队指挥。">A 5.19M movement model learned from five specialists. Qwen3.5-4B coordinated the team.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="指挥模型新增 18,326 条训练样本。">The team leader trained on 18,326 additional examples.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="31 场赢了 29 场，沙城 II 的 16 场全胜。修正转向后五战全胜的记录已计入这 31 场。">DUST won 29 of 31 matches, including all 16 on Dust II. The total includes five wins after a turning fix.</dd></div>
+<div><dt data-zh="数据">Data</dt><dd data-zh="新增 18,326 条训练样本。">18,326 additional training examples.</dd></div>
 </dl>
-<div class="examples"><a data-seek="104" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="五个同步视角">Five views in sync</span> <time>01:44</time></a><a data-seek="132" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="拿下第 13 分">Winning round 13</span> <time>02:12</time></a></div>
+<div class="examples"><a data-seek="104" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="五个同步视角">Five views in sync</span> <time>01:44</time></a><a data-seek="132" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="拿下第 13 分">Scoring the 13th point</span> <time>02:12</time></a></div>
 </div>
-<div class="observation">
-<h4 data-zh="直接学习职业选手的键鼠操作">Imitating pro players' keyboard and mouse input</h4>
+<div class="observation" id="run-imitation">
+<p class="finding" data-zh="在{0}中，我们直接用职业选手的键鼠操作记录对走位模型做监督微调（SFT）。队员常在拐角反复横移，整队只赢了 39 场中的 1 场。">In the <a data-zh="分层控制系统" href="#harness">layered harness</a>, we applied supervised fine-tuning (SFT) directly to the movement model using pro players’ keyboard and mouse inputs. Agents often sidestepped back and forth at corners. The team won only 1 of 39 matches.</p>
 <dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="约 549 万参数的模型模仿职业选手转身和横移。">A 5.49M model imitated how players turned and sidestepped.</dd></div>
 <div><dt data-zh="数据">Data</dt><dd data-zh="从 722 场职业比赛提取了约 3,547 万帧操作记录。">The training set contained 35.47 million frames of input data from 722 pro matches.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="队员会在拐角反复横移，来不及完成目标。主力配置一度连输 27 场。">Agents kept sidestepping at corners until time ran out. The main setup lost 27 matches in a row.</dd></div>
+<div><dt data-zh="表现">Result</dt><dd data-zh="队员会在拐角反复横移，来不及完成目标，连输 27 场。">Agents kept sidestepping at corners and ran out of time to complete the objective. The team lost 27 matches in a row.</dd></div>
 </dl>
 </div>
-<div class="observation">
-<h4 data-zh="恢复独立走位模型，保留平滑转向">Restoring a dedicated movement model</h4>
+<div class="observation" id="run-long">
+<p class="finding" data-zh="专门训练队员走位。队伍在 143 场里赢了 103 场。与直接 SFT 比，整场胜率高出 69.4 个百分点（72.0% 对 2.6%）。">We trained the agents specifically on movement. DUST won 103 of 143 matches (72.0%), 69.4 percentage points above the 2.6% win rate with direct SFT.</p>
 <dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="沿用 40 亿参数的指挥模型，换回专门练过转向和绕障的 519 万参数 GRU。">The team kept its 4B leader and restored a 5.19M GRU trained on turns and detours.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="移动模型的一次训练包含约 1.05 亿步模拟移动。直播测试另记录了 2,911 个回合。">One movement training run used 104.9 million simulated steps. The live evaluation covered 2,911 rounds.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="143 场赢了 103 场。沙城 II 的整场胜率为 81.7%，荒漠迷城为 62.5%。淘汰比略降，但赢下的回合更多了。">DUST won 103 of 143 matches. Match wins reached 81.7% on Dust II and 62.5% on Mirage. The team won more rounds despite a slight drop in K/D.</dd></div>
+<div><dt data-zh="数据">Data</dt><dd data-zh="约 1.05 亿步走位数据。">About 105 million movement steps.</dd></div>
+<div><dt data-zh="表现">Result</dt><dd data-zh="143 场赢了 103 场。炙热沙城 II 的整场胜率为 81.7%，荒漠迷城为 62.5%。淘汰比略降，但赢下的回合更多了。">DUST won 103 of 143 matches. The match win rate was 81.7% on Dust II and 62.5% on Mirage. The team won more rounds despite a slight drop in K/D.</dd></div>
 </dl>
 <div class="examples"><a data-seek="0" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="首回合">First round</span> <time>00:00</time></a><a data-seek="60" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="守住 B 点">Holding B</span> <time>01:00</time></a></div>
 </div>
@@ -653,26 +777,18 @@
 <details class="scores" open="">
 <summary data-zh="查看全部数据">All results</summary>
 <table>
-<thead><tr><th data-zh="改动" scope="col">Change</th><th data-zh="胜 / 平 / 负" scope="col">W / D / L</th><th data-zh="回合胜负" scope="col">Rounds W–L</th><th data-zh="整场胜率" scope="col">Matches won</th><th data-zh="回合胜率" scope="col">Rounds won</th><th data-zh="淘汰比" scope="col">K/D</th></tr></thead>
+<thead><tr><th data-zh="改动" scope="col">Change</th><th data-zh="胜 / 平 / 负" scope="col">W / D / L</th><th data-zh="回合胜负" scope="col">Rounds W–L</th><th data-zh="整场胜率" scope="col">Match win rate</th><th data-zh="回合胜率" scope="col">Round win rate</th><th data-zh="淘汰比" scope="col">K/D</th></tr></thead>
 <tbody>
-<tr><th data-zh="三维选路" scope="row">3D routes</th><td>13 / 4 / 2</td><td>238–168</td><td>68.4%</td><td>58.6%</td><td>1.19</td></tr>
-<tr data-run="unified"><th data-zh="统一走位" scope="row">One model</th><td>29 / 1 / 1</td><td>399–214</td><td>93.5%</td><td>65.1%</td><td>1.13</td></tr>
-<tr><th data-zh="模仿键鼠" scope="row">Imitation</th><td>1 / 1 / 37</td><td>175–501</td><td>2.6%</td><td>25.9%</td><td>0.95</td></tr>
-<tr data-run="long"><th data-zh="恢复走位" scope="row">Retrained GRU</th><td>103 / 16 / 24</td><td>1,749–1,162</td><td>72.0%</td><td>60.1%</td><td>0.92</td></tr>
+<tr data-run="routes"><th data-zh="态势地图" scope="row">Tactical map</th><td>13 / 4 / 2</td><td>238–168</td><td>68.4%</td><td>58.6%</td><td>1.19</td></tr>
+<tr data-run="unified"><th data-zh="继续迭代" scope="row">Further iterations</th><td>29 / 1 / 1</td><td>399–214</td><td>93.5%</td><td>65.1%</td><td>1.13</td></tr>
+<tr data-run="imitation"><th data-zh="直接 SFT" scope="row">Direct SFT</th><td>1 / 1 / 37</td><td>175–501</td><td>2.6%</td><td>25.9%</td><td>0.95</td></tr>
+<tr data-run="long"><th data-zh="分层指挥" scope="row">Hierarchical command</th><td>103 / 16 / 24</td><td>1,749–1,162</td><td>72.0%</td><td>60.1%</td><td>0.92</td></tr>
 </tbody>
 </table>
-<dl class="match-notes">
-<div><dt data-zh="转向与绕障">Turns and detours</dt>
-<dd data-zh="复查 5,500 多次原地转圈记录后，改由一个程序控制转向。修复后的五场已计入上方 31 场，回合战绩为 65 胜 31 负。直播前另有两场试跑，沙城 II 13–6，荒漠迷城 12–12，未计入直播的 143 场。">After reviewing over 5,500 cases of spinning in place, we gave one controller sole control of turns. Across five matches after the fix, DUST won 65 rounds and lost 31. Those matches count toward the 31-match total. Two trials before the 143-match live run, 13–6 on Dust II and 12–12 on Mirage, are counted separately.</dd></div>
-<div><dt data-zh="五个模型协作，单测沙城 II">Five models on Dust II only</dt>
-<dd data-zh="识别、画面复核、指挥、行动和走位五个模型共用一套键鼠控制。行动模型使用 32,898 段比赛样本和 7,239 段实测样本训练。对阵专家电脑人 8 胜 2 负，赢下 209 回合中的 122 回合（58.4%），淘汰比为 0.67。">Detection, visual review, team planning, action and movement shared one set of controls. The action model trained on 32,898 match clips and 7,239 live examples. Against Expert bots, DUST won eight of ten matches and 122 of 209 rounds (58.4%), with a K/D of 0.67.</dd></div>
-</dl>
 </details>
-<p class="scope" data-zh="四组测试都在沙城 II 和荒漠迷城进行，DUST 打进攻。整场胜率计入平局。各组的场次和训练数据不同，差值不能单独归因于某项改动。">All four tests were full matches on Dust II and Mirage with DUST on offense. Match totals include draws. Sample sizes and training data varied, so the differences do not isolate the effect of a single change.</p>
 </div>
 <div class="study" id="trials">
 <h4 class="study-title" data-zh="跨地图泛化测试">Cross-map generalization</h4>
-<p class="finding" data-zh="远古遗迹和核子危机都没有用于训练。面对专家电脑，DUST 在远古遗迹赢了 {0}，在核子危机赢了 {1}。">We held Ancient and Nuke out of training. Against Expert bots, DUST won <strong data-zh="8/10 回合（80%）">8 of 10 rounds on Ancient (80%)</strong> and <strong data-zh="9/10 回合（90%）">9 of 10 on Nuke (90%)</strong>.</p>
 <div class="map-split">
 <span data-split="id" data-zh="训练地图（ID）">Training maps (ID)</span>
 <span data-split="ood" data-zh="未见地图（OOD）">Unseen maps (OOD)</span>
@@ -682,80 +798,37 @@
 <div aria-label="Choose a point for details" class="plot" data-zh-label="选择数据点查看详情" role="group"></div>
 </div>
 <div class="observations">
-<div class="observation">
-<h4 data-zh="沙城 II · 进攻">Dust II · Offense</h4>
-<dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="这十回合全部获胜。另一组 80 回合测试赢了 65 回合，胜率为 81.3%。">DUST won all ten rounds. In a separate 80-round test it won 65, a win rate of 81.3%.</dd></div>
-</dl>
+<div class="observation" id="run-shared">
 <div class="examples"><a data-seek="12" href="#replay"><svg aria-hidden="true" class="ic"><use href="#play"></use></svg><span data-zh="六秒淘汰五人">Five in six seconds</span> <time>00:12</time></a></div>
 </div>
-<div class="observation">
-<h4 data-zh="沙城 II · 防守">Dust II · Defense</h4>
-<dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 9 回合，平均每次阵亡淘汰 2.88 名对手。">DUST won 9 of ten rounds and averaged 2.88 eliminations per death.</dd></div>
-</dl>
-</div>
-<div class="observation">
-<h4 data-zh="荒漠迷城 · 进攻">Mirage · Offense</h4>
-<dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 9 回合，平均每次阵亡淘汰 2.47 名对手。">DUST won 9 of ten rounds and averaged 2.47 eliminations per death.</dd></div>
-</dl>
-</div>
-<div class="observation">
-<h4 data-zh="荒漠迷城 · 防守">Mirage · Defense</h4>
-<dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="从 763 场职业比赛中整理出 57,120 条指挥训练样本。">The initial set contained 57,120 team decisions from 763 pro matches.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 5 回合，平均每次阵亡淘汰 1.85 名对手。">DUST won 5 of ten rounds and averaged 1.85 eliminations per death.</dd></div>
-</dl>
-</div>
-<div class="observation">
-<h4 data-zh="远古遗迹 · 未见地图">Ancient · Unseen</h4>
-<dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="加入 Qwen3.5-4B 指挥模型，五名队员共享一张地图。">A Qwen3.5-4B leader assigned roles using the team's shared map.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="训练时没有用过远古遗迹的录像。">The team had never trained on Ancient.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 8 回合，平均每次阵亡淘汰 3.38 名对手。">DUST won 8 of ten rounds and averaged 3.38 eliminations per death.</dd></div>
-</dl>
-</div>
-<div class="observation">
-<h4 data-zh="核子危机 · 未见地图">Nuke · Unseen</h4>
-<dl>
-<div><dt data-zh="模型">Model</dt><dd data-zh="YOLOv10 识别人，独立的移动模型选路。">YOLOv10 detected players and a separate model chose the route.</dd></div>
-<div><dt data-zh="数据">Data</dt><dd data-zh="训练时没有用过核子危机的录像。">The team had never trained on Nuke.</dd></div>
-<div><dt data-zh="表现">Result</dt><dd data-zh="十回合赢了 9 回合，平均每次阵亡淘汰 1.19 名对手。">DUST won 9 of ten rounds and averaged 1.19 eliminations per death.</dd></div>
-</dl>
+<div class="observation" id="run-defense">
 </div>
 </div>
 <details class="scores" open="">
 <summary data-zh="查看全部数据">All results</summary>
 <table>
-<thead><tr><th data-zh="地图与阵营" scope="col">Map and side</th><th data-zh="回合胜负" scope="col">Rounds W–L</th><th data-zh="回合胜率" scope="col">Rounds won</th><th data-zh="淘汰比" scope="col">K/D</th></tr></thead>
+<thead><tr><th data-zh="地图与阵营" scope="col">Map and side</th><th data-zh="回合胜负" scope="col">Rounds W–L</th><th data-zh="回合胜率" scope="col">Round win rate</th><th data-zh="淘汰比" scope="col">K/D</th></tr></thead>
 <tbody>
-<tr><th data-split="id" data-zh="沙城 II · 进攻" scope="row">Dust II · Offense</th><td>10–0</td><td>100%</td><td>3.73</td></tr>
-<tr><th data-split="id" data-zh="沙城 II · 防守" scope="row">Dust II · Defense</th><td>9–1</td><td>90%</td><td>2.88</td></tr>
-<tr><th data-split="id" data-zh="荒漠迷城 · 进攻" scope="row">Mirage · Offense</th><td>9–1</td><td>90%</td><td>2.47</td></tr>
-<tr><th data-split="id" data-zh="荒漠迷城 · 防守" scope="row">Mirage · Defense</th><td>5–5</td><td>50%</td><td>1.85</td></tr>
-<tr><th data-split="ood" data-zh="远古遗迹 · 未见地图" scope="row">Ancient · Unseen</th><td>8–2</td><td>80%</td><td>3.38</td></tr>
-<tr><th data-split="ood" data-zh="核子危机 · 未见地图" scope="row">Nuke · Unseen</th><td>9–1</td><td>90%</td><td>1.19</td></tr>
+<tr data-run="shared"><th data-split="id" data-zh="炙热沙城 II · 进攻" scope="row">Dust II · Offense</th><td>10–0</td><td>100%</td><td>3.73</td></tr>
+<tr data-run="defense"><th data-split="id" data-zh="炙热沙城 II · 防守" scope="row">Dust II · Defense</th><td>9–1</td><td>90%</td><td>2.88</td></tr>
+<tr data-run="mirage-attack"><th data-split="id" data-zh="荒漠迷城 · 进攻" scope="row">Mirage · Offense</th><td>9–1</td><td>90%</td><td>2.47</td></tr>
+<tr data-run="mirage-defense"><th data-split="id" data-zh="荒漠迷城 · 防守" scope="row">Mirage · Defense</th><td>5–5</td><td>50%</td><td>1.85</td></tr>
+<tr data-run="ancient"><th data-split="ood" data-zh="远古遗迹 · 未见地图" scope="row">Ancient · Unseen</th><td>8–2</td><td>80%</td><td>3.38</td></tr>
+<tr data-run="nuke"><th data-split="ood" data-zh="核子危机 · 未见地图" scope="row">Nuke · Unseen</th><td>9–1</td><td>90%</td><td>1.19</td></tr>
 </tbody>
 </table>
 </details>
-<p class="scope" data-zh="每组测 10 回合，按所选指标从低到高排列。各组使用的模型配置有所不同，结果单独统计，不计入完整 5v5 战绩。">Each bar covers 10 rounds, sorted by the selected metric. Model configurations varied across tests. These rounds are separate from the full 5v5 matches.</p>
 </div>
 </div>
 </section>
 <section aria-labelledby="comparison-title" id="comparison">
 <h2 data-zh="我们的 CS:GO 对照实验" id="comparison-title">Our CS:GO experiments</h2>
-<p data-zh="Pearce 和 Zhu 的模型专门为 CS:GO 死亡竞赛设计，能直接根据画面控制键鼠。我们想知道，换成一个还能接收文字指令的模型，它能跟上同样的比赛节奏吗？">Pearce and Zhu built a specialist that controls the keyboard and mouse directly from the game screen. Could a model that also takes text prompts keep up with the pace of CS:GO deathmatch?</p>
+<p data-zh="Pearce 和 Zhu 的模型专门为 CS:GO 的死斗模式（Deathmatch）设计，能直接根据画面控制键鼠。我们想知道，换成一个还能接收文字指令的模型，它能跟上同样的比赛节奏吗？">Pearce and Zhu designed their model for CS:GO Deathmatch. It controls the keyboard and mouse directly from the game screen. Could a model that also understands text instructions keep up?</p>
 <h3 data-zh="为什么选择视觉语言模型？" id="approaches">Why use a vision-language model?</h3>
-<p data-zh="在五人比赛里，队员走到路口，原本打算继续前进。队友说了句「等我」，眼前的画面没变，下一步该做的事却变了。我们希望模型做决定时也能考虑这句话。">An agent reaches a junction and is about to move on. Then a teammate says, "Wait for me." The view is unchanged, but the next action should change. We wanted the model to take that message into account.</p>
-<p data-zh="我们在沙城 II 上复现了 {0} 的死亡竞赛实验，再用他们的模型生成的对局录像微调 {1} 发布的 GameScaling-0.8B。微调后的模型配合我们编写的推理引擎，组成了 {2}。">We replicated the Dust II deathmatch experiment by <a class="cite" data-zh="Pearce 和 Zhu{0}" href="#ref-pearce" id="cite-pearce">Pearce and Zhu<sup>[1]</sup></a>. We then used recordings of their agent's matches to fine-tune GameScaling-0.8B from <a class="cite" data-zh="Zhang 等人{0}" href="#ref-gamescaling" id="cite-gamescaling">Zhang et al.<sup>[2]</sup></a> We call the fine-tuned model running on our inference engine <strong>DUST-0.8B</strong>.</p>
+<p data-zh="比如，队员走到路口，队友发来一句「等我」。眼前的画面没变，原本该前进的队员却需要停下来。视觉语言模型可以同时读到这条指令和当前画面。">An agent reaches a junction and is about to move on. Then a teammate says, "Wait for me." The view hasn’t changed, but the agent now needs to stop. A vision-language model can read the message alongside the current frame.</p>
+<p data-zh="我们在炙热沙城 II 上复现了 {0} 的死斗模式实验。开发 {2} 时，我们保留了 {1} 发布的 GameScaling-0.8B-S3 的架构，主要改动集中在训练和推理两个环节。">We replicated the Dust II Deathmatch experiment by <a class="cite" data-zh="Pearce 和 Zhu{0}" href="#ref-pearce" id="cite-pearce">Pearce and Zhu<sup>[1]</sup></a>. We kept the architecture of GameScaling-0.8B-S3, released by <a class="cite" data-zh="Zhang 等人{0}" href="#ref-gamescaling" id="cite-gamescaling">Zhang et al.<sup>[2]</sup></a>. For <strong>DUST-0.8B</strong>, we focused on changes to training and inference.</p>
+<p data-zh="{0}我们让 DUST-0.8B 模仿 Pearce 和 Zhu 的模型，学习比赛画面和键鼠操作之间的对应关系。"><strong data-zh="训练时，">During training, </strong>DUST-0.8B learned to map game frames to keyboard and mouse inputs by imitating Pearce and Zhu’s model.</p>
+<p data-zh="{0}{1}只为 CS:GO 操作用到的 27 个符号计算概率，包括按键和鼠标位移。拿到新画面后，模型会结合实际发出的键鼠操作，重新决定下一步。"><strong data-zh="推理时，">At inference time, </strong>our <a data-zh="自研推理引擎" href="#streaming">custom inference engine</a> scores only the 27 tokens used to encode CS:GO actions, including key presses and mouse movements. With each new frame, the model uses the inputs it actually sent to decide what to do next.</p>
 <div class="method-table">
 <table aria-labelledby="approaches">
 <colgroup><col class="row-label"/><col/><col/></colgroup>
@@ -768,7 +841,7 @@
 <tr>
 <th data-zh="模型架构" scope="row">Architecture</th>
 <td data-zh="用 EfficientNet-B0 提取画面特征，用 ConvLSTM 追踪变化">EfficientNet-B0 extracts visual features. ConvLSTM tracks changes.</td>
-<td data-zh="基于 GameScaling-0.8B 的视觉语言模型">A vision-language model based on GameScaling-0.8B</td>
+<td data-zh="沿用 Qwen3.5 架构。视觉编码器提取画面特征，语言模型结合文字指令生成动作">Uses the Qwen3.5 architecture. A vision encoder extracts features from the screen. The language model combines them with text to generate actions.</td>
 </tr>
 <tr>
 <th data-zh="历史信息" scope="row">History</th>
@@ -793,11 +866,11 @@
 </tbody>
 </table>
 </div>
-<h3 data-zh="两档难度下，谁的得分更高？" id="deathmatch">Which agent scored higher?</h3>
-<p data-zh="和我们复现的专用模型相比，DUST-0.8B 在简单难度下平均每分钟少淘汰 0.43 个对手（{0}），中等难度下多淘汰 0.21 个（{1}）。">Compared with our replication of the specialist, DUST-0.8B recorded 0.43 fewer eliminations per minute on Easy (<strong>−8.5%</strong>) and 0.21 more on Medium (<strong>+5.9%</strong>).</p>
+<h3 data-zh="模型对比" id="deathmatch">Model comparison</h3>
+<p data-zh="与我们复现的 Pearce 和 Zhu 模型相比，DUST-0.8B 在简单难度下平均每分钟少淘汰 0.43 个对手（{0}），中等难度下多淘汰 0.21 个（{1}）。">Compared with our replication of Pearce and Zhu’s model, DUST-0.8B recorded 0.43 fewer eliminations per minute on Easy (<strong>−8.5%</strong>) and 0.21 more on Medium (<strong>+5.9%</strong>).</p>
 <div class="benchmark timing">
-<table aria-describedby="latency-note">
-<caption data-zh="CS:GO 死亡竞赛 · 每分钟淘汰数与实战延迟">CS:GO deathmatch · Eliminations per minute and latency</caption>
+<table>
+<caption data-zh="CS:GO 死斗模式 · 每分钟淘汰数与实战延迟">CS:GO Deathmatch · Eliminations per minute and in-game latency</caption>
 <thead><tr><th data-zh="成绩来源与模型" scope="col">Source and model</th><th data-zh="简单" scope="col">Easy</th><th data-zh="中等" scope="col">Medium</th><th data-zh="实战延迟" scope="col">Latency</th></tr></thead>
 <tbody>
 <tr class="published">
@@ -809,7 +882,7 @@
 <td>5.08</td><td>3.54</td><td>29.2 ms</td>
 </tr>
 <tr>
-<th scope="row"><div class="test-model"><span class="source" data-zh="我们实测">Our evaluation</span><span>GameScaling-0.8B</span></div></th>
+<th scope="row"><div class="test-model"><span class="source" data-zh="我们实测">Our evaluation</span><span>GameScaling-0.8B-S3</span></div></th>
 <td>0.05</td><td>0.00</td><td>199.3 ms</td>
 </tr>
 <tr class="ours">
@@ -819,11 +892,9 @@
 </tbody>
 </table>
 </div>
-<p class="test-note" data-zh="简单和中等两列是每分钟淘汰数。实战延迟取采集画面到发出首个动作的中位数。部分延迟来自单独测试，各组的硬件和执行方式也有差异。" id="latency-note">Easy and Medium show eliminations per minute. Latency is the median time from frame capture to the first input sent during play. Some timings came from separate runs. Hardware and execution methods varied.</p>
-<p data-zh="为了让两个模型面对同一批对手，我们又安排了同场测试。我们只统计对防守方电脑的淘汰数，因为两个模型都曾在训练中遇到这类对手。">We then put both agents in the same matches against the same opponents. We counted only eliminations of defending bots because both agents had trained against them.</p>
+<p data-zh="两个模型面对同一批对手。下表统计每个模型淘汰防守方电脑的总次数。" id="paired-description">Both models faced the same opponents. The table shows each model’s total eliminations against defending bots.</p>
 <div class="benchmark paired">
-<table>
-<caption data-zh="我们的同场测试 · 淘汰防守方电脑的总数">Our side-by-side test · Total eliminations of defending bots</caption>
+<table aria-labelledby="paired-description">
 <thead><tr><th data-zh="参赛模型" scope="col">Agent</th><th data-zh="简单" scope="col">Easy</th><th data-zh="中等" scope="col">Medium</th></tr></thead>
 <tbody>
 <tr><th data-zh="Pearce 和 Zhu 的模型" scope="row">Pearce and Zhu's agent</th><td>311</td><td>257</td></tr>
@@ -831,9 +902,7 @@
 </tbody>
 </table>
 </div>
-<p class="test-note" data-zh="每档难度各测 8 场。表中是每组 8 场的合计，和上表的每分钟淘汰数分开统计。">We ran eight matches per difficulty. The table shows totals across those eight matches, separate from the per-minute results above.</p>
-<p data-zh="尽管架构和延迟不同，两个模型的同场表现很接近。与 Pearce 和 Zhu 的模型相比，DUST-0.8B 在简单难度下的淘汰数少 3.5%，在中等难度下多 2.3%。">Despite differences in architecture and latency, the two agents performed similarly in the same matches. DUST-0.8B recorded 3.5% fewer eliminations than Pearce and Zhu's agent on Easy and 2.3% more on Medium.</p>
-<h3 data-zh="相差 4 毫秒，就会晚一帧吗？" id="input-cycle">Does a 4 ms gap mean a missed frame?</h3>
+<h3 data-zh="延迟的影响" id="input-cycle">How latency affects input timing</h3>
 <p data-zh="在我们的复现实验中，Pearce 和 Zhu 的专用模型中位延迟为 29.2 毫秒，比 DUST-0.8B 低 4 毫秒。">In our replication, Pearce and Zhu's model had a median latency of 29.2 ms, 4 ms lower than DUST-0.8B.</p>
 <p data-zh="假设程序每秒向游戏发送 30 次输入。{0} 例如，一个动作在第 31 毫秒算好，第 33.3 毫秒就能发出。另一个在第 35 毫秒才算好，得等到第 66.7 毫秒。">Imagine a controller that sends inputs 30 times a second. <strong data-zh="两个动作算完的时间只差 4 毫秒，实际发出的时间却可能相差约 33 毫秒。">Two actions ready just 4 ms apart can be sent about 33 ms apart.</strong> An action ready at 31 ms goes out at 33.3 ms. One ready at 35 ms misses that opportunity and waits until 66.7 ms.</p>
 <figure aria-labelledby="cycle-title" class="cycle-demo" id="cycle-demo">
@@ -884,8 +953,6 @@
 <div class="ref-meta"><span data-zh="论文">Paper</span><span>2021</span><span>arXiv 2104.04258v2</span></div>
 <h3><a href="https://arxiv.org/html/2104.04258v2" lang="en">Counter-Strike Deathmatch with Large-Scale Behavioural Cloning<svg aria-hidden="true" class="ic"><use href="#external"></use></svg></a></h3>
 <div class="ref-author" lang="en">Tim Pearce, Jun Zhu</div>
-<p data-zh="我们复现了这篇论文的 CS:GO 死亡竞赛实验。对照实验中标为「论文原值」的两项成绩来自论文表 3。">We replicated the authors' CS:GO deathmatch experiment. Table 3 is the source of the two scores in the Published row.</p>
-<a class="back-cite" data-zh="{0}返回对照实验" href="#cite-pearce"><svg aria-hidden="true" class="ic"><use href="#return"></use></svg>Back to the experiment</a>
 </div>
 </li>
 <li id="ref-gamescaling" tabindex="-1">
@@ -894,8 +961,6 @@
 <div class="ref-meta"><span data-zh="论文">Paper</span><span>2026</span><span>arXiv 2610.28698</span></div>
 <h3><a href="https://arxiv.org/abs/2610.28698" lang="en">Scaling in Games: Continued Pre-Training For Embodied Agents In Diverse Virtual Worlds<svg aria-hidden="true" class="ic"><use href="#external"></use></svg></a></h3>
 <div class="ref-author" data-zh="Kuan Zhang、Yukun Chen、Zhihao Yang 等">Kuan Zhang, Yukun Chen, Zhihao Yang et al.</div>
-<p data-zh="DUST-0.8B 基于作者发布的 GameScaling-0.8B 微调而来。两者的 CS:GO 成绩都来自我们的测试。">We built DUST-0.8B by fine-tuning the authors' GameScaling-0.8B model. Our team measured the CS:GO results for both models.</p>
-<a class="back-cite" data-zh="{0}返回微调实验" href="#cite-gamescaling"><svg aria-hidden="true" class="ic"><use href="#return"></use></svg>Back to the model comparison</a>
 </div>
 </li>
 <li id="ref-game-bot" tabindex="-1">
@@ -904,8 +969,6 @@
 <div class="ref-meta"><span data-zh="产品资料">Product</span></div>
 <h3><a href="https://www.chaocanshu.cn/product/game_bot" lang="en">Game Bot<svg aria-hidden="true" class="ic"><use href="#external"></use></svg></a></h3>
 <div class="ref-author" data-zh="超参数科技（Parametrix.ai）">Parametrix.ai</div>
-<p data-zh="Game Bot 可以根据玩家表现调整对抗难度，也能作为队友响应玩家指挥。DUST 则由五名 AI 共享信息，自行分配任务。">Game Bot can adapt its difficulty as an opponent or follow player instructions as a teammate. In DUST, five AI agents share information and divide up the work themselves.</p>
-<a class="back-cite" data-zh="{0}返回队内分工" href="#cite-game-bot"><svg aria-hidden="true" class="ic"><use href="#return"></use></svg>Back to team coordination</a>
 </div>
 </li>
 </ol>
